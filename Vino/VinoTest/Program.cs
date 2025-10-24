@@ -9,13 +9,13 @@ using VinoModel.Entities;
 
 using var context = new VinoContext();
 
-if (!context.Fournisseurs.Any())
-{
-    var fournisseur = new Fournisseur
-    {
-        Libelle = "Auchan"
-    };
+//if (!context.Fournisseurs.Any())
+//{
+//    var fournisseur = new Fournisseur
+//    {
+//        Libelle = "Auchan"
+//    };
 
-    context.Fournisseurs.Add(fournisseur);
-    context.SaveChanges();
-}
+//    context.Fournisseurs.Add(fournisseur);
+//    context.SaveChanges();
+//}

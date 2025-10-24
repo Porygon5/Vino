@@ -12,7 +12,7 @@ using Vino.Context;
 namespace VinoModel.Migrations
 {
     [DbContext(typeof(VinoContext))]
-    [Migration("20251021194120_Init")]
+    [Migration("20251024130735_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -25,21 +25,6 @@ namespace VinoModel.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("ArticleCommandeFournisseur", b =>
-                {
-                    b.Property<int>("ArticlesId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CommandesFournisseurId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("ArticlesId", "CommandesFournisseurId");
-
-                    b.HasIndex("CommandesFournisseurId");
-
-                    b.ToTable("ArticleCommandeFournisseur");
-                });
-
             modelBuilder.Entity("VinoModel.Entities.Article", b =>
                 {
                     b.Property<int>("Id")
@@ -51,6 +36,9 @@ namespace VinoModel.Migrations
                     b.Property<int>("Annee")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime?>("DateCreation")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<decimal>("DegreAlcool")
                         .HasColumnType("numeric");
 
@@ -58,7 +46,7 @@ namespace VinoModel.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int?>("FamilleArticleId")
+                    b.Property<int>("FamilleArticleId")
                         .HasColumnType("integer");
 
                     b.Property<int>("FournisseurId")
@@ -81,11 +69,20 @@ namespace VinoModel.Migrations
                     b.Property<decimal>("PrixUnitaireFournisseur")
                         .HasColumnType("numeric");
 
+                    b.Property<int>("QuantiteActuelle")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuantiteReservee")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("ReapronAuto")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Reference")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("StockArticleId")
+                    b.Property<int>("SeuilMinimum")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("Volume")
@@ -100,64 +97,6 @@ namespace VinoModel.Migrations
                     b.ToTable("Articles");
                 });
 
-            modelBuilder.Entity("VinoModel.Entities.CategorieUtilisateur", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Libelle")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CategoriesUtilisateurs");
-                });
-
-            modelBuilder.Entity("VinoModel.Entities.Client", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Adresse")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("CodePostal")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Nom")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Prenom")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Telephone")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Ville")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Clients");
-                });
-
             modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
                 {
                     b.Property<int>("Id")
@@ -166,21 +105,14 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ArticleId")
-                        .HasColumnType("integer");
-
                     b.Property<int?>("ClientId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Date")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("IdClient")
                         .HasColumnType("integer");
-
-                    b.Property<decimal>("Montant")
-                        .HasColumnType("numeric");
 
                     b.Property<string>("Reference")
                         .IsRequired()
@@ -192,11 +124,35 @@ namespace VinoModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ArticleId");
-
                     b.HasIndex("ClientId");
 
                     b.ToTable("CommandesClients");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.CommandeClientDetail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArticleId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CommandeClientId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantite")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArticleId");
+
+                    b.HasIndex("CommandeClientId");
+
+                    b.ToTable("CommandeClientDetails");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>
@@ -207,14 +163,11 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("Date")
+                    b.Property<DateTime>("DateCommande")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("FournisseurId")
                         .HasColumnType("integer");
-
-                    b.Property<decimal>("Montant")
-                        .HasColumnType("numeric");
 
                     b.Property<string>("Reference")
                         .IsRequired()
@@ -229,6 +182,32 @@ namespace VinoModel.Migrations
                     b.HasIndex("FournisseurId");
 
                     b.ToTable("CommandesFournisseurs");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.CommandeFournisseurDetail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArticleId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CommandeFournisseurId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantite")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArticleId");
+
+                    b.HasIndex("CommandeFournisseurId");
+
+                    b.ToTable("CommandeFournisseurDetails");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.FamilleArticle", b =>
@@ -256,7 +235,15 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Libelle")
+                    b.Property<string>("Mail")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Telephone")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -265,7 +252,23 @@ namespace VinoModel.Migrations
                     b.ToTable("Fournisseurs");
                 });
 
-            modelBuilder.Entity("VinoModel.Entities.StockArticle", b =>
+            modelBuilder.Entity("VinoModel.Entities.Inventaire", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Inventaires");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.InventaireDetail", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -276,30 +279,48 @@ namespace VinoModel.Migrations
                     b.Property<int>("ArticleId")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("DateDernierInventaire")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("QuantiteActuelle")
+                    b.Property<int>("InventaireId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("QuantiteCommandee")
+                    b.Property<int>("QuantiteApres")
                         .HasColumnType("integer");
 
-                    b.Property<int>("QuantiteMinimum")
+                    b.Property<int>("QuantiteAvant")
                         .HasColumnType("integer");
-
-                    b.Property<int>("QuantiteReservee")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("ReapprovisationAuto")
-                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ArticleId")
-                        .IsUnique();
+                    b.HasIndex("ArticleId");
 
-                    b.ToTable("StocksArticles");
+                    b.HasIndex("InventaireId");
+
+                    b.ToTable("InventaireDetails");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.PanierDetail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArticleId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantite")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArticleId");
+
+                    b.HasIndex("ClientId");
+
+                    b.ToTable("PanierDetails");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Utilisateur", b =>
@@ -310,12 +331,12 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CategorieUtilisateurId")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<bool>("EstAdmin")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("MotDePasse")
                         .IsRequired()
@@ -331,52 +352,75 @@ namespace VinoModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategorieUtilisateurId");
-
                     b.ToTable("Utilisateurs");
+
+                    b.UseTptMappingStrategy();
                 });
 
-            modelBuilder.Entity("ArticleCommandeFournisseur", b =>
+            modelBuilder.Entity("VinoModel.Entities.Client", b =>
                 {
-                    b.HasOne("VinoModel.Entities.Article", null)
-                        .WithMany()
-                        .HasForeignKey("ArticlesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasBaseType("VinoModel.Entities.Utilisateur");
 
-                    b.HasOne("VinoModel.Entities.CommandeFournisseur", null)
-                        .WithMany()
-                        .HasForeignKey("CommandesFournisseurId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<string>("Adresse")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CodePostal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Ville")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.ToTable("Client");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Article", b =>
                 {
-                    b.HasOne("VinoModel.Entities.FamilleArticle", null)
+                    b.HasOne("VinoModel.Entities.FamilleArticle", "FamilleArticle")
                         .WithMany("Articles")
-                        .HasForeignKey("FamilleArticleId");
+                        .HasForeignKey("FamilleArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("VinoModel.Entities.Fournisseur", "Fournisseur")
-                        .WithMany("articles")
+                        .WithMany("Articles")
                         .HasForeignKey("FournisseurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("FamilleArticle");
 
                     b.Navigation("Fournisseur");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
                 {
-                    b.HasOne("VinoModel.Entities.Article", null)
-                        .WithMany("CommandesClient")
-                        .HasForeignKey("ArticleId");
-
                     b.HasOne("VinoModel.Entities.Client", "Client")
                         .WithMany("CommandesClient")
                         .HasForeignKey("ClientId");
 
                     b.Navigation("Client");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.CommandeClientDetail", b =>
+                {
+                    b.HasOne("VinoModel.Entities.Article", "Article")
+                        .WithMany("CommandesClientDetails")
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VinoModel.Entities.CommandeClient", "CommandeClient")
+                        .WithMany("ClientsDetail")
+                        .HasForeignKey("CommandeClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Article");
+
+                    b.Navigation("CommandeClient");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>
@@ -390,43 +434,91 @@ namespace VinoModel.Migrations
                     b.Navigation("Fournisseur");
                 });
 
-            modelBuilder.Entity("VinoModel.Entities.StockArticle", b =>
+            modelBuilder.Entity("VinoModel.Entities.CommandeFournisseurDetail", b =>
                 {
                     b.HasOne("VinoModel.Entities.Article", "Article")
-                        .WithOne("StockArticle")
-                        .HasForeignKey("VinoModel.Entities.StockArticle", "ArticleId")
+                        .WithMany("CommandeFournisseurDetails")
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VinoModel.Entities.CommandeFournisseur", "CommandeFournisseur")
+                        .WithMany("CommandeFournisseurDetails")
+                        .HasForeignKey("CommandeFournisseurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Article");
+
+                    b.Navigation("CommandeFournisseur");
                 });
 
-            modelBuilder.Entity("VinoModel.Entities.Utilisateur", b =>
+            modelBuilder.Entity("VinoModel.Entities.InventaireDetail", b =>
                 {
-                    b.HasOne("VinoModel.Entities.CategorieUtilisateur", "CategorieUtilisateur")
-                        .WithMany("Utilisateurs")
-                        .HasForeignKey("CategorieUtilisateurId")
+                    b.HasOne("VinoModel.Entities.Article", "Article")
+                        .WithMany("InventaireDetails")
+                        .HasForeignKey("ArticleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("CategorieUtilisateur");
+                    b.HasOne("VinoModel.Entities.Inventaire", "Inventaire")
+                        .WithMany("InventaireDetails")
+                        .HasForeignKey("InventaireId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Article");
+
+                    b.Navigation("Inventaire");
                 });
 
-            modelBuilder.Entity("VinoModel.Entities.Article", b =>
+            modelBuilder.Entity("VinoModel.Entities.PanierDetail", b =>
                 {
-                    b.Navigation("CommandesClient");
+                    b.HasOne("VinoModel.Entities.Article", "Article")
+                        .WithMany("PanierDetails")
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("StockArticle");
-                });
+                    b.HasOne("VinoModel.Entities.Client", "Client")
+                        .WithMany("PanierDetails")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-            modelBuilder.Entity("VinoModel.Entities.CategorieUtilisateur", b =>
-                {
-                    b.Navigation("Utilisateurs");
+                    b.Navigation("Article");
+
+                    b.Navigation("Client");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Client", b =>
                 {
-                    b.Navigation("CommandesClient");
+                    b.HasOne("VinoModel.Entities.Utilisateur", null)
+                        .WithOne()
+                        .HasForeignKey("VinoModel.Entities.Client", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.Article", b =>
+                {
+                    b.Navigation("CommandeFournisseurDetails");
+
+                    b.Navigation("CommandesClientDetails");
+
+                    b.Navigation("InventaireDetails");
+
+                    b.Navigation("PanierDetails");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
+                {
+                    b.Navigation("ClientsDetail");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>
+                {
+                    b.Navigation("CommandeFournisseurDetails");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.FamilleArticle", b =>
@@ -436,9 +528,21 @@ namespace VinoModel.Migrations
 
             modelBuilder.Entity("VinoModel.Entities.Fournisseur", b =>
                 {
-                    b.Navigation("CommandesFournisseur");
+                    b.Navigation("Articles");
 
-                    b.Navigation("articles");
+                    b.Navigation("CommandesFournisseur");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.Inventaire", b =>
+                {
+                    b.Navigation("InventaireDetails");
+                });
+
+            modelBuilder.Entity("VinoModel.Entities.Client", b =>
+                {
+                    b.Navigation("CommandesClient");
+
+                    b.Navigation("PanierDetails");
                 });
 #pragma warning restore 612, 618
         }
