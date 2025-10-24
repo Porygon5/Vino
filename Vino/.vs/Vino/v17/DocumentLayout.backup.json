@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Migrations\\20251021194246_\u002BListArticleInCommandeClient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:VinoModel\\Migrations\\20251021194246_\u002BListArticleInCommandeClient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\context\\vinocontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|solutionrelative:vinomodel\\context\\vinocontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\entities\\article.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|solutionrelative:vinomodel\\entities\\article.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\migrations\\vinocontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|solutionrelative:vinomodel\\migrations\\vinocontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\migrations\\20251021194246_\u002Blistarticleincommandeclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|solutionrelative:vinomodel\\migrations\\20251021194246_\u002Blistarticleincommandeclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\entities\\commandeclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -13,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\migrations\\20251021194120_init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|solutionrelative:vinomodel\\migrations\\20251021194120_init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|c:\\users\\utilisateur\\documents\\github\\vino\\vino\\vinomodel\\context\\vinocontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3CF3E3A7-DDBF-433A-A9F8-2962D5180664}|VinoModel\\VinoModel.csproj|solutionrelative:vinomodel\\context\\vinocontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -35,6 +43,45 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "VinoContext.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Context\\VinoContext.cs",
+              "RelativeDocumentMoniker": "VinoModel\\Context\\VinoContext.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Context\\VinoContext.cs",
+              "RelativeToolTip": "VinoModel\\Context\\VinoContext.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABUAAABnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T14:17:38.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Article.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Entities\\Article.cs",
+              "RelativeDocumentMoniker": "VinoModel\\Entities\\Article.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Entities\\Article.cs",
+              "RelativeToolTip": "VinoModel\\Entities\\Article.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-23T14:16:42.54Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VinoContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Migrations\\VinoContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "VinoModel\\Migrations\\VinoContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Migrations\\VinoContextModelSnapshot.cs",
+              "RelativeToolTip": "VinoModel\\Migrations\\VinoContextModelSnapshot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T07:10:47.021Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "20251021194246_\u002BListArticleInCommandeClient.cs",
               "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Migrations\\20251021194246_\u002BListArticleInCommandeClient.cs",
               "RelativeDocumentMoniker": "VinoModel\\Migrations\\20251021194246_\u002BListArticleInCommandeClient.cs",
@@ -42,12 +89,11 @@
               "RelativeToolTip": "VinoModel\\Migrations\\20251021194246_\u002BListArticleInCommandeClient.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:42:46.549Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T19:42:46.549Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "CommandeClient.cs",
               "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Entities\\CommandeClient.cs",
               "RelativeDocumentMoniker": "VinoModel\\Entities\\CommandeClient.cs",
@@ -55,12 +101,11 @@
               "RelativeToolTip": "VinoModel\\Entities\\CommandeClient.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAA1wA0AAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:41:55.24Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T19:41:55.24Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "20251021194120_Init.cs",
               "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Migrations\\20251021194120_Init.cs",
               "RelativeDocumentMoniker": "VinoModel\\Migrations\\20251021194120_Init.cs",
@@ -68,21 +113,7 @@
               "RelativeToolTip": "VinoModel\\Migrations\\20251021194120_Init.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:41:21.293Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "VinoContext.cs",
-              "DocumentMoniker": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Context\\VinoContext.cs",
-              "RelativeDocumentMoniker": "VinoModel\\Context\\VinoContext.cs",
-              "ToolTip": "C:\\Users\\Utilisateur\\Documents\\GitHub\\Vino\\Vino\\VinoModel\\Context\\VinoContext.cs",
-              "RelativeToolTip": "VinoModel\\Context\\VinoContext.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAQwAsAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:39:55.058Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T19:41:21.293Z"
             }
           ]
         }
