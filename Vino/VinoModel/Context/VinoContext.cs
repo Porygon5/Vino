@@ -19,7 +19,7 @@ namespace Vino.Context
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseNpgsql("Host=localhost;Database=Vino;Username=postgres;Password=Yygpbgor5");
+            optionsBuilder.UseNpgsql("Server=localhost;Database=Vino;Username=postgres;Password=Yygpbgor5");
         }
     }
 }
