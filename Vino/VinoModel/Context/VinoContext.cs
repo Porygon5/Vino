@@ -20,9 +20,10 @@ namespace Vino.Context
         public DbSet<InventaireDetail> InventaireDetails { get; set; }
         public DbSet<PanierDetail> PanierDetails { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public VinoContext(DbContextOptions<VinoContext> options)
+            : base(options)
         {
-            optionsBuilder.UseNpgsql("Server=localhost;Database=Vino;Username=postgres;Password=Yygpbgor5");
+
         }
 
     }
