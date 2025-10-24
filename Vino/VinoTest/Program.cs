@@ -9,9 +9,7 @@ using VinoModel.Entities;
 
 using var context = new VinoContext();
 
-
-
-if(!context.Fournisseurs.Any())
+if (!context.Fournisseurs.Any())
 {
     var fournisseur = new Fournisseur
     {

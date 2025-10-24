@@ -19,13 +19,7 @@ namespace Vino.Context
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            if (!optionsBuilder.IsConfigured)
-            {
-                var connectionString = Environment.GetEnvironmentVariable("VINO_CONNECTION_STRING");
-
-                optionsBuilder.UseNpgsql(connectionString);
-            }
-
+            optionsBuilder.UseNpgsql("Server=localhost;Database=Vino;Username=postgres;Password=Yygpbgor5");
         }
     }
 }
