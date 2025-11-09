@@ -1,4 +1,6 @@
-﻿namespace VinoModel.Entities
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace VinoModel.Entities
 {
     public class FamilleArticle
     {

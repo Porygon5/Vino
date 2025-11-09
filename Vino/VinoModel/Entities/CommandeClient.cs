@@ -1,16 +1,22 @@
-﻿namespace VinoModel.Entities
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace VinoModel.Entities
 {
     public class CommandeClient
     {
         public int Id { get; set; }
         public string Reference { get; set; } = string.Empty;
-        public string Date { get; set; } = string.Empty;
+        public DateTime Date { get; set; }
         public string Statut { get; set; } = string.Empty;
+
+        [NotMapped]
         public decimal Montant { get; set; }
 
         public int IdClient { get; set; }
+        [DeleteBehavior(DeleteBehavior.Restrict)]
         public Client? Client { get; set; }
 
-        public List<Article>? Articles { get; set; } 
+        public List<CommandeClientDetail>? CommandeClientsDetail { get; set; }
     }
 }
