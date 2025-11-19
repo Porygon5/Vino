@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoModel", "VinoModel\Vino
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoApi", "VinoApi\VinoApi.csproj", "{320B6AC5-9820-46AA-916B-1ECF039A3954}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoApp.Desktop", "VinoApp.Desktop\VinoApp.Desktop.csproj", "{486F4434-D2C2-465B-BA32-A8038C205890}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoWpf", "VinoApp.Desktop\VinoWpf.csproj", "{486F4434-D2C2-465B-BA32-A8038C205890}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

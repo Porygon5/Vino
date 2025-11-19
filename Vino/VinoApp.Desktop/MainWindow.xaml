@@ -59,16 +59,13 @@
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,40,0">
                     <TextBlock Text="Réapprovionnement automatique :" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <CheckBox Content="Activé" IsChecked="True" VerticalAlignment="Center"
-                              x:Name="ToggleReapproAuto" Click="ToggleReapproAuto_Click"/>
+                    <CheckBox Content="Activé" IsChecked="True" VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <Button Grid.Column="2" Content="Déconnexion" Style="{StaticResource LogoutButtonStyle}" Click="Nav_Logout_Click"/>
             </Grid>
         </Border>
 
-        <TabControl Grid.Row="1" BorderThickness="0,0,0,1" BorderBrush="#E0E0E0" Background="White"
-                    Padding="10,0,0,0" x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
+        <TabControl Grid.Row="1" BorderThickness="0,0,0,1" BorderBrush="#E0E0E0" Background="White">
 
             <TabItem Header="Articles" IsSelected="True" Tag="Articles"/>
             <TabItem Header="Types d'articles (Familles)" Tag="Familles"/>

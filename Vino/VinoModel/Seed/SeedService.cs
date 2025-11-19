@@ -56,7 +56,7 @@ namespace VinoModel.Seed
                     Nom = "Admin",
                     Prenom = "Vino",
                     Email = "admin@admin.fr",
-                    MotDePasse = "Admin123",
+                    MotDePasse = BCrypt.Net.BCrypt.HashPassword("Admin123"),
                     EstAdmin = true
                 };
 
