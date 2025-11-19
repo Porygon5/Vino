@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoApi", "VinoApi\VinoApi.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoTransverse", "VinoTransverse\VinoTransverse.csproj", "{E7FAC401-687A-EC9A-2A81-488091F4C2A2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoWpf", "VinoWpf\VinoWpf.csproj", "{486F4434-D2C2-465B-BA32-A8038C205890}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoWpfApp", "VinoWpfApp\VinoWpfApp.csproj", "{0305BC51-BA2D-4D8C-BE0B-5FF2E495F934}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{E7FAC401-687A-EC9A-2A81-488091F4C2A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E7FAC401-687A-EC9A-2A81-488091F4C2A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E7FAC401-687A-EC9A-2A81-488091F4C2A2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{486F4434-D2C2-465B-BA32-A8038C205890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{486F4434-D2C2-465B-BA32-A8038C205890}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{486F4434-D2C2-465B-BA32-A8038C205890}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{486F4434-D2C2-465B-BA32-A8038C205890}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0305BC51-BA2D-4D8C-BE0B-5FF2E495F934}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0305BC51-BA2D-4D8C-BE0B-5FF2E495F934}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0305BC51-BA2D-4D8C-BE0B-5FF2E495F934}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0305BC51-BA2D-4D8C-BE0B-5FF2E495F934}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

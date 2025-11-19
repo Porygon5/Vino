@@ -74,7 +74,7 @@
 
                         <Button x:Name="btnArticles" 
                                Style="{StaticResource MenuButtonStyle}"
-                               Click="BtnArticles_Click">
+                               Command="{Binding AfficherArticlesCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="BottleWine" 
                                                         Width="24" 
@@ -228,7 +228,7 @@
 
             <!-- Barre supérieure -->
             <materialDesign:ColorZone Grid.Row="0" 
-                                     Mode="PrimaryMid" 
+                                     Mode="Dark" 
                                      Padding="20,15"
                                      materialDesign:ElevationAssist.Elevation="Dp4">
                 <Grid>
@@ -257,7 +257,7 @@
             </materialDesign:ColorZone>
 
             <!-- Contenu dynamique -->
-            <ContentControl x:Name="ContentArea" 
+            <ContentControl Content="{Binding ControlAffiche}" 
                            Grid.Row="1" 
                            Margin="20"/>
         </Grid>

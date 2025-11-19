@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +24,44 @@ namespace VinoApi.Controllers
 
         // GET: api/Articles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Article>>> GetArticles()
+        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles()
         {
-            return await _context.Articles.ToListAsync();
+            //return await _context.Articles.ToListAsync();
+            return await _context.Articles
+                .Include(a => a.Fournisseur)
+                .Include(a => a.FamilleArticle)
+                .Select(a => new ArticleDto
+                {
+                    Id = a.Id,
+                    Reference = a.Reference,
+                    Description = a.Description,
+                    Libelle = a.Libelle,
+                    PrixUnitaireClient = a.PrixUnitaireClient,
+                    PrixGroupeClient = a.PrixGroupeClient,
+                    PrixUnitaireFournisseur = a.PrixUnitaireFournisseur,
+                    Annee = a.Annee,
+                    Maison = a.Maison,
+                    Volume = a.Volume,
+                    DegreAlcool = a.DegreAlcool,
+                    DateCreation = a.DateCreation,
+                    QuantiteActuelle = a.QuantiteActuelle,
+                    QuantiteReservee = a.QuantiteReservee,
+                    SeuilMinimum = a.SeuilMinimum,
+                    ReaproAuto = a.ReaproAuto,
+                    Fournisseur = new FournisseurDto
+                    {
+                        Id = a.Fournisseur!.Id,
+                        Nom = a.Fournisseur.Nom,
+                        Mail = a.Fournisseur.Mail,
+                        Telephone = a.Fournisseur.Telephone
+                    },
+                    FamilleArticle = new FamilleArticleDto
+                    {
+                        Id = a.FamilleArticle!.Id,
+                        Libelle = a.FamilleArticle.Libelle
+                    } 
+                })
+                .ToListAsync();
         }
 
         // GET: api/Articles/5

@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using VinoWpfApp.ViewModels;
 
 namespace VinoWpf
 {
@@ -8,13 +9,17 @@ namespace VinoWpf
         public MenuPrincipal()
         {
             InitializeComponent();
+
+            //ne pas oublier de définir le DataContext avec l'instance de notre 1ère VM
+            this.DataContext = new MainViewModel();
+
             LoadDashboard();
             txtUtilisateur.Text = "Admin";
         }
 
         private void LoadPage(UserControl page)
         {
-            ContentArea.Content = page;
+            //ContentArea.Content = page;
         }
 
         private void LoadDashboard()
