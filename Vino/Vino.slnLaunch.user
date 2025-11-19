@@ -7,7 +7,7 @@
         "Action": "StartWithoutDebugging"
       },
       {
-        "Path": "VinoApp.Desktop\\VinoWpf.csproj",
+        "Path": "VinoWpf\\VinoWpf.csproj",
         "Action": "Start"
       }
     ]
