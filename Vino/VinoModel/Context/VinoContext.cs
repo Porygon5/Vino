@@ -3,7 +3,7 @@ using System.Reflection.Emit;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Entities;
 
-namespace Vino.Context
+namespace VinoModel.Context
 {
     public class VinoContext : DbContext
     {
