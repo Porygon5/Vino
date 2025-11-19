@@ -26,5 +26,34 @@ namespace Vino.Context
 
         }
 
+        //convention de nommage pour postgres en snake case
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Utilisateur>()
+                .ToTable("utilisateurs");
+            modelBuilder.Entity<Client>()
+                .ToTable("clients");
+            modelBuilder.Entity<Fournisseur>()
+                .ToTable("fournisseurs");
+            modelBuilder.Entity<FamilleArticle>()
+                .ToTable("familles_articles");
+            modelBuilder.Entity<Article>()
+                .ToTable("articles");
+            modelBuilder.Entity<CommandeClient>()
+                .ToTable("commandes_clients");
+            modelBuilder.Entity<CommandeFournisseur>()
+                .ToTable("commandes_fournisseurs");
+            modelBuilder.Entity<CommandeClientDetail>()
+                .ToTable("commandes_clients_details");
+            modelBuilder.Entity<CommandeFournisseurDetail>()
+                .ToTable("commandes_fournisseurs_details");
+            modelBuilder.Entity<Inventaire>()
+                .ToTable("inventaires");
+            modelBuilder.Entity<InventaireDetail>()
+                .ToTable("inventaires_details");     
+            modelBuilder.Entity<PanierDetail>()
+                .ToTable("paniers_details");
+        }
+
     }
 }
