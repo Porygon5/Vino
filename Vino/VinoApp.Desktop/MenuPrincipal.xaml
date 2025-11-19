@@ -69,7 +69,7 @@
             </Grid>
         </materialDesign:Card>
 
-        <!-- Tabs -->
+        <!-- Tabs --><!--
         <TabControl Grid.Row="1" 
                     BorderThickness="0" 
                     Background="White"
@@ -85,7 +85,30 @@
             <TabItem Header="Commandes clients" Tag="CommandesClients"/>
             <TabItem Header="Inventaire (Régularisation)" Tag="Inventaire"/>
 
-        </TabControl>
+        </TabControl>-->
+
+        <Menu Grid.Row="1"
+              Background="Black"
+              x:Name="MainMenu"
+              Style="{StaticResource MaterialDesignMenu}">
+
+            <MenuItem Header="Articles">
+                <MenuItem Header="Articles" 
+                              Tag="Articles"/>
+                <MenuItem Header="Types d'articles (Familles)" 
+                              Tag="Familles"/>
+            </MenuItem>
+                <MenuItem Header="Fournisseurs" 
+                          Tag="Fournisseurs"/>
+                <MenuItem Header="Clients" 
+                          Tag="Clients"/>
+                <MenuItem Header="Commandes fournisseurs" 
+                          Tag="CommandesFournisseurs"/>
+                <MenuItem Header="Commandes clients" 
+                          Tag="CommandesClients"/>
+            <MenuItem Header="Inventaire (Régularisation)" 
+                          Tag="Inventaire"/>
+        </Menu>
 
         <!-- Content Area -->
         <materialDesign:Card Grid.Row="2" Margin="20">
