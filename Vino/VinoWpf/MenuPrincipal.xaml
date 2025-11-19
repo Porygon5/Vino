@@ -2,95 +2,264 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-        Title="Gestion de Cave - Dashboard" 
-        Height="750" 
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.FontWeight="Medium"
+        TextElement.FontSize="14"
+        FontFamily="{materialDesign:MaterialDesignFont}"
+        Title="VINO - Système de Gestion de Cave à Vin" 
+        Height="700" 
         Width="1200"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource MaterialDesignPaper}"
-        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
-        TextElement.FontWeight="Regular"
-        TextElement.FontSize="13"
-        FontFamily="{DynamicResource MaterialDesignFont}">
+        WindowState="Maximized">
 
     <Window.Resources>
-        <Style TargetType="TabItem" BasedOn="{StaticResource MaterialDesignTabItem}">
-            <Setter Property="Padding" Value="15,10"/>
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="FontSize" Value="14"/>
-        </Style>
-
-        <Style x:Key="LogoutButtonStyle" BasedOn="{StaticResource MaterialDesignRaisedButton}" TargetType="Button">
-            <Setter Property="Background" Value="#673AB7"/>
+        <!-- Style pour les boutons du menu -->
+        <Style x:Key="MenuButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="15"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Padding" Value="20,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="materialDesign:ButtonProgressAssist.IsIndeterminate" Value="False"/>
+            <Setter Property="Margin" Value="0,2"/>
         </Style>
     </Window.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <!-- Header -->
-        <materialDesign:Card Grid.Row="0" Padding="20" Margin="0">
-            <Grid Background="White">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+        <!-- Menu latéral gauche -->
+        <Border Grid.Column="0" Background="{DynamicResource PrimaryHueDarkBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <!-- Logo/Title -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <materialDesign:PackIcon Kind="Wine" Width="40" Height="40" Foreground="#673AB7" Margin="0,0,15,0"/>
-                    <TextBlock Text="Vino Gestion" FontSize="28" FontWeight="Bold" VerticalAlignment="Center" Foreground="#333"/>
+                <!-- En-tête avec logo -->
+                <StackPanel Grid.Row="0" Margin="0,20,0,30">
+                    <materialDesign:PackIcon Kind="GlassWine" 
+                                            Width="60" 
+                                            Height="60" 
+                                            HorizontalAlignment="Center"
+                                            Foreground="White"/>
+                    <TextBlock Text="VINO" 
+                              FontSize="28" 
+                              FontWeight="Bold" 
+                              HorizontalAlignment="Center" 
+                              Foreground="White"
+                              Margin="0,10,0,0"/>
+                    <TextBlock Text="Gestion de Cave" 
+                              FontSize="12" 
+                              HorizontalAlignment="Center" 
+                              Foreground="White"
+                              Opacity="0.8"/>
                 </StackPanel>
 
-                <!-- Auto Reapprovisionnement -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,40,0">
-                    <TextBlock Text="Reapprovionnement automatique :" FontSize="14" VerticalAlignment="Center" Margin="0,0,15,0"/>
-                    <CheckBox Content="Activé" 
-                              IsChecked="{Binding IsAutoReapproEnabled, Mode=TwoWay}" 
-                              VerticalAlignment="Center"
-                              Style="{StaticResource MaterialDesignCheckBox}"/>
-                </StackPanel>
+                <!-- Menu de navigation -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
 
-                <!-- Logout Button -->
-                <Button Grid.Column="2" 
-                        Content="Déconnexion" 
-                        Style="{StaticResource LogoutButtonStyle}" 
-                        Command="{Binding LogoutCommand}"
-                        materialDesign:ButtonProgressAssist.IsIndeterminate="False"/>
+                        <!-- Gestion des articles -->
+                        <Separator Background="White" Opacity="0.2" Margin="10,10"/>
+                        <TextBlock Text="GESTION" 
+                                  Foreground="White" 
+                                  Opacity="0.6" 
+                                  FontSize="11" 
+                                  Margin="20,5"/>
+
+                        <Button x:Name="btnArticles" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnArticles_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="BottleWine" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Articles" 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="btnFamilles" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnFamilles_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="FormatListBulleted" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Familles" 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="btnInventaire" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnInventaire_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ClipboardList" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Inventaire" 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Commandes -->
+                        <Separator Background="White" Opacity="0.2" Margin="10,10"/>
+                        <TextBlock Text="COMMANDES" 
+                                  Foreground="White" 
+                                  Opacity="0.6" 
+                                  FontSize="11" 
+                                  Margin="20,5"/>
+
+                        <Button x:Name="btnCommandesFournisseur" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnCommandesFournisseur_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="TruckDelivery" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Commandes Fourn." 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="btnCommandesClient" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnCommandesClient_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="CartOutline" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Commandes Client" 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Annuaire -->
+                        <Separator Background="White" Opacity="0.2" Margin="10,10"/>
+                        <TextBlock Text="CONTACTS" 
+                                  Foreground="White" 
+                                  Opacity="0.6" 
+                                  FontSize="11" 
+                                  Margin="20,5"/>
+
+                        <Button x:Name="btnClients" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnClients_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="AccountMultiple" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Clients" 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="btnFournisseurs" 
+                               Style="{StaticResource MenuButtonStyle}"
+                               Click="BtnFournisseurs_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Store" 
+                                                        Width="24" 
+                                                        Height="24" 
+                                                        VerticalAlignment="Center"/>
+                                <TextBlock Text="Fournisseurs" 
+                                          Margin="15,0,0,0" 
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Pied de page avec utilisateur -->
+                <Border Grid.Row="2" 
+                       BorderBrush="White" 
+                       BorderThickness="0,1,0,0" 
+                       Padding="15"
+                       Opacity="0.8">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <materialDesign:PackIcon Kind="Account" 
+                                                    Width="20" 
+                                                    Height="20" 
+                                                    Foreground="White" 
+                                                    VerticalAlignment="Center"/>
+                            <TextBlock x:Name="txtUtilisateur" 
+                                      Text="Utilisateur" 
+                                      Foreground="White" 
+                                      Margin="10,0,0,0" 
+                                      VerticalAlignment="Center"
+                                      FontSize="13"/>
+                        </StackPanel>
+                        <Button x:Name="btnDeconnexion" 
+                               Content="Déconnexion" 
+                               Style="{StaticResource MaterialDesignOutlinedButton}"
+                               Foreground="White"
+                               BorderBrush="White"
+                               Click="BtnDeconnexion_Click"/>
+                    </StackPanel>
+                </Border>
             </Grid>
-        </materialDesign:Card>
+        </Border>
 
-        <!-- Tabs -->
-        <TabControl Grid.Row="1" 
-                    BorderThickness="0" 
-                    Background="White"
-                    x:Name="MainTabControl" 
-                    SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
-                    Style="{StaticResource MaterialDesignTabControl}">
+        <!-- Zone de contenu principale -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-            <TabItem Header="Articles" IsSelected="True" Tag="Articles"/>
-            <TabItem Header="Types d'articles (Familles)" Tag="Familles"/>
-            <TabItem Header="Fournisseurs" Tag="Fournisseurs"/>
-            <TabItem Header="Clients" Tag="Clients"/>
-            <TabItem Header="Commandes fournisseurs" Tag="CommandesFournisseurs"/>
-            <TabItem Header="Commandes clients" Tag="CommandesClients"/>
-            <TabItem Header="Inventaire (Régularisation)" Tag="Inventaire"/>
+            <!-- Barre supérieure -->
+            <materialDesign:ColorZone Grid.Row="0" 
+                                     Mode="PrimaryMid" 
+                                     Padding="20,15"
+                                     materialDesign:ElevationAssist.Elevation="Dp4">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtTitrePage" 
+                                  Text="Tableau de bord" 
+                                  FontSize="24" 
+                                  FontWeight="SemiBold"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
 
-        </TabControl>
+                    <StackPanel Orientation="Horizontal" 
+                               HorizontalAlignment="Right" 
+                               VerticalAlignment="Center">
+                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                               ToolTip="Notifications">
+                            <materialDesign:PackIcon Kind="Bell" Width="24" Height="24"/>
+                        </Button>
+                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                               ToolTip="Paramètres"
+                               Margin="10,0,0,0">
+                            <materialDesign:PackIcon Kind="Cog" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:ColorZone>
 
-        <!-- Content Area -->
-        <materialDesign:Card Grid.Row="2" Margin="20">
-            <ContentControl x:Name="ModuleContentControl" Margin="20"/>
-        </materialDesign:Card>
-
+            <!-- Contenu dynamique -->
+            <ContentControl x:Name="ContentArea" 
+                           Grid.Row="1" 
+                           Margin="20"/>
+        </Grid>
     </Grid>
 </Window>

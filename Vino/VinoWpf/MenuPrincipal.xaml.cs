@@ -1,28 +1,97 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace VinoWpf
 {
-    /// <summary>
-    /// Logique d'interaction pour MenuPrincipal.xaml
-    /// </summary>
     public partial class MenuPrincipal : Window
     {
         public MenuPrincipal()
         {
             InitializeComponent();
+            LoadDashboard();
+            txtUtilisateur.Text = "Admin";
+        }
+
+        private void LoadPage(UserControl page)
+        {
+            ContentArea.Content = page;
+        }
+
+        private void LoadDashboard()
+        {
+            txtTitrePage.Text = "Tableau de bord";
+            // LoadPage(new DashboardView());
+        }
+
+        private void BtnDashboard_Click(object sender, RoutedEventArgs e)
+        {
+            LoadDashboard();
+        }
+
+        private void BtnArticles_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Gestion des Articles";
+            // LoadPage(new ArticlesView());
+        }
+
+        private void BtnFamilles_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Familles d'Articles";
+            // LoadPage(new FamillesView());
+        }
+
+        private void BtnStock_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Gestion du Stock";
+            // LoadPage(new StockView());
+        }
+
+        private void BtnInventaire_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Inventaire";
+            // LoadPage(new InventaireView());
+        }
+
+        private void BtnCommandesFournisseur_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Commandes Fournisseur";
+            // LoadPage(new CommandesFournisseurView());
+        }
+
+        private void BtnCommandesClient_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Commandes Client";
+            // LoadPage(new CommandesClientView());
+        }
+
+        private void BtnClients_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Clients";
+            // LoadPage(new ClientsView());
+        }
+
+        private void BtnFournisseurs_Click(object sender, RoutedEventArgs e)
+        {
+            txtTitrePage.Text = "Fournisseurs";
+            // LoadPage(new FournisseursView());
+        }
+
+        private void BtnDeconnexion_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show(
+                "Voulez-vous vraiment vous déconnecter ?",
+                "Déconnexion",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+            );
+
+            if (result == MessageBoxResult.Yes)
+            {
+                // Retour à la fenêtre de connexion si elle existe
+                // var loginWindow = new LoginWindow();
+                // loginWindow.Show();
+                this.Close();
+            }
         }
     }
 }
