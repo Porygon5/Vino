@@ -1,0 +1,87 @@
+﻿<Window x:Class="VinoApp.Desktop.MenuPrincipal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion de Cave - Dashboard" Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style TargetType="TabItem">
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#E6E0F8"/>
+                    <Setter Property="Foreground" Value="#673AB7"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="10" Padding="{TemplateBinding Padding}"
+                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ContentPresenter ContentSource="Header"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LogoutButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#673AB7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F8F8F8" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Vino Gestion" FontSize="28" FontWeight="Bold" VerticalAlignment="Center" Foreground="#333"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,40,0">
+                    <TextBlock Text="Réapprovionnement automatique :" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <CheckBox Content="Activé" IsChecked="True" VerticalAlignment="Center"
+                              x:Name="ToggleReapproAuto" Click="ToggleReapproAuto_Click"/>
+                </StackPanel>
+
+                <Button Grid.Column="2" Content="Déconnexion" Style="{StaticResource LogoutButtonStyle}" Click="Nav_Logout_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" BorderThickness="0,0,0,1" BorderBrush="#E0E0E0" Background="White"
+                    Padding="10,0,0,0" x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
+
+            <TabItem Header="Articles" IsSelected="True" Tag="Articles"/>
+            <TabItem Header="Types d'articles (Familles)" Tag="Familles"/>
+            <TabItem Header="Fournisseurs" Tag="Fournisseurs"/>
+            <TabItem Header="Clients" Tag="Clients"/>
+
+            <TabItem Header="Commandes fournisseurs" Tag="CommandesFournisseurs"/>
+            <TabItem Header="Commandes clients" Tag="CommandesClients"/>
+            <TabItem Header="Inventaire (Régularisation)" Tag="Inventaire"/>
+
+        </TabControl>
+
+        <ContentControl Grid.Row="2" x:Name="ModuleContentControl" Margin="20"/>
+
+    </Grid>
+</Window>
