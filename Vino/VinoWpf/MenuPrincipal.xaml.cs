@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace VinoApp.Desktop
+namespace VinoWpf
 {
     /// <summary>
     /// Logique d'interaction pour MenuPrincipal.xaml
@@ -22,7 +22,7 @@ namespace VinoApp.Desktop
     {
         public MenuPrincipal()
         {
-            //InitializeComponent();
+            InitializeComponent();
         }
     }
 }
