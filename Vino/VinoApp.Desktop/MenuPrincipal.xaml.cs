@@ -16,11 +16,11 @@ using System.Windows.Shapes;
 namespace VinoApp.Desktop
 {
     /// <summary>
-    /// Logique d'interaction pour MainWindow.xaml
+    /// Logique d'interaction pour MenuPrincipal.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MenuPrincipal : Window
     {
-        public MainWindow()
+        public MenuPrincipal()
         {
             //InitializeComponent();
         }
