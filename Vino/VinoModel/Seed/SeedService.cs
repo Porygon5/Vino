@@ -49,6 +49,22 @@ namespace VinoModel.Seed
                 result = true;
             }
 
+            if (!context.Utilisateurs.Any())
+            {
+                var adminUser = new Utilisateur
+                {
+                    Nom = "Admin",
+                    Prenom = "Vino",
+                    Email = "admin@admin.fr",
+                    MotDePasse = BCrypt.Net.BCrypt.HashPassword("Admin123"),
+                    EstAdmin = true
+                };
+
+                context.Utilisateurs.Add(adminUser);
+                await context.SaveChangesAsync();
+                result = true;
+            }
+
             return result;
         }
     }
