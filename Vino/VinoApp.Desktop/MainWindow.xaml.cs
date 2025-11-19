@@ -22,7 +22,7 @@ namespace VinoApp.Desktop
     {
         public MainWindow()
         {
-            InitializeComponent();
+            //InitializeComponent();
         }
     }
 }
