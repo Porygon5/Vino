@@ -2,7 +2,6 @@
 using System.Windows.Controls;
 using VinoWpfApp.Services;
 using VinoWpfApp.ViewModels;
-using VinoWpfApp.Services;
 using VinoWpfApp.Views;
 
 namespace VinoWpf

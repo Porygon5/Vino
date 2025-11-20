@@ -10,12 +10,12 @@ namespace VinoWpfApp.ViewModels
     {
         public ObservableCollection<ArticleDto> Articles { get; set; } = null!;
 
-        public List<FamilleArticleDto> FamillesArticles { get => HttpClientService.Instance.FamillesArticles; }
-        public List<FournisseurDto> Fournisseurs { get => HttpClientService.Instance.Fournisseurs; }
+        public List<FamilleArticleDto>? FamillesArticles { get => HttpClientService.Instance.FamillesArticles; }
+        public List<FournisseurDto>? Fournisseurs { get => HttpClientService.Instance.Fournisseurs; }
 
         public ICollectionView Observer { get; set; } = null!;
 
-        public ArticleDto? SelectedArticleDetails;
+        public ArticleDto? SelectedArticleDetails { get; set; }
 
         private string filtre = string.Empty;
         public string Filtre 
