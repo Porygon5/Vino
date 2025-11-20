@@ -159,19 +159,6 @@
                                    FontSize="13"/>
                     </StackPanel>
 
-                    <!-- Information supplémentaire -->
-                    <Border BorderBrush="{DynamicResource MaterialDesignDivider}" 
-                            BorderThickness="0,1,0,0" 
-                            Padding="0,20,0,0"
-                            Margin="0,30,0,0">
-                        <TextBlock TextAlignment="Center"
-                                   Opacity="0.6"
-                                   FontSize="12">
-                            <Run Text="Besoin d'aide ?"/>
-                            <Hyperlink>Contacter le support</Hyperlink>
-                        </TextBlock>
-                    </Border>
-
                 </StackPanel>
             </Grid>
         </Grid>
