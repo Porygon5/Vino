@@ -1,4 +1,4 @@
-﻿using VinoModel.Context;
+﻿using Vino.Context;
 using VinoModel.Entities;
 
 namespace VinoModel.Seed
