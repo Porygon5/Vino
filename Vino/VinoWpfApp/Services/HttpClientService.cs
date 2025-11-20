@@ -3,7 +3,6 @@ using System.Net.Http.Headers;
 using System.Text;
 using Newtonsoft.Json;
 using VinoTransverse.Dto;
-using VinoWpfApp.Services;
 
 namespace VinoWpfApp.Services;
 
@@ -28,6 +27,16 @@ class HttpClientService : HttpClientBase
         }
     }
     #endregion
+
+
+    public List<FamilleArticleDto>? FamillesArticles;
+    public List<FournisseurDto>? Fournisseurs;
+
+    public async Task LoadParametres()
+    {
+        FamillesArticles = await HttpClientService.Instance.GetFamillesArticles();
+        Fournisseurs = await HttpClientService.Instance.GetFournisseurs();
+    }
     public async Task<List<ArticleDto>> GetArticles()
     {
         string route = $"Articles";
@@ -42,6 +51,33 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    public async Task<List<FamilleArticleDto>> GetFamillesArticles()
+    {
+        string route = $"FamilleArticles";
+        var response = await Client.GetAsync(route);
+
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<FamilleArticleDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    public async Task<List<FournisseurDto>> GetFournisseurs()
+    {
+        string route = $"Fournisseurs";
+        var response = await Client.GetAsync(route);
+
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<FournisseurDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
     // -- PARTIE LOGIN --
     public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)
     {
@@ -67,7 +103,17 @@ class HttpClientService : HttpClientBase
             return loginResponse;
         }
 
-        // Gestion basique des erreurs
+        // Gestion des erreurs avec lecture du message de l'API
+        var errorContent = await response.Content.ReadAsStringAsync();
+        
+        // Si l'API renvoie un message, l'utiliser, sinon utiliser le ReasonPhrase
+        if (!string.IsNullOrWhiteSpace(errorContent) && errorContent.Length < 200)
+        {
+            // Nettoyer les guillemets si c'est juste une string JSON
+            errorContent = errorContent.Trim('\"');
+            throw new Exception(errorContent);
+        }
+        
         throw new Exception($"Echec connexion : {response.ReasonPhrase}");
     }
     public void Logout()

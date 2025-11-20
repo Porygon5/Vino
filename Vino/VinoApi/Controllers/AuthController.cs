@@ -4,7 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Vino.Context;
+using VinoModel.Context;
 using VinoTransverse.Dto;
 
 [Route("api/[controller]")]

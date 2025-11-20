@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Vino.Context;
+using VinoModel.Context;
 using VinoModel.Seed;
 
 var builder = WebApplication.CreateBuilder(args);

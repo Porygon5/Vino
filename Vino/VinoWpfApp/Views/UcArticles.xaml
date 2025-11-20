@@ -5,21 +5,13 @@
              Background="Transparent">
 
     <UserControl.Resources>
-        <!-- Style pour les cartes de statistiques -->
-        <Style x:Key="StatCardStyle" TargetType="materialDesign:Card">
-            <Setter Property="Padding" Value="20"/>
-            <Setter Property="Margin" Value="0,0,15,0"/>
-            <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp2"/>
-        </Style>
 
         <!-- Style pour les boutons d'action -->
         <Style x:Key="ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
             <Setter Property="Margin" Value="5,0"/>
-            <Setter Property="Height" Value="36"/>
+            <Setter Property="Height" Value="32"/>
         </Style>
 
-        <!-- Convertisseur pour le statut du stock -->
-        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
     </UserControl.Resources>
 
     <Grid>
@@ -29,99 +21,10 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Cartes de statistiques --><!--
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
-            --><!-- Total Articles --><!--
-            <materialDesign:Card Style="{StaticResource StatCardStyle}" Width="200">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <materialDesign:PackIcon Kind="BottleWine" 
-                                               Width="32" 
-                                               Height="32" 
-                                               Foreground="{DynamicResource PrimaryHueMidBrush}"
-                                               VerticalAlignment="Center"/>
-                        <StackPanel Margin="15,0,0,0">
-                            <TextBlock Text="Total Articles" 
-                                     FontSize="12" 
-                                     Opacity="0.6"/>
-                            <TextBlock Text="{Binding TotalArticles}" 
-                                     FontSize="28" 
-                                     FontWeight="Bold"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-            </materialDesign:Card>
-
-            --><!-- Stock Total --><!--
-            <materialDesign:Card Style="{StaticResource StatCardStyle}" Width="200">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <materialDesign:PackIcon Kind="Package" 
-                                               Width="32" 
-                                               Height="32" 
-                                               Foreground="{DynamicResource SecondaryHueMidBrush}"
-                                               VerticalAlignment="Center"/>
-                        <StackPanel Margin="15,0,0,0">
-                            <TextBlock Text="Stock Total" 
-                                     FontSize="12" 
-                                     Opacity="0.6"/>
-                            <TextBlock Text="{Binding StockTotal, StringFormat=N0}" 
-                                     FontSize="28" 
-                                     FontWeight="Bold"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-            </materialDesign:Card>
-
-            --><!-- Alertes Stock --><!--
-            <materialDesign:Card Style="{StaticResource StatCardStyle}" Width="200">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <materialDesign:PackIcon Kind="AlertCircle" 
-                                               Width="32" 
-                                               Height="32" 
-                                               Foreground="#F44336"
-                                               VerticalAlignment="Center"/>
-                        <StackPanel Margin="15,0,0,0">
-                            <TextBlock Text="Alertes Stock" 
-                                     FontSize="12" 
-                                     Opacity="0.6"/>
-                            <TextBlock Text="{Binding AlertesStock}" 
-                                     FontSize="28" 
-                                     FontWeight="Bold"
-                                     Foreground="#F44336"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-            </materialDesign:Card>
-
-            --><!-- Valeur Stock --><!--
-            <materialDesign:Card Style="{StaticResource StatCardStyle}" Width="220">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                        <materialDesign:PackIcon Kind="CurrencyEur" 
-                                               Width="32" 
-                                               Height="32" 
-                                               Foreground="#4CAF50"
-                                               VerticalAlignment="Center"/>
-                        <StackPanel Margin="15,0,0,0">
-                            <TextBlock Text="Valeur Stock" 
-                                     FontSize="12" 
-                                     Opacity="0.6"/>
-                            <TextBlock Text="{Binding ValeurStock, StringFormat=C2}" 
-                                     FontSize="24" 
-                                     FontWeight="Bold"
-                                     Foreground="#4CAF50"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-            </materialDesign:Card>
-        </StackPanel>
-
-        --><!-- Barre d'outils --><!--
+        <!--Barre d'outils--> 
         <materialDesign:Card Grid.Row="1" 
-                            Padding="15" 
-                            Margin="0,0,0,20"
+                            Padding="8" 
+                            Margin="0,0,0,8"
                             materialDesign:ElevationAssist.Elevation="Dp1">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -129,13 +32,13 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                --><!-- Recherche et filtres --><!--
+                 <!--Recherche et filtres--> 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBox materialDesign:HintAssist.Hint="Rechercher (référence, libellé, maison...)"
                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                            Width="350"
-                            Margin="0,0,15,0"
-                            Text="{Binding RechercheTexte, UpdateSourceTrigger=PropertyChanged}">
+                            Width="300"
+                            Margin="0,0,12,0"
+                            Text="{Binding Filtre, UpdateSourceTrigger=PropertyChanged}">
                         <TextBox.Resources>
                             <Style TargetType="Border">
                                 <Setter Property="CornerRadius" Value="4"/>
@@ -144,52 +47,38 @@
                     </TextBox>
 
                     <ComboBox materialDesign:HintAssist.Hint="Famille"
-                             Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                             Width="180"
-                             Margin="0,0,15,0"
-                             ItemsSource="{Binding Familles}"
-                             DisplayMemberPath="Libelle"
-                             SelectedItem="{Binding FamilleSelectionnee}"/>
+                            Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                            Width="160"
+                            Margin="0,0,12,0"
+                            ItemsSource="{Binding FamillesArticles}"
+                            DisplayMemberPath="Libelle"
+                            SelectedItem="{Binding FamilleSelectionnee}"/>
 
                     <ComboBox materialDesign:HintAssist.Hint="Fournisseur"
                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                             Width="180"
+                             Width="160"
                              ItemsSource="{Binding Fournisseurs}"
-                             DisplayMemberPath="RaisonSociale"
+                             DisplayMemberPath="Nom"
                              SelectedItem="{Binding FournisseurSelectionne}"/>
 
                     <Button Style="{StaticResource MaterialDesignIconButton}"
                            ToolTip="Réinitialiser les filtres"
                            Command="{Binding ResetFiltresCommand}"
-                           Margin="10,0,0,0">
-                        <materialDesign:PackIcon Kind="FilterRemove" Width="24" Height="24"/>
-                    </Button>
+                           Margin="8,0,0,0">
+                        <materialDesign:PackIcon Kind="FilterRemove" Width="20" Height="20"/>
+                    </Button>           
                 </StackPanel>
 
-                --><!-- Boutons d'action --><!--
+                 <!--Boutons d'action--> 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Style="{StaticResource ActionButtonStyle}"
                            Command="{Binding NouveauArticleCommand}">
                         <StackPanel Orientation="Horizontal">
                             <materialDesign:PackIcon Kind="Plus" 
-                                                   Width="20" 
-                                                   Height="20" 
+                                                   Width="18" 
+                                                   Height="18" 
                                                    VerticalAlignment="Center"/>
                             <TextBlock Text="NOUVEL ARTICLE" 
-                                      Margin="8,0,0,0" 
-                                      VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button Style="{StaticResource ActionButtonStyle}"
-                           Background="{DynamicResource SecondaryHueMidBrush}"
-                           Command="{Binding ExporterCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="FileExport" 
-                                                   Width="20" 
-                                                   Height="20" 
-                                                   VerticalAlignment="Center"/>
-                            <TextBlock Text="EXPORTER" 
                                       Margin="8,0,0,0" 
                                       VerticalAlignment="Center"/>
                         </StackPanel>
@@ -199,11 +88,11 @@
                            ToolTip="Actualiser"
                            Command="{Binding ActualiserCommand}"
                            Margin="5,0,0,0">
-                        <materialDesign:PackIcon Kind="Refresh" Width="24" Height="24"/>
+                        <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20"/>
                     </Button>
                 </StackPanel>
             </Grid>
-        </materialDesign:Card>-->
+        </materialDesign:Card>
 
         <!-- DataGrid des articles -->
         <materialDesign:Card Grid.Row="2" 
@@ -302,58 +191,28 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <!-- Statut Stock -->
-                        <DataGridTemplateColumn Header="STATUT" Width="100">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border CornerRadius="12" 
-                                           Padding="8,4"
-                                           HorizontalAlignment="Center">
-                                        <Border.Style>
-                                            <Style TargetType="Border">
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding StatutStock}" Value="Rupture">
-                                                        <Setter Property="Background" Value="#F44336"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding StatutStock}" Value="Faible">
-                                                        <Setter Property="Background" Value="#FF9800"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding StatutStock}" Value="Moyen">
-                                                        <Setter Property="Background" Value="#FFC107"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding StatutStock}" Value="OK">
-                                                        <Setter Property="Background" Value="#4CAF50"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Border.Style>
-                                        <TextBlock Text="{Binding StatutStock}" 
-                                                 Foreground="White"
-                                                 FontSize="11"
-                                                 FontWeight="SemiBold"/>
-                                    </Border>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-
                         <!-- Actions -->
                         <DataGridTemplateColumn Header="ACTIONS" Width="150">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Width="30" Height="30"
                                                ToolTip="Modifier"
                                                Command="{Binding DataContext.ModifierArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}">
                                             <materialDesign:PackIcon Kind="Pencil" Width="20" Height="20"/>
                                         </Button>
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Width="30" Height="30"
+                                               
                                                ToolTip="Détails"
                                                Command="{Binding DataContext.DetailsArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}">
                                             <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20"/>
                                         </Button>
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Width="30" Height="30"
                                                ToolTip="Supprimer"
                                                Command="{Binding DataContext.SupprimerArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}"
