@@ -73,7 +73,14 @@ namespace VinoWpfApp.ViewModels
                 // Appel API réel via le Service
                 var result = await HttpClientService.Instance.LoginAsync(loginDto);
 
-                // stocker les infos en session pour réutilisation
+                // Vérifier que l'utilisateur est admin
+                if (!result.EstAdmin)
+                {
+                    ErrorMessage = "Accès refusé : Seuls les administrateurs peuvent accéder à cette application.";
+                    return;
+                }
+
+                // Stocker les infos en session
                 Session.Token = result.Token;
                 Session.UserInfo = result;
 

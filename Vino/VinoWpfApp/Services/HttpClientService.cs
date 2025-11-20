@@ -67,7 +67,17 @@ class HttpClientService : HttpClientBase
             return loginResponse;
         }
 
-        // Gestion basique des erreurs
+        // Gestion des erreurs avec lecture du message de l'API
+        var errorContent = await response.Content.ReadAsStringAsync();
+        
+        // Si l'API renvoie un message, l'utiliser, sinon utiliser le ReasonPhrase
+        if (!string.IsNullOrWhiteSpace(errorContent) && errorContent.Length < 200)
+        {
+            // Nettoyer les guillemets si c'est juste une string JSON
+            errorContent = errorContent.Trim('\"');
+            throw new Exception(errorContent);
+        }
+        
         throw new Exception($"Echec connexion : {response.ReasonPhrase}");
     }
     public void Logout()
