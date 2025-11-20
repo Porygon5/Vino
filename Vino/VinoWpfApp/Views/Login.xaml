@@ -44,7 +44,7 @@
                         <materialDesign:PackIcon Kind="GlassWine" 
                                                  Width="80" Height="80" 
                                                  HorizontalAlignment="Center"
-                                                 Foreground="White" 
+                                                 Foreground="{DynamicResource Primary}" 
                                                  Opacity="0.95"/>
 
                         <TextBlock Text="VINO" 

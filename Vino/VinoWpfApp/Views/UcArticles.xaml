@@ -52,14 +52,14 @@
                             Margin="0,0,12,0"
                             ItemsSource="{Binding FamillesArticles}"
                             DisplayMemberPath="Libelle"
-                            SelectedItem="{Binding FamilleSelectionnee}"/>
+                            SelectedItem="{Binding FamilleCourante}"/>
 
                     <ComboBox materialDesign:HintAssist.Hint="Fournisseur"
                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
                              Width="160"
                              ItemsSource="{Binding Fournisseurs}"
                              DisplayMemberPath="Nom"
-                             SelectedItem="{Binding FournisseurSelectionne}"/>
+                             SelectedItem="{Binding FournisseurCourant}"/>
 
                     <Button Style="{StaticResource MaterialDesignIconButton}"
                            ToolTip="Réinitialiser les filtres"
