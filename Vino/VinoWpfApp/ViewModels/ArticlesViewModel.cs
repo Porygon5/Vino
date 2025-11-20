@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
-using Nimbus2025Wpf.Services;
+using VinoWpfApp.Services;
 using VinoTransverse.Dto;
 
 namespace VinoWpfApp.ViewModels
