@@ -27,8 +27,8 @@ class HttpClientService : HttpClientBase
     #endregion
 
 
-    public List<FamilleArticleDto> FamillesArticles;
-    public List<FournisseurDto> Fournisseurs;
+    public List<FamilleArticleDto>? FamillesArticles;
+    public List<FournisseurDto>? Fournisseurs;
 
     public async Task LoadParametres()
     {
