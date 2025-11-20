@@ -2,6 +2,8 @@
 using System.Windows.Controls;
 using VinoWpfApp.Services;
 using VinoWpfApp.ViewModels;
+using VinoWpfApp.Services;
+using VinoWpfApp.Views;
 
 namespace VinoWpf
 {
@@ -16,6 +18,18 @@ namespace VinoWpf
             _ = HttpClientService.Instance.LoadParametres();
 
             txtUtilisateur.Text = "Admin";
+            LoadDashboard();
+            
+            // Afficher les infos de l'utilisateur connecté depuis la Session
+            if (Session.UserInfo != null)
+            {
+                txtUtilisateur.Text = $"{Session.UserInfo.Prenom} {Session.UserInfo.Nom}" + 
+                                      (Session.UserInfo.EstAdmin ? " (Admin)" : " (Utilisateur)");
+            }
+            else
+            {
+                txtUtilisateur.Text = "Utilisateur non identifié";
+            }
         }
 
         private void LoadPage(UserControl page)
@@ -93,9 +107,17 @@ namespace VinoWpf
 
             if (result == MessageBoxResult.Yes)
             {
-                // Retour à la fenêtre de connexion si elle existe
-                // var loginWindow = new LoginWindow();
-                // loginWindow.Show();
+                // Nettoyer la session
+                Session.Token = null;
+                Session.UserInfo = null;
+                
+                // Déconnecter du HttpClient
+                HttpClientService.Instance.Logout();
+                
+                // Retour à la fenêtre de connexion
+                var loginWindow = new Login();
+                loginWindow.Show();
+                
                 this.Close();
             }
         }

@@ -1,5 +1,7 @@
-﻿using Newtonsoft.Json;
-using System.DirectoryServices;
+﻿using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using Newtonsoft.Json;
 using VinoTransverse.Dto;
 
 namespace VinoWpfApp.Services;
@@ -76,4 +78,49 @@ class HttpClientService : HttpClientBase
         }
         throw new Exception(response.ReasonPhrase);
     }
+    // -- PARTIE LOGIN --
+    public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)
+    {
+        string route = "Auth/login";
+
+        // 1. Sérialisation des identifiants en JSON
+        var jsonContent = JsonConvert.SerializeObject(request);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+        // 2. Envoi de la requête POST
+        var response = await Client.PostAsync(route, content);
+
+        if (response.IsSuccessStatusCode)
+        {
+            var resultJson = await response.Content.ReadAsStringAsync();
+            var loginResponse = JsonConvert.DeserializeObject<LoginResponseDto>(resultJson)
+                                ?? throw new FormatException($"Erreur de format lors du login");
+
+            // 3. On injecte le Token dans le client HTTP pour les futures requêtes
+            Client.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", loginResponse.Token);
+
+            return loginResponse;
+        }
+
+        // Gestion des erreurs avec lecture du message de l'API
+        var errorContent = await response.Content.ReadAsStringAsync();
+        
+        // Si l'API renvoie un message, l'utiliser, sinon utiliser le ReasonPhrase
+        if (!string.IsNullOrWhiteSpace(errorContent) && errorContent.Length < 200)
+        {
+            // Nettoyer les guillemets si c'est juste une string JSON
+            errorContent = errorContent.Trim('\"');
+            throw new Exception(errorContent);
+        }
+        
+        throw new Exception($"Echec connexion : {response.ReasonPhrase}");
+    }
+    public void Logout()
+    {
+        // On retire le token des headers
+        Client.DefaultRequestHeaders.Authorization = null;
+    }
+
+    // -- FIN PARTIE LOGIN --
 }

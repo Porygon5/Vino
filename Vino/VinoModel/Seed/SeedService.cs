@@ -135,16 +135,33 @@ namespace VinoModel.Seed
             }
             if (!context.Utilisateurs.Any())
             {
-                var adminUser = new Utilisateur
+                // Générer les hash BCrypt valides avec la version 2a
+                var adminPasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin123", workFactor: 11);
+                var userPasswordHash = BCrypt.Net.BCrypt.HashPassword("User123", workFactor: 11);
+                
+                var utilisateurs = new List<Utilisateur>
                 {
-                    Nom = "Admin",
-                    Prenom = "Vino",
-                    Email = "admin@admin.fr",
-                    MotDePasse = BCrypt.Net.BCrypt.HashPassword("Admin123"),
-                    EstAdmin = true
+                    // Utilisateur Admin
+                    new Utilisateur
+                    {
+                        Nom = "Admin",
+                        Prenom = "Vino",
+                        Email = "admin@admin.fr",
+                        MotDePasse = adminPasswordHash,
+                        EstAdmin = true
+                    },
+                    // Utilisateur standard (pour tester le blocage)
+                    new Utilisateur
+                    {
+                        Nom = "Dupont",
+                        Prenom = "Jean",
+                        Email = "user@user.fr",
+                        MotDePasse = userPasswordHash,
+                        EstAdmin = false
+                    }
                 };
 
-                context.Utilisateurs.Add(adminUser);
+                context.Utilisateurs.AddRange(utilisateurs);
                 await context.SaveChangesAsync();
                 result = true;
             }
