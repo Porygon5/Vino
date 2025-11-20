@@ -1,4 +1,4 @@
-﻿using VinoModel.Context;
+﻿using Vino.Context;
 using VinoModel.Entities;
 
 namespace VinoModel.Seed
@@ -49,6 +49,90 @@ namespace VinoModel.Seed
                 result = true;
             }
 
+            if (!context.FamillesArticles.Any())
+            {
+                var lstFamilles = new List<FamilleArticle>
+                {
+                    new() { Libelle = "Rouge" },
+                    new() { Libelle = "Blanc" },
+                    new() { Libelle = "Rosé" },
+                    new() { Libelle = "Effervescent" },
+                    new() { Libelle = "Doux" }
+                };
+                context.FamillesArticles.AddRange(lstFamilles);
+                await context.SaveChangesAsync();
+                result = true;
+            }
+
+            if (!context.Articles.Any())
+            {
+                var lstArticles = new List<Article>
+                {
+                    new()
+                    {
+                        Reference = "RM2015CM",
+                        Description = "Un vin rouge d'exception du Médoc.",
+                        Libelle = "Château Margaux 2015",
+                        PrixUnitaireClient = 450.00m,
+                        PrixGroupeClient = 400.00m,
+                        PrixUnitaireFournisseur = 300.00m,
+                        Annee = 2015,
+                        Maison = "Château Margaux",
+                        Volume = 0.75m,
+                        DegreAlcool = 13.5m,
+                        DateCreation = DateTime.UtcNow,
+                        QuantiteActuelle = 20,
+                        QuantiteReservee = 0,
+                        SeuilMinimum = 5,
+                        ReaproAuto = true,
+                        FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rouge").Id,
+                        FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Tariquet").Id
+                    },
+                    new()
+                    {
+                        Reference = "BB2020CB",
+                        Description = "Un vin blanc frais et fruité de Bourgogne.",
+                        Libelle = "Chablis 2020",
+                        PrixUnitaireClient = 30.00m,
+                        PrixGroupeClient = 25.00m,
+                        PrixUnitaireFournisseur = 15.00m,
+                        Annee = 2020,
+                        Maison = "Domaine William Fèvre",
+                        Volume = 0.75m,
+                        DegreAlcool = 12.5m,
+                        DateCreation = DateTime.UtcNow,
+                        QuantiteActuelle = 50,
+                        QuantiteReservee = 0,
+                        SeuilMinimum = 10,
+                        ReaproAuto = true,
+                        FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Blanc").Id,
+                        FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Pelleheaut").Id
+                    },
+                    new()
+                    {
+                        Reference = "RE2019CR",
+                        Description = "Un vin rosé élégant de Provence.",
+                        Libelle = "Rosé de Provence 2019",
+                        PrixUnitaireClient = 25.00m,
+                        PrixGroupeClient = 20.00m,
+                        PrixUnitaireFournisseur = 12.00m,
+                        Annee = 2019,
+                        Maison = "Château de Selle",
+                        Volume = 0.75m,
+                        DegreAlcool = 12.0m,
+                        DateCreation = DateTime.UtcNow,
+                        QuantiteActuelle = 35,
+                        QuantiteReservee = 0,
+                        SeuilMinimum = 8,
+                        ReaproAuto = true,
+                        FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rosé").Id,
+                        FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Joy").Id
+                    }
+                };
+                context.Articles.AddRange(lstArticles);
+                await context.SaveChangesAsync();
+                result = true;
+            }
             if (!context.Utilisateurs.Any())
             {
                 var adminUser = new Utilisateur

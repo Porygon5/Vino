@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VinoModel\VinoModel.csproj" />
+    <ProjectReference Include="..\VinoTransverse\VinoTransverse.csproj" />
   </ItemGroup>
 
 </Project>

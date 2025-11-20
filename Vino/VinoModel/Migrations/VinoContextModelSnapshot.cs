@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using VinoModel.Context;
+using Vino.Context;
 
 #nullable disable
 
@@ -72,7 +72,7 @@ namespace VinoModel.Migrations
                     b.Property<int>("QuantiteReservee")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("ReapronAuto")
+                    b.Property<bool>("ReaproAuto")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Reference")
