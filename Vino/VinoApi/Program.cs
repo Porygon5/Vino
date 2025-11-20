@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using VinoModel.Context;
+using Vino.Context;
 using VinoModel.Seed;
 
 var builder = WebApplication.CreateBuilder(args);

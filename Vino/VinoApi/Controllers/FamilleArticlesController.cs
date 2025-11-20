@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using VinoModel.Context;
+using Vino.Context;
 using VinoModel.Entities;
 
 namespace VinoApi.Controllers
