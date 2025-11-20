@@ -7,7 +7,7 @@
         "Action": "Start"
       },
       {
-        "Path": "VinoApp.Desktop\\VinoWpf.csproj",
+        "Path": "VinoWpfApp\\VinoWpfApp.csproj",
         "Action": "Start"
       }
     ]

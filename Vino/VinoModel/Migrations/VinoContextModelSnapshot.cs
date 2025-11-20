@@ -72,7 +72,7 @@ namespace VinoModel.Migrations
                     b.Property<int>("QuantiteReservee")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("ReapronAuto")
+                    b.Property<bool>("ReaproAuto")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Reference")

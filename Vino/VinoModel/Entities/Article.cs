@@ -19,7 +19,7 @@ namespace VinoModel.Entities
         public int QuantiteActuelle { get; set; }
         public int QuantiteReservee { get; set; }
         public int SeuilMinimum { get; set; }
-        public bool ReapronAuto { get; set; }
+        public bool ReaproAuto { get; set; }
 
         public int FournisseurId { get; set; }
         [DeleteBehavior(DeleteBehavior.Restrict)]
