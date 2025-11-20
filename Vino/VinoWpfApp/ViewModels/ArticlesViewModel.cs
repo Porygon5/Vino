@@ -1,8 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
-using VinoWpfApp.Services;
 using VinoTransverse.Dto;
+using VinoWpfApp.Services;
 
 namespace VinoWpfApp.ViewModels
 {
@@ -10,8 +10,37 @@ namespace VinoWpfApp.ViewModels
     {
         public ObservableCollection<ArticleDto> Articles { get; set; } = null!;
 
+        public List<FamilleArticleDto> FamillesArticles { get => HttpClientService.Instance.FamillesArticles; }
+        public List<FournisseurDto> Fournisseurs { get => HttpClientService.Instance.Fournisseurs; }
+
         public ICollectionView Observer { get; set; } = null!;
 
+        public ArticleDto? SelectedArticleDetails;
+
+        private string filtre = string.Empty;
+        public string Filtre 
+        {
+            get { return filtre; }
+            set
+            {
+                filtre = value;
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    Observer.Filter = null;
+                }
+                else
+                {
+                    Observer.Filter = obj =>
+                    {
+                        ArticleDto article = (ArticleDto)obj;
+                        return article.Reference.Contains(value, StringComparison.InvariantCultureIgnoreCase)
+                            || article.Libelle.Contains(value, StringComparison.InvariantCultureIgnoreCase)
+                            || article.Annee.ToString().Contains(value, StringComparison.InvariantCultureIgnoreCase)
+                            || article.Maison.Contains(value, StringComparison.InvariantCultureIgnoreCase);
+                    };
+                }
+            }
+        }
         public ArticlesViewModel()
         {
             _ = LoadArticlesAsync();
@@ -25,14 +54,10 @@ namespace VinoWpfApp.ViewModels
 
             Observer = CollectionViewSource.GetDefaultView(Articles);
 
-            Observer.SortDescriptions.Add(
-                new SortDescription(nameof(ArticleDto.Libelle), ListSortDirection.Descending)
-            );
-
-            //Observer.CurrentChanged += (sender, e) =>
-            //{
-            //    NotifyPropertyChanged(nameof(SelectedAeroportDetails));
-            //};
+            Observer.CurrentChanged += (sender, e) =>
+            {
+                NotifyPropertyChanged(nameof(SelectedArticleDetails));
+            };
 
             NotifyPropertyChanged(nameof(Articles));
         }

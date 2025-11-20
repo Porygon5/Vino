@@ -13,11 +13,27 @@ namespace VinoWpfApp.ViewModels
     {
         public UserControl ControlAffiche { get; set; } = null!;
 
-
+        private string titre = string.Empty;
+        public string Titre
+        {
+            get
+            {
+                return titre;
+            }
+            set
+            {
+                if (titre != value)
+                {
+                    titre = value;
+                    NotifyPropertyChanged(nameof(Titre));
+                }
+            }
+        }
 
         [RelayCommand]
         private void AfficherArticles()
         {
+            this.Titre = "Articles";
             ControlAffiche = new UcArticles();
             ControlAffiche.DataContext = new ArticlesViewModel();
             NotifyPropertyChanged(nameof(ControlAffiche));

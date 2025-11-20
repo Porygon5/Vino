@@ -46,7 +46,7 @@
                                             Width="60" 
                                             Height="60" 
                                             HorizontalAlignment="Center"
-                                            Foreground="White"/>
+                                            Foreground="{DynamicResource Primary}"/>
                     <TextBlock Text="VINO" 
                               FontSize="28" 
                               FontWeight="Bold" 
@@ -233,8 +233,7 @@
                                      materialDesign:ElevationAssist.Elevation="Dp4">
                 <Grid>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock x:Name="txtTitrePage" 
-                                  Text="Tableau de bord" 
+                        <TextBlock Text="{Binding Titre}" 
                                   FontSize="24" 
                                   FontWeight="SemiBold"
                                   VerticalAlignment="Center"/>
