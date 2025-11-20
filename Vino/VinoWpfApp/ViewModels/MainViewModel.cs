@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 using CommunityToolkit.Mvvm.Input;
+using VinoTransverse.Dto;
 using VinoWpfApp.Views;
 
 namespace VinoWpfApp.ViewModels
@@ -34,8 +30,19 @@ namespace VinoWpfApp.ViewModels
         private void AfficherArticles()
         {
             this.Titre = "Articles";
+            var viewModel = new ArticlesViewModel(this);
             ControlAffiche = new UcArticles();
-            ControlAffiche.DataContext = new ArticlesViewModel();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        [RelayCommand]
+        public void AfficherArticleDetails(ArticleDto article)
+        {
+            this.Titre = $"Détails de l'article - {article.Libelle}";
+            var viewModel = new ArticlesDetailsViewModel(article);
+            ControlAffiche = new UcArticlesDetails();
+            ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
     }

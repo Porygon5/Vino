@@ -230,7 +230,7 @@
             <materialDesign:ColorZone Grid.Row="0" 
                                      Mode="Dark" 
                                      Padding="20,15"
-                                     materialDesign:ElevationAssist.Elevation="Dp4">
+                                     materialDesign:ElevationAssist.Elevation="Dp2">
                 <Grid>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Titre}" 

@@ -9,6 +9,8 @@ namespace VinoWpfApp.ViewModels
 {
     partial class ArticlesViewModel : ViewModelBase
     {
+        private readonly MainViewModel _mainViewModel;
+
         public ObservableCollection<ArticleDto> Articles { get; set; } = null!;
 
         public List<FamilleArticleDto>? FamillesArticles { get => HttpClientService.Instance.FamillesArticles; }
@@ -70,8 +72,9 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
-        public ArticlesViewModel()
+        public ArticlesViewModel(MainViewModel mainViewModel)
         {
+            _mainViewModel = mainViewModel;
             _ = LoadArticlesAsync();
         }
 
@@ -145,6 +148,31 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadArticlesAsync();
             ApplyFilters();
+        }
+
+        [RelayCommand]
+        public void ModifierArticle(ArticleDto article)
+        {
+            _mainViewModel.AfficherArticleDetailsCommand.Execute(article);
+        }
+
+        [RelayCommand]
+        public void DetailsArticle(ArticleDto article)
+        {
+            _mainViewModel.AfficherArticleDetailsCommand.Execute(article);
+        }
+
+        //[RelayCommand]
+        //public async Task SupprimerArticle(ArticleDto article)
+        //{
+        //    // Logique de suppression
+        //}
+
+        [RelayCommand]
+        public void NouveauArticle()
+        {
+            var emptyArticle = new ArticleDto();
+            _mainViewModel.AfficherArticleDetailsCommand.Execute(emptyArticle);
         }
     }
 }
