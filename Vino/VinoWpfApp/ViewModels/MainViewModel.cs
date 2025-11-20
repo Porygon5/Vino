@@ -38,5 +38,14 @@ namespace VinoWpfApp.ViewModels
             ControlAffiche.DataContext = new ArticlesViewModel();
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
+
+        [RelayCommand]
+        private void AfficherFamilles()
+        {
+            this.Titre = "Familles";
+            ControlAffiche = new UcFamilles();
+            ControlAffiche.DataContext = new FamillesViewModel();
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
     }
 }

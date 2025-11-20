@@ -17,7 +17,6 @@ namespace VinoWpf
             _ = HttpClientService.Instance.LoadParametres();
 
             txtUtilisateur.Text = "Admin";
-            LoadDashboard();
             
             // Afficher les infos de l'utilisateur connecté depuis la Session
             if (Session.UserInfo != null)
@@ -34,29 +33,6 @@ namespace VinoWpf
         private void LoadPage(UserControl page)
         {
             //ContentArea.Content = page;
-        }
-
-        private void LoadDashboard()
-        {
-            //txtTitrePage.Text = "Tableau de bord";
-            // LoadPage(new DashboardView());
-        }
-
-        private void BtnDashboard_Click(object sender, RoutedEventArgs e)
-        {
-            LoadDashboard();
-        }
-
-        private void BtnArticles_Click(object sender, RoutedEventArgs e)
-        {
-            //txtTitrePage.Text = "Gestion des Articles";
-            // LoadPage(new ArticlesView());
-        }
-
-        private void BtnFamilles_Click(object sender, RoutedEventArgs e)
-        {
-            //txtTitrePage.Text = "Familles d'Articles";
-            // LoadPage(new FamillesView());
         }
 
         private void BtnStock_Click(object sender, RoutedEventArgs e)
