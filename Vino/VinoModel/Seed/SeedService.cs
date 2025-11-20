@@ -135,12 +135,15 @@ namespace VinoModel.Seed
             }
             if (!context.Utilisateurs.Any())
             {
+                // Générer un hash BCrypt valide avec la version 2a
+                var passwordHash = BCrypt.Net.BCrypt.HashPassword("Admin123", workFactor: 11);
+                
                 var adminUser = new Utilisateur
                 {
                     Nom = "Admin",
                     Prenom = "Vino",
                     Email = "admin@admin.fr",
-                    MotDePasse = BCrypt.Net.BCrypt.HashPassword("Admin123"),
+                    MotDePasse = passwordHash,
                     EstAdmin = true
                 };
 
