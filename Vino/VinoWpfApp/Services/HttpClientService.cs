@@ -32,11 +32,15 @@ class HttpClientService : HttpClientBase
     public List<FamilleArticleDto>? FamillesArticles;
     public List<FournisseurDto>? Fournisseurs;
 
+
+    // charge les listes de paramètres
     public async Task LoadParametres()
     {
         FamillesArticles = await HttpClientService.Instance.GetFamillesArticles();
         Fournisseurs = await HttpClientService.Instance.GetFournisseurs();
     }
+
+    //Recupère la liste des articles
     public async Task<List<ArticleDto>> GetArticles()
     {
         string route = $"Articles";
@@ -51,6 +55,39 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    //crée un nouvel article
+    public async Task<ArticleDto> CreateArticle(ArticleDto article)
+    {
+        string route = $"Articles";
+        var jsonContent = JsonConvert.SerializeObject(article);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<ArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //modifie un article
+    public async Task<ArticleDto> UpdateArticle(ArticleDto article)
+    {
+        string route = $"Articles/{article.Id}";
+        var jsonContent = JsonConvert.SerializeObject(article);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<ArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //recupère la liste des familles d'articles
     public async Task<List<FamilleArticleDto>> GetFamillesArticles()
     {
         string route = $"FamilleArticles";
@@ -65,6 +102,7 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    //recupère la liste des fournisseurs
     public async Task<List<FournisseurDto>> GetFournisseurs()
     {
         string route = $"Fournisseurs";
@@ -78,6 +116,8 @@ class HttpClientService : HttpClientBase
         }
         throw new Exception(response.ReasonPhrase);
     }
+
+
     // -- PARTIE LOGIN --
     public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)
     {

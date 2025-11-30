@@ -9,6 +9,14 @@ namespace VinoWpfApp.ViewModels
 {
     partial class ArticlesViewModel : ViewModelBase
     {
+
+        //constructeur
+        public ArticlesViewModel(MainViewModel mainViewModel)
+        {
+            _mainViewModel = mainViewModel;
+            _ = LoadArticlesAsync();
+        }
+
         private readonly MainViewModel _mainViewModel;
 
         public ObservableCollection<ArticleDto> Articles { get; set; } = null!;
@@ -47,7 +55,7 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
-        //observer permet trier/filtrer, savoir quel objet est sélectionné
+        //observer permet de trier/filtrer, savoir quel objet est sélectionné
         public ICollectionView Observer { get; set; } = null!;
 
         //article sélectionné
@@ -56,7 +64,7 @@ namespace VinoWpfApp.ViewModels
             get => Observer?.CurrentItem == null ? null : (ArticleDto?)Observer?.CurrentItem!;
         }
 
-        // filtre des articles, sur référence,libellé,année,maison
+        // filtre des articles sur référence,libellé,année,maison
         private string filtre = string.Empty;
         public string Filtre
         {
@@ -72,11 +80,6 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
-        public ArticlesViewModel(MainViewModel mainViewModel)
-        {
-            _mainViewModel = mainViewModel;
-            _ = LoadArticlesAsync();
-        }
 
         private async Task LoadArticlesAsync()
         {
@@ -153,26 +156,25 @@ namespace VinoWpfApp.ViewModels
         [RelayCommand]
         public void ModifierArticle(ArticleDto article)
         {
-            _mainViewModel.AfficherArticleDetailsCommand.Execute(article);
+            _mainViewModel.AfficherArticleDetails(article);
         }
 
         [RelayCommand]
         public void DetailsArticle(ArticleDto article)
         {
-            _mainViewModel.AfficherArticleDetailsCommand.Execute(article);
+            _mainViewModel.AfficherArticleDetails(article);
         }
 
         //[RelayCommand]
         //public async Task SupprimerArticle(ArticleDto article)
         //{
-        //    // Logique de suppression
         //}
 
         [RelayCommand]
         public void NouveauArticle()
         {
             var emptyArticle = new ArticleDto();
-            _mainViewModel.AfficherArticleDetailsCommand.Execute(emptyArticle);
+            DetailsArticle(emptyArticle);
         }
     }
 }

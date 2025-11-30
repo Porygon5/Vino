@@ -111,11 +111,11 @@
                          HeadersVisibility="Column"
                          VerticalScrollBarVisibility="Auto">
 
-                    <!--<DataGrid.InputBindings>
+                    <DataGrid.InputBindings>
                         <MouseBinding MouseAction="LeftDoubleClick" 
                                     Command="{Binding DetailsArticleCommand}" 
-                                    CommandParameter="{Binding ArticleSelectionne}"/>
-                    </DataGrid.InputBindings>-->
+                                    CommandParameter="{Binding ArticleCourant}"/>
+                    </DataGrid.InputBindings>
 
                     <DataGrid.Columns>
                         <!-- Référence -->
@@ -205,14 +205,6 @@
                                         </Button>
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
                                                Width="30" Height="30"
-                                               
-                                               ToolTip="Détails"
-                                               Command="{Binding DataContext.DetailsArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                               CommandParameter="{Binding}">
-                                            <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20"/>
-                                        </Button>
-                                        <Button Style="{StaticResource MaterialDesignIconButton}"
-                                               Width="30" Height="30"
                                                ToolTip="Supprimer"
                                                Command="{Binding DataContext.SupprimerArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}"
@@ -225,14 +217,6 @@
                         </DataGridTemplateColumn>
                     </DataGrid.Columns>
                 </DataGrid>
-
-                <!-- Indicateur de chargement --><!--
-                <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}"
-                            Value="0"
-                            IsIndeterminate="True"
-                            Width="50"
-                            Height="50"
-                            Visibility="{Binding EstEnChargement, Converter={StaticResource BoolToVisibility}}"/>-->
             </Grid>
         </materialDesign:Card>
     </Grid>

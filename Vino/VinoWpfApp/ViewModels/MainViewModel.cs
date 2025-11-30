@@ -27,7 +27,7 @@ namespace VinoWpfApp.ViewModels
         }
 
         [RelayCommand]
-        private void AfficherArticles()
+        public void AfficherArticles()
         {
             this.Titre = "Articles";
             var viewModel = new ArticlesViewModel(this);
@@ -40,7 +40,7 @@ namespace VinoWpfApp.ViewModels
         public void AfficherArticleDetails(ArticleDto article)
         {
             this.Titre = $"Détails de l'article - {article.Libelle}";
-            var viewModel = new ArticlesDetailsViewModel(article);
+            var viewModel = new ArticlesDetailsViewModel(this,article);
             ControlAffiche = new UcArticlesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
