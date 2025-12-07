@@ -177,6 +177,38 @@ class HttpClientService : HttpClientBase
     }
     #endregion
 
+    #region Inventaire
+    //Recupère la liste des inventaires
+    public async Task<List<InventaireDto>> GetInventaires()
+    {
+        string route = $"Inventaires";
+        var response = await Client.GetAsync(route);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<InventaireDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //crée un nouvel inventaire
+    public async Task<InventaireDto> CreateInventaire(InventaireDto inventaire)
+    {
+        string route = $"Inventaires";
+        var jsonContent = JsonConvert.SerializeObject(inventaire);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<InventaireDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+    #endregion
+
     #region Login
     // -- PARTIE LOGIN --
     public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)

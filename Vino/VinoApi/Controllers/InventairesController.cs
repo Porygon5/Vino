@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +24,15 @@ namespace VinoApi.Controllers
 
         // GET: api/Inventaires
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Inventaire>>> GetInventaires()
+        public async Task<ActionResult<IEnumerable<InventaireDto>>> GetInventaires()
         {
-            return await _context.Inventaires.ToListAsync();
+            return await _context.Inventaires
+                .Select(i => new InventaireDto
+                {
+                    Id = i.Id,
+                    Date = i.Date,
+                })
+                .ToListAsync();
         }
 
         // GET: api/Inventaires/5
@@ -45,14 +52,22 @@ namespace VinoApi.Controllers
         // PUT: api/Inventaires/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutInventaire(int id, Inventaire inventaire)
+        public async Task<IActionResult> PutInventaire(int id, InventaireDto inventaire)
         {
             if (id != inventaire.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(inventaire).State = EntityState.Modified;
+            var inventaireEntity = await _context.Inventaires.FindAsync(id);
+            if (inventaireEntity == null)
+            {
+                return NotFound();
+            }
+
+            inventaireEntity.Date = inventaire.Date;
+
+            _context.Entry(inventaireEntity).State = EntityState.Modified;
 
             try
             {
