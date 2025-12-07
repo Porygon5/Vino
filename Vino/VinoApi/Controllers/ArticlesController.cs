@@ -136,7 +136,7 @@ namespace VinoApi.Controllers
         // POST: api/Articles
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Article>> PostArticle(ArticleDto article)
+        public async Task<ActionResult<ArticleDto>> PostArticle(ArticleDto article)
         {
             var newArticle = new Article
             {

@@ -40,6 +40,7 @@ class HttpClientService : HttpClientBase
         Fournisseurs = await HttpClientService.Instance.GetFournisseurs();
     }
 
+    #region Articles
     //Recupère la liste des articles
     public async Task<List<ArticleDto>> GetArticles()
     {
@@ -87,6 +88,19 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    // supprime un article
+    public async Task DeleteArticle(int articleId)
+    {
+        string route = $"Articles/{articleId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+    }
+    #endregion
+
+    #region Familles Articles
     //recupère la liste des familles d'articles
     public async Task<List<FamilleArticleDto>> GetFamillesArticles()
     {
@@ -102,6 +116,51 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    //crée une nouvelle famille d'articles
+    public async Task<FamilleArticleDto> CreateFamilleArticle(FamilleArticleDto familleArticle)
+    {
+        string route = $"FamilleArticles";
+        var jsonContent = JsonConvert.SerializeObject(familleArticle);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<FamilleArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //modifie une famille d'articles
+    public async Task<FamilleArticleDto> UpdateFamilleArticle(FamilleArticleDto familleArticle)
+    {
+        string route = $"FamilleArticles/{familleArticle.Id}";
+        var jsonContent = JsonConvert.SerializeObject(familleArticle);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<FamilleArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //supprime une famille d'articles
+    public async Task DeleteFamilleArticle(int familleArticleId)
+    {
+        string route = $"FamilleArticles/{familleArticleId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+    }
+    #endregion
+
+    #region Fournisseurs
     //recupère la liste des fournisseurs
     public async Task<List<FournisseurDto>> GetFournisseurs()
     {
@@ -116,8 +175,9 @@ class HttpClientService : HttpClientBase
         }
         throw new Exception(response.ReasonPhrase);
     }
+    #endregion
 
-
+    #region Login
     // -- PARTIE LOGIN --
     public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)
     {
@@ -163,4 +223,6 @@ class HttpClientService : HttpClientBase
     }
 
     // -- FIN PARTIE LOGIN --
+
+    #endregion
 }

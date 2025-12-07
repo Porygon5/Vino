@@ -39,9 +39,37 @@ namespace VinoWpfApp.ViewModels
         [RelayCommand]
         public void AfficherArticleDetails(ArticleDto article)
         {
+            if (article == null)
+            {
+                return;
+            }
             this.Titre = $"Détails de l'article - {article.Libelle}";
             var viewModel = new ArticlesDetailsViewModel(this,article);
             ControlAffiche = new UcArticlesDetails();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        [RelayCommand]
+        public void AfficherFamillesArticles()
+        {
+            this.Titre = "Familles d'articles";
+            var viewModel = new FamillesArticlesViewModel(this);
+            ControlAffiche = new UcFamillesArticles();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        [RelayCommand]
+        public void AfficherFamillesArticlesDetails(FamilleArticleDto familleArticle)
+        {
+            if (familleArticle == null)
+            {
+                return;
+            }
+            this.Titre = $"Détails de la famille d'article - {familleArticle.Libelle}";
+            var viewModel = new FamillesArticlesDetailsViewModel(this, familleArticle);
+            ControlAffiche = new UcFamillesArticlesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
         }

@@ -1,7 +1,8 @@
-﻿using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Data;
+using CommunityToolkit.Mvvm.Input;
 using VinoTransverse.Dto;
 using VinoWpfApp.Services;
 
@@ -154,27 +155,47 @@ namespace VinoWpfApp.ViewModels
         }
 
         [RelayCommand]
-        public void ModifierArticle(ArticleDto article)
+        public void ModifierArticle()
         {
-            _mainViewModel.AfficherArticleDetails(article);
+            if (ArticleCourant == null)
+            {
+                return;
+            }
+
+            _mainViewModel.AfficherArticleDetails(ArticleCourant);
         }
 
         [RelayCommand]
-        public void DetailsArticle(ArticleDto article)
+        public async Task SupprimerArticle()
         {
-            _mainViewModel.AfficherArticleDetails(article);
-        }
+            if (ArticleCourant == null)
+            {
+                return;
+            }
 
-        //[RelayCommand]
-        //public async Task SupprimerArticle(ArticleDto article)
-        //{
-        //}
+            var result = MessageBox.Show(
+                $"Voulez-vous vraiment supprimer l'article '{ArticleCourant.Libelle}' ?",
+                "Confirmation de suppression",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            await HttpClientService.Instance.DeleteArticle(ArticleCourant.Id);
+
+            Articles.Remove(ArticleCourant);
+            ApplyFilters();
+
+        }
 
         [RelayCommand]
         public void NouveauArticle()
         {
             var emptyArticle = new ArticleDto();
-            DetailsArticle(emptyArticle);
+            _mainViewModel.AfficherArticleDetails(emptyArticle);
         }
     }
 }

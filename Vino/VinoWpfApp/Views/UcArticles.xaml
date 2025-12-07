@@ -113,8 +113,7 @@
 
                     <DataGrid.InputBindings>
                         <MouseBinding MouseAction="LeftDoubleClick" 
-                                    Command="{Binding DetailsArticleCommand}" 
-                                    CommandParameter="{Binding ArticleCourant}"/>
+                                    Command="{Binding ModifierArticleCommand}"/>
                     </DataGrid.InputBindings>
 
                     <DataGrid.Columns>
@@ -199,15 +198,14 @@
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
                                                Width="30" Height="30"
                                                ToolTip="Modifier"
-                                               Command="{Binding DataContext.ModifierArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                               CommandParameter="{Binding}">
+                                               Command="{Binding DataContext.ModifierArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                                            <!--CommandParameter="{Binding}">-->
                                             <materialDesign:PackIcon Kind="Pencil" Width="20" Height="20"/>
                                         </Button>
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
                                                Width="30" Height="30"
                                                ToolTip="Supprimer"
                                                Command="{Binding DataContext.SupprimerArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                               CommandParameter="{Binding}"
                                                Foreground="#F44336">
                                             <materialDesign:PackIcon Kind="Delete" Width="20" Height="20"/>
                                         </Button>
