@@ -33,7 +33,6 @@ namespace VinoApi.Controllers
                     Id = id.Id,
                     QuantiteAvant = id.QuantiteAvant,
                     QuantiteApres = id.QuantiteApres,
-                    Ecart = id.Ecart,
                     Article = id.Article != null ? new ArticleDto
                     {
                         Id = id.Article.Id,
@@ -53,7 +52,6 @@ namespace VinoApi.Controllers
                         SeuilMinimum = id.Article.SeuilMinimum,
                         ReaproAuto = id.Article.ReaproAuto,
                     } : null,
-                    InventaireId = id.InventaireId
                 })
                 .ToListAsync();
         }

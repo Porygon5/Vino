@@ -102,7 +102,7 @@
 
                         <Button x:Name="btnInventaire" 
                                Style="{StaticResource MenuButtonStyle}"
-                               Click="BtnInventaire_Click">
+                               Command="{Binding AfficherInventairesCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="ClipboardList" 
                                                         Width="24" 

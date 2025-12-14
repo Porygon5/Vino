@@ -27,10 +27,32 @@ namespace VinoApi.Controllers
         public async Task<ActionResult<IEnumerable<InventaireDto>>> GetInventaires()
         {
             return await _context.Inventaires
+                .Include(i => i.InventaireDetails)!
+                .ThenInclude(d => d.Article)
                 .Select(i => new InventaireDto
                 {
                     Id = i.Id,
                     Date = i.Date,
+                    InventaireDetails = i.InventaireDetails!
+                    .Select(d => new InventaireDetailDto
+                    {
+                        Id = d.Id,
+                        QuantiteAvant = d.QuantiteAvant,
+                        QuantiteApres = d.QuantiteApres,
+                        Article = d.Article != null ? new ArticleDto
+                        {
+                            Id = d.Article.Id,
+                            Reference = d.Article.Reference,
+                            Description = d.Article.Description,
+                            Libelle = d.Article.Libelle,
+                            Annee = d.Article.Annee,
+                            Maison = d.Article.Maison,
+                            Volume = d.Article.Volume,
+                            DateCreation = d.Article.DateCreation,
+                            QuantiteActuelle = d.Article.QuantiteActuelle,
+                            QuantiteReservee = d.Article.QuantiteReservee
+                        } : null
+                    }).ToList()
                 })
                 .ToListAsync();
         }

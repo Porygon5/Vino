@@ -44,7 +44,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
             this.Titre = $"Détails de l'article - {article.Libelle}";
-            var viewModel = new ArticlesDetailsViewModel(this,article);
+            var viewModel = new ArticlesDetailsViewModel(this, article);
             ControlAffiche = new UcArticlesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -70,6 +70,30 @@ namespace VinoWpfApp.ViewModels
             this.Titre = $"Détails de la famille d'article - {familleArticle.Libelle}";
             var viewModel = new FamillesArticlesDetailsViewModel(this, familleArticle);
             ControlAffiche = new UcFamillesArticlesDetails();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        [RelayCommand]
+        public void AfficherInventaires()
+        {
+            this.Titre = "Inventaires";
+            var viewModel = new InventairesViewModel(this);
+            ControlAffiche = new UcInventaires();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        [RelayCommand]
+        public void AfficherInventaireDetails(InventaireDto inventaire)
+        {
+            if (inventaire == null)
+            {
+                return;
+            }
+            this.Titre = $"Détails de l'inventaire - {inventaire.Date.ToShortDateString()}";
+            var viewModel = new InventairesDetailsViewModel(this, inventaire);
+            ControlAffiche = new UcInventairesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
         }

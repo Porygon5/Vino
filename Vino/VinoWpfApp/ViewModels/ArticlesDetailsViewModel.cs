@@ -6,6 +6,12 @@ namespace VinoWpfApp.ViewModels
 {
     partial class ArticlesDetailsViewModel : ViewModelBase
     {
+        public ArticlesDetailsViewModel(MainViewModel mainViewModel,ArticleDto article)
+        {
+            _mainViewModel = mainViewModel;
+            ArticleCourant = article ?? new ArticleDto();
+        }
+
         private ArticleDto articleCourant = null!;
         public ArticleDto ArticleCourant
         {
@@ -70,11 +76,6 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
-        public ArticlesDetailsViewModel(MainViewModel mainViewModel,ArticleDto article)
-        {
-            _mainViewModel = mainViewModel;
-            ArticleCourant = article ?? new ArticleDto();
-        }
 
         [RelayCommand]
         public async Task Enregistrer()

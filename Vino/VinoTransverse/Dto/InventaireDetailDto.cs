@@ -13,12 +13,14 @@ namespace VinoTransverse.Dto
         public int Id { get; set; }
         public int QuantiteAvant { get; set; }
         public int QuantiteApres { get; set; }
-
-        [NotMapped]
-        public int Ecart { get; set; }
-
+        public int Ecart
+        {
+            get
+            {
+                return QuantiteApres - QuantiteAvant;
+            }
+        }
         public ArticleDto? Article { get; set; }
 
-        public int InventaireId { get; set; }
     }
 }

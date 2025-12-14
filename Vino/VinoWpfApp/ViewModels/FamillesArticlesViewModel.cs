@@ -35,7 +35,7 @@ namespace VinoWpfApp.ViewModels
             get => Observer?.CurrentItem == null ? null : (FamilleArticleDto?)Observer?.CurrentItem!;
         }
 
-        // filtre des articles sur référence,libellé,année,maison
+        // filtre les familles d'articles sur libellé
         private string filtre = string.Empty;
         public string Filtre
         {

@@ -207,6 +207,17 @@ class HttpClientService : HttpClientBase
         }
         throw new Exception(response.ReasonPhrase);
     }
+
+    //supprime un inventaire
+    public async Task DeleteInventaire(int inventaireId)
+    {
+        string route = $"Inventaires/{inventaireId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+    }
     #endregion
 
     #region Login
