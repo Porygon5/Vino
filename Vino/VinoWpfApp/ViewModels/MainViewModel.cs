@@ -97,5 +97,29 @@ namespace VinoWpfApp.ViewModels
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
+
+        [RelayCommand]
+        public void AfficherFournisseurs()
+        {
+            this.Titre = "Fournisseurs";
+            var viewModel = new FournisseursViewModel(this);
+            ControlAffiche = new UcFournisseurs();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        [RelayCommand]
+        public void AfficherFournisseursDetails(FournisseurDto fournisseur)
+        {
+            if (fournisseur == null)
+            {
+                return;
+            }
+            this.Titre = $"Détails du fournisseur - {fournisseur.Nom}";
+            var viewModel = new FournisseursDetailsViewModel(this, fournisseur);
+            ControlAffiche = new UcFournisseursDetails();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
     }
 }

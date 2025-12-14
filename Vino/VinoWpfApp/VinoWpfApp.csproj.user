@@ -17,6 +17,12 @@
     <Compile Update="Views\UcFamillesArticlesDetails.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Views\UcFournisseurs.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\UcFournisseursDetails.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\UcInventaires.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
