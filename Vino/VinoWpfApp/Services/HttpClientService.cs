@@ -208,6 +208,22 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    //modifie un inventaire
+    public async Task<InventaireDto> UpdateInventaire(InventaireDto inventaire)
+    {
+        string route = $"Inventaires/{inventaire.Id}";
+        var jsonContent = JsonConvert.SerializeObject(inventaire);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<InventaireDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
     //supprime un inventaire
     public async Task DeleteInventaire(int inventaireId)
     {

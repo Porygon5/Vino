@@ -144,19 +144,23 @@
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="TextAlignment" Value="Center"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                                 <DataGridTextColumn.EditingElementStyle>
                                     <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
                                         <Setter Property="TextAlignment" Value="Center"/>
-                                        <Setter Property="Padding" Value="8"/>
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="8,4,8,4"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Background" Value="Transparent"/>
                                     </Style>
                                 </DataGridTextColumn.EditingElementStyle>
                             </DataGridTextColumn>
 
                             <!-- Écart (calculé) -->
                             <DataGridTextColumn Header="ÉCART" 
-                                              Binding="{Binding Ecart}" 
+                                              Binding="{Binding Ecart, UpdateSourceTrigger=PropertyChanged}" 
                                               Width="80"
                                               IsReadOnly="True">
                                 <DataGridTextColumn.ElementStyle>
@@ -168,68 +172,6 @@
                             </DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                </StackPanel>
-            </materialDesign:Card>
-
-            <!-- Bloc Résumé -->
-            <materialDesign:Card Style="{StaticResource MaterialDesignElevatedCard}"
-                                 Padding="20" Margin="0,0,0,20"
-                                 materialDesign:ElevationAssist.Elevation="Dp4"
-                                 Background="{DynamicResource MaterialDesignPaper}">
-                <StackPanel>
-                    <TextBlock Text="Résumé de l'inventaire" Style="{StaticResource SectionHeaderStyle}"/>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Articles avec écart -->
-                        <Border Grid.Column="0" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="1" Padding="12" CornerRadius="4" Background="{DynamicResource MaterialDesignCardBackground}">
-                            <StackPanel>
-                                <TextBlock Text="Articles modifiés"
-                                          FontSize="12"
-                                          Foreground="{DynamicResource MaterialDesignBodyLight}"
-                                          Margin="0,0,0,8"/>
-                                <TextBlock Text="{Binding ArticlesModifiés, StringFormat=N0}"
-                                          FontSize="24"
-                                          FontWeight="Bold"
-                                          Foreground="{DynamicResource Primary}"/>
-                            </StackPanel>
-                        </Border>
-
-                        <!-- Somme des écarts positifs -->
-                        <Border Grid.Column="2" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="1" Padding="12" CornerRadius="4" Background="{DynamicResource MaterialDesignCardBackground}">
-                            <StackPanel>
-                                <TextBlock Text="Écart total"
-                                          FontSize="12"
-                                          Foreground="{DynamicResource MaterialDesignBodyLight}"
-                                          Margin="0,0,0,8"/>
-                                <TextBlock Text="{Binding EcartTotal, StringFormat=N0}"
-                                          FontSize="24"
-                                          FontWeight="Bold"
-                                          Foreground="{DynamicResource Primary}"/>
-                            </StackPanel>
-                        </Border>
-
-                        <!-- Pourcentage de modification -->
-                        <Border Grid.Column="4" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="1" Padding="12" CornerRadius="4" Background="{DynamicResource MaterialDesignCardBackground}">
-                            <StackPanel>
-                                <TextBlock Text="Taux de modification"
-                                          FontSize="12"
-                                          Foreground="{DynamicResource MaterialDesignBodyLight}"
-                                          Margin="0,0,0,8"/>
-                                <TextBlock Text="{Binding TauxModification, StringFormat=P1}"
-                                          FontSize="24"
-                                          FontWeight="Bold"
-                                          Foreground="{DynamicResource Primary}"/>
-                            </StackPanel>
-                        </Border>
-                    </Grid>
                 </StackPanel>
             </materialDesign:Card>
 

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
+using CommunityToolkit.Mvvm.Input;
 using VinoTransverse.Dto;
 using VinoWpfApp.Services;
 
@@ -39,6 +40,35 @@ namespace VinoWpfApp.ViewModels
             }).ToList();
 
             NotifyPropertyChanged(nameof(InventaireCourant));
+        }
+
+        [RelayCommand]
+        public async Task Enregistrer()
+        {
+            try
+            {
+                if (InventaireCourant.Id == 0)
+                {
+                    await HttpClientService.Instance.CreateInventaire(InventaireCourant);
+                }
+                else
+                {
+                    await HttpClientService.Instance.UpdateInventaire(InventaireCourant);
+                }
+            }
+            catch (Exception ex)
+            {
+                // Gérer l'erreur
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
+            }
+
+            _mainViewModel.AfficherInventaires();
+        }
+
+        [RelayCommand]
+        public void Annuler()
+        {
+            _mainViewModel.AfficherInventaires();
         }
     }
 }
