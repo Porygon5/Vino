@@ -128,11 +128,12 @@
                         <DataGridTemplateColumn Header="EMAIL" Width="*" MinWidth="250">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Mail}" 
+                                    <TextBlock Text="{Binding Mail}"
                                                  VerticalAlignment="Center"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+                       
 
                         <!-- Actions -->
                         <DataGridTemplateColumn Header="ACTIONS" Width="150">

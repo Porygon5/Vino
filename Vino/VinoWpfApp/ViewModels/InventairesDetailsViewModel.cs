@@ -25,6 +25,20 @@ namespace VinoWpfApp.ViewModels
 
         public InventaireDto InventaireCourant { get; set; } = null!;
         
+        public bool PeutEnregistrer
+        {
+            get
+            {
+                if(InventaireCourant.Id > 0 && InventaireCourant.EstClos == true)
+                {
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }
+            }
+        }
         private async Task InitialiserDetailsAsync()
         {
             var articles = await HttpClientService.Instance.GetArticles();
