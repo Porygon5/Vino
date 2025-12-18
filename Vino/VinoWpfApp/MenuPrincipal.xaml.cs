@@ -12,7 +12,7 @@ namespace VinoWpf
         {
             InitializeComponent();
 
-            this.DataContext = new MainViewModel();
+            this.DataContext = MainViewModel.Instance;
 
             _ = HttpClientService.Instance.LoadParametres();
 

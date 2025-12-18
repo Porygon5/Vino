@@ -6,9 +6,8 @@ namespace VinoWpfApp.ViewModels
 {
     partial class ArticlesDetailsViewModel : ViewModelBase
     {
-        public ArticlesDetailsViewModel(MainViewModel mainViewModel,ArticleDto article)
+        public ArticlesDetailsViewModel(ArticleDto article)
         {
-            _mainViewModel = mainViewModel;
             ArticleCourant = article ?? new ArticleDto();
         }
 
@@ -40,8 +39,6 @@ namespace VinoWpfApp.ViewModels
                 }
             }
         }
-
-        private readonly MainViewModel _mainViewModel;
 
         public List<FamilleArticleDto>? FamillesArticles { get => HttpClientService.Instance.FamillesArticles; }
 
@@ -99,13 +96,13 @@ namespace VinoWpfApp.ViewModels
                 System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
             }
 
-            _mainViewModel.AfficherArticles();
+            MainViewModel.Instance.AfficherArticles();
         }
 
         [RelayCommand]
         public void Annuler()
         {
-            _mainViewModel.AfficherArticles();
+            MainViewModel.Instance.AfficherArticles();
         }
     }
 }

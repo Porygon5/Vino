@@ -20,11 +20,8 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
-        private readonly MainViewModel _mainViewModel;
-
-        public FamillesArticlesDetailsViewModel(MainViewModel mainViewModel, FamilleArticleDto familleArticle)
+        public FamillesArticlesDetailsViewModel(FamilleArticleDto familleArticle)
         {
-            _mainViewModel = mainViewModel;
             FamilleCourante = familleArticle ?? new FamilleArticleDto();
         }
 
@@ -50,13 +47,13 @@ namespace VinoWpfApp.ViewModels
                 System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
             }
 
-            _mainViewModel.AfficherFamillesArticles();
+            MainViewModel.Instance.AfficherFamillesArticles();
         }
 
         [RelayCommand]
         public void Annuler()
         {
-            _mainViewModel.AfficherFamillesArticles();
+            MainViewModel.Instance.AfficherFamillesArticles();
         }
     }
 }

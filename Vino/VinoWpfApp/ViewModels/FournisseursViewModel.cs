@@ -15,13 +15,11 @@ namespace VinoWpfApp.ViewModels
 {
     partial class FournisseursViewModel : ViewModelBase
     {
-        public FournisseursViewModel(MainViewModel mainViewModel)
+        public FournisseursViewModel()
         {
-            _mainViewModel = mainViewModel;
             _ = LoadFournisseursAsync();
         }
 
-        private readonly MainViewModel _mainViewModel;
 
         public ObservableCollection<FournisseurDto> Fournisseurs { get; set; } = null!;
 
@@ -115,7 +113,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            _mainViewModel.AfficherFournisseursDetails(FournisseurCourant);
+            MainViewModel.Instance.AfficherFournisseursDetails(FournisseurCourant);
         }
 
         [RelayCommand]
@@ -148,7 +146,7 @@ namespace VinoWpfApp.ViewModels
         public void NouveauFournisseur()
         {
             var emptyFournisseur = new FournisseurDto();
-            _mainViewModel.AfficherFournisseursDetails(emptyFournisseur);
+            MainViewModel.Instance.AfficherFournisseursDetails(emptyFournisseur);
         }
     }
 }
