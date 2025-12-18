@@ -81,14 +81,38 @@ namespace VinoApi.Controllers
         // PUT: api/Articles/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutArticle(int id, Article article)
+        public async Task<IActionResult> PutArticle(int id, ArticleDto article)
         {
             if (id != article.Id)
             {
                 return BadRequest();
             }
+            
+            var articleEntity = await _context.Articles.FindAsync(id);
+            if (articleEntity == null)
+            {
+                return NotFound();
+            }
 
-            _context.Entry(article).State = EntityState.Modified;
+            articleEntity.Reference = article.Reference;
+            articleEntity.Description = article.Description;
+            articleEntity.Libelle = article.Libelle;
+            articleEntity.PrixUnitaireClient = article.PrixUnitaireClient;
+            articleEntity.PrixGroupeClient = article.PrixGroupeClient;
+            articleEntity.PrixUnitaireFournisseur = article.PrixUnitaireFournisseur;
+            articleEntity.Annee = article.Annee;
+            articleEntity.Maison = article.Maison;
+            articleEntity.Volume = article.Volume;
+            articleEntity.DegreAlcool = article.DegreAlcool;
+            articleEntity.DateCreation = article.DateCreation;
+            articleEntity.QuantiteActuelle = article.QuantiteActuelle;
+            articleEntity.QuantiteReservee = article.QuantiteReservee;
+            articleEntity.SeuilMinimum = article.SeuilMinimum;
+            articleEntity.ReaproAuto = article.ReaproAuto;
+            articleEntity.FournisseurId = article.Fournisseur != null ? article.Fournisseur.Id : articleEntity.FournisseurId;
+            articleEntity.FamilleArticleId = article.FamilleArticle != null ? article.FamilleArticle.Id : articleEntity.FamilleArticleId;
+
+            _context.Entry(articleEntity).State = EntityState.Modified;
 
             try
             {
@@ -112,9 +136,30 @@ namespace VinoApi.Controllers
         // POST: api/Articles
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Article>> PostArticle(Article article)
+        public async Task<ActionResult<ArticleDto>> PostArticle(ArticleDto article)
         {
-            _context.Articles.Add(article);
+            var newArticle = new Article
+            {
+                Reference = article.Reference,
+                Description = article.Description,
+                Libelle = article.Libelle,
+                PrixUnitaireClient = article.PrixUnitaireClient,
+                PrixGroupeClient = article.PrixGroupeClient,
+                PrixUnitaireFournisseur = article.PrixUnitaireFournisseur,
+                Annee = article.Annee,
+                Maison = article.Maison,
+                Volume = article.Volume,
+                DegreAlcool = article.DegreAlcool,
+                DateCreation = article.DateCreation,
+                QuantiteActuelle = article.QuantiteActuelle,
+                QuantiteReservee = article.QuantiteReservee,
+                SeuilMinimum = article.SeuilMinimum,
+                ReaproAuto = article.ReaproAuto,
+                FournisseurId = article.Fournisseur != null ? article.Fournisseur.Id : 0,
+                FamilleArticleId = article.FamilleArticle != null ? article.FamilleArticle.Id : 0
+            };
+
+            _context.Articles.Add(newArticle);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction("GetArticle", new { id = article.Id }, article);

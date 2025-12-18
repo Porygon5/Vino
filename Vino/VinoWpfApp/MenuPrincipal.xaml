@@ -88,7 +88,7 @@
 
                         <Button x:Name="btnFamilles" 
                                Style="{StaticResource MenuButtonStyle}"
-                               Click="BtnFamilles_Click">
+                               Command="{Binding AfficherFamillesArticlesCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="FormatListBulleted" 
                                                         Width="24" 
@@ -102,7 +102,7 @@
 
                         <Button x:Name="btnInventaire" 
                                Style="{StaticResource MenuButtonStyle}"
-                               Click="BtnInventaire_Click">
+                               Command="{Binding AfficherInventairesCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="ClipboardList" 
                                                         Width="24" 
@@ -174,7 +174,7 @@
 
                         <Button x:Name="btnFournisseurs" 
                                Style="{StaticResource MenuButtonStyle}"
-                               Click="BtnFournisseurs_Click">
+                               Command="{Binding AfficherFournisseursCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="Store" 
                                                         Width="24" 
@@ -230,7 +230,7 @@
             <materialDesign:ColorZone Grid.Row="0" 
                                      Mode="Dark" 
                                      Padding="20,15"
-                                     materialDesign:ElevationAssist.Elevation="Dp4">
+                                     materialDesign:ElevationAssist.Elevation="Dp2">
                 <Grid>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Titre}" 

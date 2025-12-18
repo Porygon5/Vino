@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +24,36 @@ namespace VinoApi.Controllers
 
         // GET: api/InventaireDetails
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<InventaireDetail>>> GetInventaireDetails()
+        public async Task<ActionResult<IEnumerable<InventaireDetailDto>>> GetInventaireDetails()
         {
-            return await _context.InventaireDetails.ToListAsync();
+            return await _context.InventaireDetails
+                .Include(id => id.Article)
+                .Select(id => new InventaireDetailDto
+                {
+                    Id = id.Id,
+                    QuantiteAvant = id.QuantiteAvant,
+                    QuantiteApres = id.QuantiteApres,
+                    Article = id.Article != null ? new ArticleDto
+                    {
+                        Id = id.Article.Id,
+                        Reference = id.Article.Reference,
+                        Description = id.Article.Description,
+                        Libelle = id.Article.Libelle,
+                        PrixUnitaireClient = id.Article.PrixUnitaireClient,
+                        PrixGroupeClient = id.Article.PrixGroupeClient,
+                        PrixUnitaireFournisseur = id.Article.PrixUnitaireFournisseur,
+                        Annee = id.Article.Annee,
+                        Maison = id.Article.Maison,
+                        Volume = id.Article.Volume,
+                        DegreAlcool = id.Article.DegreAlcool,
+                        DateCreation = id.Article.DateCreation,
+                        QuantiteActuelle = id.Article.QuantiteActuelle,
+                        QuantiteReservee = id.Article.QuantiteReservee,
+                        SeuilMinimum = id.Article.SeuilMinimum,
+                        ReaproAuto = id.Article.ReaproAuto,
+                    } : null,
+                })
+                .ToListAsync();
         }
 
         // GET: api/InventaireDetails/5
@@ -45,14 +73,23 @@ namespace VinoApi.Controllers
         // PUT: api/InventaireDetails/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutInventaireDetail(int id, InventaireDetail inventaireDetail)
+        public async Task<IActionResult> PutInventaireDetail(int id, InventaireDetailDto inventaireDetail)
         {
             if (id != inventaireDetail.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(inventaireDetail).State = EntityState.Modified;
+            var inventaireDetailEntity = await _context.InventaireDetails.FindAsync(id);
+            if (inventaireDetailEntity == null)
+            {
+                return NotFound();
+            }
+
+            inventaireDetailEntity.QuantiteAvant = inventaireDetail.QuantiteAvant;
+            inventaireDetailEntity.QuantiteApres = inventaireDetail.QuantiteApres;
+
+            _context.Entry(inventaireDetailEntity).State = EntityState.Modified;
 
             try
             {

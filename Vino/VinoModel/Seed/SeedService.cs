@@ -166,6 +166,41 @@ namespace VinoModel.Seed
                 result = true;
             }
 
+            if (!context.Inventaires.Any()) 
+            {
+                var articles = context.Articles.ToList();
+                var firstInventaireDate = DateTime.UtcNow.AddMonths(-1);
+                var secondInventaireDate = DateTime.UtcNow;
+
+                var lstInventaires = new List<Inventaire>
+                {
+                    new()
+                    {
+                        Date = firstInventaireDate,
+                        InventaireDetails = articles.Select(article => new InventaireDetail
+                        {
+                            ArticleId = article.Id,
+                            QuantiteAvant = article.QuantiteActuelle,
+                            QuantiteApres = article.QuantiteActuelle + 5
+                        }).ToList()
+                    },
+                    new()
+                    {
+                        Date = secondInventaireDate,
+                        InventaireDetails = articles.Select(article => new InventaireDetail
+                        {
+                            ArticleId = article.Id,
+                            QuantiteAvant = article.QuantiteActuelle,
+                            QuantiteApres = article.QuantiteActuelle - 2
+                        }).ToList()
+                    }
+                };
+
+                context.Inventaires.AddRange(lstInventaires);
+                await context.SaveChangesAsync();
+                result = true;
+            }
+
             return result;
         }
     }

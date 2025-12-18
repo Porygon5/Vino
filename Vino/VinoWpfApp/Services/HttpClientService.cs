@@ -32,11 +32,16 @@ class HttpClientService : HttpClientBase
     public List<FamilleArticleDto>? FamillesArticles;
     public List<FournisseurDto>? Fournisseurs;
 
+
+    // charge les listes de paramètres
     public async Task LoadParametres()
     {
         FamillesArticles = await HttpClientService.Instance.GetFamillesArticles();
         Fournisseurs = await HttpClientService.Instance.GetFournisseurs();
     }
+
+    #region Articles
+    //Recupère la liste des articles
     public async Task<List<ArticleDto>> GetArticles()
     {
         string route = $"Articles";
@@ -51,6 +56,52 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    //crée un nouvel article
+    public async Task<ArticleDto> CreateArticle(ArticleDto article)
+    {
+        string route = $"Articles";
+        var jsonContent = JsonConvert.SerializeObject(article);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<ArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //modifie un article
+    public async Task<ArticleDto> UpdateArticle(ArticleDto article)
+    {
+        string route = $"Articles/{article.Id}";
+        var jsonContent = JsonConvert.SerializeObject(article);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<ArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    // supprime un article
+    public async Task DeleteArticle(int articleId)
+    {
+        string route = $"Articles/{articleId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+    }
+    #endregion
+
+    #region Familles Articles
+    //recupère la liste des familles d'articles
     public async Task<List<FamilleArticleDto>> GetFamillesArticles()
     {
         string route = $"FamilleArticles";
@@ -65,6 +116,49 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
+    //crée une nouvelle famille d'articles
+    public async Task<FamilleArticleDto> CreateFamilleArticle(FamilleArticleDto familleArticle)
+    {
+        string route = $"FamilleArticles";
+        var jsonContent = JsonConvert.SerializeObject(familleArticle);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            FamillesArticles = await GetFamillesArticles();
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //modifie une famille d'articles
+    public async Task<FamilleArticleDto> UpdateFamilleArticle(FamilleArticleDto familleArticle)
+    {
+        string route = $"FamilleArticles/{familleArticle.Id}";
+        var jsonContent = JsonConvert.SerializeObject(familleArticle);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            FamillesArticles = await GetFamillesArticles();
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //supprime une famille d'articles
+    public async Task DeleteFamilleArticle(int familleArticleId)
+    {
+        string route = $"FamilleArticles/{familleArticleId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+        FamillesArticles = await GetFamillesArticles();
+    }
+    #endregion
+
+    #region Fournisseurs
+    //recupère la liste des fournisseurs
     public async Task<List<FournisseurDto>> GetFournisseurs()
     {
         string route = $"Fournisseurs";
@@ -78,6 +172,109 @@ class HttpClientService : HttpClientBase
         }
         throw new Exception(response.ReasonPhrase);
     }
+
+    //crée un nouveau fournisseur
+    public async Task<FournisseurDto> CreateFournisseur(FournisseurDto fournisseur)
+    {
+        string route = $"Fournisseurs";
+        var jsonContent = JsonConvert.SerializeObject(fournisseur);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            Fournisseurs = await GetFournisseurs();
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //modifie un fournisseur
+    public async Task<FournisseurDto> UpdateFournisseur(FournisseurDto fournisseur)
+    {
+        string route = $"Fournisseurs/{fournisseur.Id}";
+        var jsonContent = JsonConvert.SerializeObject(fournisseur);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            Fournisseurs = await GetFournisseurs();
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //supprime un fournisseur
+    public async Task DeleteFournisseur(int fournisseurId)
+    {
+        string route = $"Fournisseurs/{fournisseurId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+        Fournisseurs = await GetFournisseurs();
+
+    }
+    #endregion
+
+    #region Inventaire
+    //Recupère la liste des inventaires
+    public async Task<List<InventaireDto>> GetInventaires()
+    {
+        string route = $"Inventaires";
+        var response = await Client.GetAsync(route);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<InventaireDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //crée un nouvel inventaire
+    public async Task<InventaireDto> CreateInventaire(InventaireDto inventaire)
+    {
+        string route = $"Inventaires";
+        var jsonContent = JsonConvert.SerializeObject(inventaire);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<InventaireDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //modifie un inventaire
+    public async Task<InventaireDto> UpdateInventaire(InventaireDto inventaire)
+    {
+        string route = $"Inventaires/{inventaire.Id}";
+        var jsonContent = JsonConvert.SerializeObject(inventaire);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<InventaireDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    //supprime un inventaire
+    public async Task DeleteInventaire(int inventaireId)
+    {
+        string route = $"Inventaires/{inventaireId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+    }
+    #endregion
+
+    #region Login
     // -- PARTIE LOGIN --
     public async Task<LoginResponseDto> LoginAsync(LoginRequestDto request)
     {
@@ -123,4 +320,6 @@ class HttpClientService : HttpClientBase
     }
 
     // -- FIN PARTIE LOGIN --
+
+    #endregion
 }
