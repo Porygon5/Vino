@@ -88,15 +88,9 @@ namespace VinoWpfApp.ViewModels
                 var menuPrincipal = new MenuPrincipal();
                 menuPrincipal.Show();
 
-                // Fermer proprement la fenêtre de login
-                foreach (Window window in Application.Current.Windows)
-                {
-                    if (window.GetType().Name == "Login")
-                    {
-                        window.Close();
-                        break;
-                    }
-                }
+                // Fermer la fenêtre de login proprement
+                Window? loginWindow = Window.GetWindow(passwordBox);
+                loginWindow?.Close();
             }
             catch (Exception ex)
             {

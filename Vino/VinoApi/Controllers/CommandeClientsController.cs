@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +24,38 @@ namespace VinoApi.Controllers
 
         // GET: api/CommandeClients
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<CommandeClient>>> GetCommandesClients()
+        public async Task<ActionResult<IEnumerable<CommandeClientDto>>> GetCommandesClients()
         {
-            return await _context.CommandesClients.ToListAsync();
+            var commandes = await _context.CommandesClients
+                .Include(cc => cc.Client)
+                .Include(cc => cc.CommandesClients!)
+                .ThenInclude(d => d.Article)
+                .ToListAsync();
+
+            return commandes.Select(MapToDto).ToList();
+        }
+
+        private CommandeClientDto MapToDto(CommandeClient commande)
+        {
+            return new CommandeClientDto
+            {
+                Id = commande.Id,
+                Reference = commande.Reference,
+                Date = commande.Date,
+                Statut = commande.Statut,
+                ClientId = commande.IdClient,
+                ClientNom = commande.Client?.Nom ?? string.Empty,
+                ClientPrenom = commande.Client?.Prenom ?? string.Empty,
+                //MontantTotal = commande.CommandesClients?.Sum(d => d.Quantite * d.Prix) ?? 0,
+                Details = commande.CommandesClients?.Select(d => new CommandeDetailDto
+                {
+                    Id = d.Id,
+                    ArticleId = d.ArticleId,
+                    ArticleReference = d.Article?.Reference ?? string.Empty,
+                    ArticleLibelle = d.Article?.Libelle ?? string.Empty,
+                    Quantite = d.Quantite
+                }).ToList() ?? new List<CommandeDetailDto>()
+            };
         }
 
         // GET: api/CommandeClients/5
@@ -43,16 +73,39 @@ namespace VinoApi.Controllers
         }
 
         // PUT: api/CommandeClients/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutCommandeClient(int id, CommandeClient commandeClient)
+        public async Task<IActionResult> PutCommandeClient(int id, CommandeClientDto commandeDto)
         {
-            if (id != commandeClient.Id)
+            if (id != commandeDto.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(commandeClient).State = EntityState.Modified;
+            var existingCommande = await _context.CommandesClients
+                .Include(cc => cc.CommandesClients)
+                .FirstOrDefaultAsync(cc => cc.Id == id);
+
+            if (existingCommande == null)
+            {
+                return NotFound();
+            }
+
+            // Mettre à jour les propriétés de base
+            existingCommande.Reference = commandeDto.Reference;
+            existingCommande.Date = commandeDto.Date;
+            existingCommande.Statut = commandeDto.Statut;
+            existingCommande.IdClient = commandeDto.ClientId;
+
+            // Supprimer les anciennes lignes
+            _context.CommandeClientDetails.RemoveRange(existingCommande.CommandesClients ?? new List<CommandeClientDetail>());
+
+            // Ajouter les nouvelles lignes
+            existingCommande.CommandesClients = commandeDto.Details.Select(d => new CommandeClientDetail
+            {
+                CommandeClientId = id,
+                ArticleId = d.ArticleId,
+                Quantite = d.Quantite
+            }).ToList();
 
             try
             {
@@ -74,14 +127,34 @@ namespace VinoApi.Controllers
         }
 
         // POST: api/CommandeClients
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<CommandeClient>> PostCommandeClient(CommandeClient commandeClient)
+        public async Task<ActionResult<CommandeClientDto>> PostCommandeClient(CommandeClientDto commandeDto)
         {
+            // Mapper le DTO vers l'entité
+            var commandeClient = new CommandeClient
+            {
+                Reference = commandeDto.Reference,
+                Date = commandeDto.Date,
+                Statut = commandeDto.Statut,
+                IdClient = commandeDto.ClientId,
+                CommandesClients = commandeDto.Details.Select(d => new CommandeClientDetail
+                {
+                    ArticleId = d.ArticleId,
+                    Quantite = d.Quantite
+                }).ToList()
+            };
+
             _context.CommandesClients.Add(commandeClient);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetCommandeClient", new { id = commandeClient.Id }, commandeClient);
+            // Recharger avec les includes pour retourner un DTO complet
+            var savedCommande = await _context.CommandesClients
+                .Include(cc => cc.Client)
+                .Include(cc => cc.CommandesClients!)
+                    .ThenInclude(d => d.Article)
+                .FirstOrDefaultAsync(cc => cc.Id == commandeClient.Id);
+
+            return CreatedAtAction("GetCommandeClient", new { id = commandeClient.Id }, MapToDto(savedCommande!));
         }
 
         // DELETE: api/CommandeClients/5

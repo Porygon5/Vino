@@ -31,6 +31,7 @@ class HttpClientService : HttpClientBase
 
     public List<FamilleArticleDto>? FamillesArticles;
     public List<FournisseurDto>? Fournisseurs;
+    public List<ClientDto>? Clients;
 
 
     // charge les listes de paramètres
@@ -38,6 +39,7 @@ class HttpClientService : HttpClientBase
     {
         FamillesArticles = await HttpClientService.Instance.GetFamillesArticles();
         Fournisseurs = await HttpClientService.Instance.GetFournisseurs();
+        Clients = await HttpClientService.Instance.GetClients();
     }
 
     #region Articles

@@ -17,6 +17,6 @@ namespace VinoModel.Entities
         [DeleteBehavior(DeleteBehavior.Restrict)]
         public Client? Client { get; set; }
 
-        public List<CommandeClientDetail>? CommandeClientsDetail { get; set; }
+        public List<CommandeClientDetail>? CommandesClients { get; set; }
     }
 }
