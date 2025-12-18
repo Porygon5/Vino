@@ -13,7 +13,7 @@ namespace VinoModel.Entities
         [NotMapped]
         public decimal Montant { get; set; }
 
-        public int IdClient { get; set; }
+        public int ClientId { get; set; }
         [DeleteBehavior(DeleteBehavior.Restrict)]
         public Client? Client { get; set; }
 

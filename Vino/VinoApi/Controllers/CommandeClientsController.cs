@@ -44,7 +44,7 @@ namespace VinoApi.Controllers
                 Reference = commande.Reference,
                 Date = commande.Date,
                 Statut = commande.Statut,
-                ClientId = commande.IdClient,
+                ClientId = commande.ClientId,
                 ClientNom = commande.Client?.Nom ?? string.Empty,
                 ClientPrenom = commande.Client?.Prenom ?? string.Empty,
                 //MontantTotal = commande.CommandesClients?.Sum(d => d.Quantite * d.Prix) ?? 0,
@@ -98,7 +98,7 @@ namespace VinoApi.Controllers
             existingCommande.Reference = commandeDto.Reference;
             existingCommande.Date = commandeDto.Date;
             existingCommande.Statut = commandeDto.Statut;
-            existingCommande.IdClient = commandeDto.ClientId;
+            existingCommande.ClientId = commandeDto.ClientId;
 
             // Supprimer les anciennes lignes
             _context.CommandeClientDetails.RemoveRange(existingCommande.CommandesClients ?? new List<CommandeClientDetail>());
@@ -140,7 +140,7 @@ namespace VinoApi.Controllers
                 Reference = commandeDto.Reference,
                 Date = commandeDto.Date,
                 Statut = commandeDto.Statut,
-                IdClient = commandeDto.ClientId,
+                ClientId = commandeDto.ClientId,
                 CommandesClients = commandeDto.Details.Select(d => new CommandeClientDetail
                 {
                     ArticleId = d.ArticleId,
