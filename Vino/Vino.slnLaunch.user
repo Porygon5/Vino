@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nouveau profil",
+    "Projects": [
+      {
+        "Path": "VinoApi\\VinoApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "VinoWpfApp\\VinoWpfApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

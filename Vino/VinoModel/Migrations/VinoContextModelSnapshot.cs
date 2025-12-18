@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Vino.Context;
+using VinoModel.Context;
 
 #nullable disable
 
@@ -17,7 +17,7 @@ namespace VinoModel.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.10")
+                .HasAnnotation("ProductVersion", "9.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -72,7 +72,7 @@ namespace VinoModel.Migrations
                     b.Property<int>("QuantiteReservee")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("ReapronAuto")
+                    b.Property<bool>("ReaproAuto")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Reference")
@@ -91,7 +91,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("FournisseurId");
 
-                    b.ToTable("Articles");
+                    b.ToTable("articles", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
@@ -123,7 +123,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.ToTable("CommandesClients");
+                    b.ToTable("commandes_clients", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeClientDetail", b =>
@@ -137,6 +137,9 @@ namespace VinoModel.Migrations
                     b.Property<int>("ArticleId")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("Carton")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("CommandeClientId")
                         .HasColumnType("integer");
 
@@ -149,7 +152,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("CommandeClientId");
 
-                    b.ToTable("CommandeClientDetails");
+                    b.ToTable("commandes_clients_details", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>
@@ -178,7 +181,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("FournisseurId");
 
-                    b.ToTable("CommandesFournisseurs");
+                    b.ToTable("commandes_fournisseurs", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseurDetail", b =>
@@ -204,7 +207,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("CommandeFournisseurId");
 
-                    b.ToTable("CommandeFournisseurDetails");
+                    b.ToTable("commandes_fournisseurs_details", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.FamilleArticle", b =>
@@ -221,7 +224,7 @@ namespace VinoModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("FamillesArticles");
+                    b.ToTable("familles_articles", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Fournisseur", b =>
@@ -246,7 +249,7 @@ namespace VinoModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Fournisseurs");
+                    b.ToTable("fournisseurs", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Inventaire", b =>
@@ -262,7 +265,7 @@ namespace VinoModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Inventaires");
+                    b.ToTable("inventaires", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.InventaireDetail", b =>
@@ -291,7 +294,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("InventaireId");
 
-                    b.ToTable("InventaireDetails");
+                    b.ToTable("inventaires_details", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.PanierDetail", b =>
@@ -317,7 +320,7 @@ namespace VinoModel.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.ToTable("PanierDetails");
+                    b.ToTable("paniers_details", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Utilisateur", b =>
@@ -349,7 +352,7 @@ namespace VinoModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Utilisateurs");
+                    b.ToTable("utilisateurs", (string)null);
 
                     b.UseTptMappingStrategy();
                 });
@@ -366,11 +369,15 @@ namespace VinoModel.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Telephone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Ville")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.ToTable("Client");
+                    b.ToTable("clients", (string)null);
                 });
 
             modelBuilder.Entity("VinoModel.Entities.Article", b =>
@@ -411,7 +418,7 @@ namespace VinoModel.Migrations
                         .IsRequired();
 
                     b.HasOne("VinoModel.Entities.CommandeClient", "CommandeClient")
-                        .WithMany("CommandeClientsDetail")
+                        .WithMany("CommandesClients")
                         .HasForeignKey("CommandeClientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -511,7 +518,7 @@ namespace VinoModel.Migrations
 
             modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
                 {
-                    b.Navigation("CommandeClientsDetail");
+                    b.Navigation("CommandesClients");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>
