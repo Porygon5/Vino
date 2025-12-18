@@ -51,59 +51,32 @@ namespace VinoWpfApp.ViewModels
         [RelayCommand]
         private void NouvelleCommande()
         {
-            var dialog = new NouvelleCommandeClientDialog();
-            if (dialog.ShowDialog() == true)
+            // Créer une nouvelle commande vide
+            var nouvelleCommande = new CommandeClientDto
             {
-                _ = LoadCommandesAsync();
-            }
+                Id = 0,  // ID = 0 indique une nouvelle commande
+                Reference = $"CC-{DateTime.Now:yyyyMMddHHmmss}",
+                Date = DateTime.UtcNow,
+                Statut = "En attente",
+                ClientId = 0,
+                Details = new ObservableCollection<CommandeDetailDto>()
+            };
+
+            // Ouvrir la page de détails avec la commande vide
+            MainViewModel.Instance.AfficherCommandeClientDetails(nouvelleCommande);
         }
 
         [RelayCommand]
         private void ModifierCommande(CommandeClientDto? commande)
-        {
-            if (commande == null) return;
-            
-            var dialog = new ModifierCommandeClientDialog(commande);
-            if (dialog.ShowDialog() == true)
+        {   // Si le param est passé, on l'utilise, sinon on prend l'élément courant de l'observer
+            if (commande == null && Observer?.CurrentItem != null)
             {
-                _ = LoadCommandesAsync();
-            }
-        }
-
-        [RelayCommand]
-        private async Task ChangerStatut(CommandeClientDto? commande)
-        {
-            if (commande == null) return;
-
-            if (commande.Statut == "Livrée")
-            {
-                System.Windows.MessageBox.Show("Cette commande est déjà livrée.", "Info", 
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
-                return;
+                commande = (CommandeClientDto)Observer.CurrentItem;
             }
 
-            try
-            {
-                commande.Statut = "Livrée";
-                await HttpClientService.Instance.PutCommandeClient(commande.Id, commande);
-                await LoadCommandesAsync();
-                System.Windows.MessageBox.Show($"Commande marquée comme livrée",
-                    "Succès", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                System.Windows.MessageBox.Show($"Erreur : {ex.Message}",
-                    "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
-            }
-        }
+            if (commande == null ) return;
 
-        [RelayCommand]
-        private void VoirDetails(CommandeClientDto? commande)
-        {
-            if (commande == null) return;
-
-            var dialog = new DetailsCommandeClientDialog(commande, commande.Details);
-            dialog.ShowDialog();
+            MainViewModel.Instance.AfficherCommandeClientDetails(commande);
         }
 
         [RelayCommand]

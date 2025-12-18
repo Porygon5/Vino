@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
@@ -43,18 +44,21 @@ namespace VinoApi.Controllers
                 Reference = commande.Reference,
                 Date = commande.Date,
                 Statut = commande.Statut,
-                ClientId = commande.IdClient,
+                ClientId = commande.ClientId,
                 ClientNom = commande.Client?.Nom ?? string.Empty,
                 ClientPrenom = commande.Client?.Prenom ?? string.Empty,
                 //MontantTotal = commande.CommandesClients?.Sum(d => d.Quantite * d.Prix) ?? 0,
-                Details = commande.CommandesClients?.Select(d => new CommandeDetailDto
-                {
-                    Id = d.Id,
-                    ArticleId = d.ArticleId,
-                    ArticleReference = d.Article?.Reference ?? string.Empty,
-                    ArticleLibelle = d.Article?.Libelle ?? string.Empty,
-                    Quantite = d.Quantite
-                }).ToList() ?? new List<CommandeDetailDto>()
+                Details = new ObservableCollection<CommandeDetailDto>(
+                    commande.CommandesClients?.Select(d => new CommandeDetailDto
+                    {
+                        Id = d.Id,
+                        ArticleId = d.ArticleId,
+                        ArticleReference = d.Article?.Reference ?? string.Empty,
+                        ArticleLibelle = d.Article?.Libelle ?? string.Empty,
+                        Quantite = d.Quantite,
+                        PrixUnitaire = d.Article?.PrixUnitaireClient ?? 0
+                    }).ToList() ?? new List<CommandeDetailDto>()
+                )
             };
         }
 
@@ -94,7 +98,7 @@ namespace VinoApi.Controllers
             existingCommande.Reference = commandeDto.Reference;
             existingCommande.Date = commandeDto.Date;
             existingCommande.Statut = commandeDto.Statut;
-            existingCommande.IdClient = commandeDto.ClientId;
+            existingCommande.ClientId = commandeDto.ClientId;
 
             // Supprimer les anciennes lignes
             _context.CommandeClientDetails.RemoveRange(existingCommande.CommandesClients ?? new List<CommandeClientDetail>());
@@ -136,7 +140,7 @@ namespace VinoApi.Controllers
                 Reference = commandeDto.Reference,
                 Date = commandeDto.Date,
                 Statut = commandeDto.Statut,
-                IdClient = commandeDto.ClientId,
+                ClientId = commandeDto.ClientId,
                 CommandesClients = commandeDto.Details.Select(d => new CommandeClientDetail
                 {
                     ArticleId = d.ArticleId,

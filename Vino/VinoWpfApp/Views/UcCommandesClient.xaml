@@ -77,6 +77,11 @@
                      HeadersVisibility="Column"
                      VerticalScrollBarVisibility="Auto">
 
+                <DataGrid.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick" 
+                  Command="{Binding ModifierCommandeCommand}" />
+                </DataGrid.InputBindings>
+
                 <DataGrid.Columns>
                     <!-- Référence -->
                     <DataGridTextColumn Header="RÉFÉRENCE" 
@@ -170,20 +175,6 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Style="{StaticResource MaterialDesignIconButton}"
-                                           Width="30" Height="30"
-                                           ToolTip="Marquer comme livrée"
-                                           Command="{Binding DataContext.ChangerStatutCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}">
-                                        <materialDesign:PackIcon Kind="CheckCircleOutline" Width="20" Height="20"/>
-                                    </Button>
-                                    <Button Style="{StaticResource MaterialDesignIconButton}"
-                                           Width="30" Height="30"
-                                           ToolTip="Détails"
-                                           Command="{Binding DataContext.VoirDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}">
-                                        <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20"/>
-                                    </Button>
                                     <Button Style="{StaticResource MaterialDesignIconButton}"
                                            Width="30" Height="30"
                                            ToolTip="Modifier"
