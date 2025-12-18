@@ -13,9 +13,8 @@ namespace VinoWpfApp.ViewModels
 {
     partial class InventairesDetailsViewModel : ViewModelBase
     {
-        public InventairesDetailsViewModel(MainViewModel mainViewModel,InventaireDto inventaire)
+        public InventairesDetailsViewModel(InventaireDto inventaire)
         {
-            _mainViewModel = mainViewModel;
             InventaireCourant = inventaire ?? new InventaireDto();
 
             if (InventaireCourant.Id == 0 || InventaireCourant.InventaireDetails == null || !InventaireCourant.InventaireDetails.Any())
@@ -25,8 +24,6 @@ namespace VinoWpfApp.ViewModels
         }
 
         public InventaireDto InventaireCourant { get; set; } = null!;
-
-        private readonly MainViewModel _mainViewModel;
         
         private async Task InitialiserDetailsAsync()
         {
@@ -62,13 +59,13 @@ namespace VinoWpfApp.ViewModels
                 System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
             }
 
-            _mainViewModel.AfficherInventaires();
+            MainViewModel.Instance.AfficherInventaires();
         }
 
         [RelayCommand]
         public void Annuler()
         {
-            _mainViewModel.AfficherInventaires();
+            MainViewModel.Instance.AfficherInventaires();
         }
     }
 }

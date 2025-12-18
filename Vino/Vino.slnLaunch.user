@@ -4,7 +4,7 @@
     "Projects": [
       {
         "Path": "VinoApi\\VinoApi.csproj",
-        "Action": "StartWithoutDebugging"
+        "Action": "Start"
       },
       {
         "Path": "VinoWpfApp\\VinoWpfApp.csproj",

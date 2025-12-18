@@ -137,6 +137,9 @@ namespace VinoModel.Migrations
                     b.Property<int>("ArticleId")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("Carton")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("CommandeClientId")
                         .HasColumnType("integer");
 
@@ -366,6 +369,10 @@ namespace VinoModel.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Telephone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Ville")
                         .IsRequired()
                         .HasColumnType("text");
@@ -411,7 +418,7 @@ namespace VinoModel.Migrations
                         .IsRequired();
 
                     b.HasOne("VinoModel.Entities.CommandeClient", "CommandeClient")
-                        .WithMany("CommandeClientsDetail")
+                        .WithMany("CommandesClients")
                         .HasForeignKey("CommandeClientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -511,7 +518,7 @@ namespace VinoModel.Migrations
 
             modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
                 {
-                    b.Navigation("CommandeClientsDetail");
+                    b.Navigation("CommandesClients");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>

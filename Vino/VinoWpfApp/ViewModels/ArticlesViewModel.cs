@@ -12,13 +12,10 @@ namespace VinoWpfApp.ViewModels
     {
 
         //constructeur
-        public ArticlesViewModel(MainViewModel mainViewModel)
+        public ArticlesViewModel()
         {
-            _mainViewModel = mainViewModel;
             _ = LoadArticlesAsync();
         }
-
-        private readonly MainViewModel _mainViewModel;
 
         public ObservableCollection<ArticleDto> Articles { get; set; } = null!;
 
@@ -162,7 +159,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            _mainViewModel.AfficherArticleDetails(ArticleCourant);
+            MainViewModel.Instance.AfficherArticleDetails(ArticleCourant);
         }
 
         [RelayCommand]
@@ -195,7 +192,7 @@ namespace VinoWpfApp.ViewModels
         public void NouveauArticle()
         {
             var emptyArticle = new ArticleDto();
-            _mainViewModel.AfficherArticleDetails(emptyArticle);
+            MainViewModel.Instance.AfficherArticleDetails(emptyArticle);
         }
     }
 }
