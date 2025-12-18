@@ -160,7 +160,7 @@
 
                         <Button x:Name="btnClients" 
                                Style="{StaticResource MenuButtonStyle}"
-                               Click="BtnClients_Click">
+                                Command="{Binding AfficherClientsCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <materialDesign:PackIcon Kind="AccountMultiple" 
                                                         Width="24" 
