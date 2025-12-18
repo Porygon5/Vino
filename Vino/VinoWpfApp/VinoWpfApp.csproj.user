@@ -8,7 +8,7 @@
     <Compile Update="Views\UcArticles.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Views\UcFamilles.xaml.cs">
+    <Compile Update="Views\UcFamilles.xaml.cs"/>
     <Compile Update="Views\UcArticlesDetails.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
