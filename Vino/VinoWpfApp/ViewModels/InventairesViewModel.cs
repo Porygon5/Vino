@@ -15,13 +15,11 @@ namespace VinoWpfApp.ViewModels
 {
     partial class InventairesViewModel : ViewModelBase
     {
-        public InventairesViewModel(MainViewModel mainViewModel)
+        public InventairesViewModel()
         {
-            _mainViewModel = mainViewModel;
             _ = LoadInventairesAsync();
         }
 
-        private readonly MainViewModel _mainViewModel;
 
         public ObservableCollection<InventaireDto> Inventaires { get; set; } = null!;
 
@@ -112,7 +110,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            _mainViewModel.AfficherInventaireDetails(InventaireCourant);
+            MainViewModel.Instance.AfficherInventaireDetails(InventaireCourant);
         }
 
         [RelayCommand]
@@ -120,7 +118,7 @@ namespace VinoWpfApp.ViewModels
         {
             var emptyInventaire = new InventaireDto();
             emptyInventaire.Date = DateTime.Now;
-            _mainViewModel.AfficherInventaireDetails(emptyInventaire);
+            MainViewModel.Instance.AfficherInventaireDetails(emptyInventaire);
         }
 
         [RelayCommand]

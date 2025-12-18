@@ -7,6 +7,26 @@ namespace VinoWpfApp.ViewModels
 {
     partial class MainViewModel : ViewModelBase
     {
+        #region singleton
+        private MainViewModel() { }
+
+        private static MainViewModel? instance;
+
+        public static MainViewModel Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    instance = new MainViewModel();
+                }
+                return instance;
+            }
+        }
+
+        #endregion
+
+
         public UserControl ControlAffiche { get; set; } = null!;
 
         private string titre = string.Empty;
@@ -30,7 +50,7 @@ namespace VinoWpfApp.ViewModels
         public void AfficherArticles()
         {
             this.Titre = "Articles";
-            var viewModel = new ArticlesViewModel(this);
+            var viewModel = new ArticlesViewModel();
             ControlAffiche = new UcArticles();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -44,7 +64,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
             this.Titre = $"Détails de l'article - {article.Libelle}";
-            var viewModel = new ArticlesDetailsViewModel(this, article);
+            var viewModel = new ArticlesDetailsViewModel(article);
             ControlAffiche = new UcArticlesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -54,7 +74,7 @@ namespace VinoWpfApp.ViewModels
         public void AfficherFamillesArticles()
         {
             this.Titre = "Familles d'articles";
-            var viewModel = new FamillesArticlesViewModel(this);
+            var viewModel = new FamillesArticlesViewModel();
             ControlAffiche = new UcFamillesArticles();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -68,7 +88,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
             this.Titre = $"Détails de la famille d'article - {familleArticle.Libelle}";
-            var viewModel = new FamillesArticlesDetailsViewModel(this, familleArticle);
+            var viewModel = new FamillesArticlesDetailsViewModel(familleArticle);
             ControlAffiche = new UcFamillesArticlesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -78,7 +98,7 @@ namespace VinoWpfApp.ViewModels
         public void AfficherInventaires()
         {
             this.Titre = "Inventaires";
-            var viewModel = new InventairesViewModel(this);
+            var viewModel = new InventairesViewModel();
             ControlAffiche = new UcInventaires();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -92,7 +112,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
             this.Titre = $"Détails de l'inventaire - {inventaire.Date.ToShortDateString()}";
-            var viewModel = new InventairesDetailsViewModel(this, inventaire);
+            var viewModel = new InventairesDetailsViewModel(inventaire);
             ControlAffiche = new UcInventairesDetails();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -102,7 +122,7 @@ namespace VinoWpfApp.ViewModels
         public void AfficherFournisseurs()
         {
             this.Titre = "Fournisseurs";
-            var viewModel = new FournisseursViewModel(this);
+            var viewModel = new FournisseursViewModel();
             ControlAffiche = new UcFournisseurs();
             ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
@@ -116,18 +136,9 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
             this.Titre = $"Détails du fournisseur - {fournisseur.Nom}";
-            var viewModel = new FournisseursDetailsViewModel(this, fournisseur);
+            var viewModel = new FournisseursDetailsViewModel(fournisseur);
             ControlAffiche = new UcFournisseursDetails();
             ControlAffiche.DataContext = viewModel;
-            NotifyPropertyChanged(nameof(ControlAffiche));
-        }
-
-        [RelayCommand]
-        private void AfficherFamilles()
-        {
-            this.Titre = "Familles";
-            ControlAffiche = new UcFamilles();
-            ControlAffiche.DataContext = new FamillesViewModel();
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
 

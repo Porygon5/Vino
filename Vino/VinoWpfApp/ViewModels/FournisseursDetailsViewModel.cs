@@ -6,13 +6,10 @@ namespace VinoWpfApp.ViewModels
 {
     partial class FournisseursDetailsViewModel : ViewModelBase
     {
-        public FournisseursDetailsViewModel(MainViewModel mainViewModel,FournisseurDto fournisseur)
+        public FournisseursDetailsViewModel(FournisseurDto fournisseur)
         {
-            _mainViewModel = mainViewModel;
             FournisseurCourant = fournisseur ?? new FournisseurDto();
         }
-
-        private readonly MainViewModel _mainViewModel;
 
         public FournisseurDto FournisseurCourant { get; set; }
 
@@ -37,13 +34,13 @@ namespace VinoWpfApp.ViewModels
                 System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
             }
 
-            _mainViewModel.AfficherFournisseurs();
+            MainViewModel.Instance.AfficherFournisseurs();
         }
 
         [RelayCommand]
         public void Annuler()
         {
-            _mainViewModel.AfficherFournisseurs();
+            MainViewModel.Instance.AfficherFournisseurs();
         }
     }
 }

@@ -16,12 +16,10 @@ namespace VinoWpfApp.ViewModels
     partial class FamillesArticlesViewModel : ViewModelBase
     {
         //constructeur
-        public FamillesArticlesViewModel(MainViewModel mainViewModel)
+        public FamillesArticlesViewModel()
         {
-            _mainViewModel = mainViewModel;
             _ = LoadFamillesArticlesAsync();
         }
-        private readonly MainViewModel _mainViewModel;
 
         //liste des familles
         public ObservableCollection<FamilleArticleDto> FamillesArticles { get; set; } = null!;
@@ -120,7 +118,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            _mainViewModel.AfficherFamillesArticlesDetails(FamilleCourante);
+            MainViewModel.Instance.AfficherFamillesArticlesDetails(FamilleCourante);
         }
 
         [RelayCommand]
@@ -153,7 +151,7 @@ namespace VinoWpfApp.ViewModels
         public void NouveauFamilleArticle()
         {
             var emptyFamilleArticle = new FamilleArticleDto();
-            _mainViewModel.AfficherFamillesArticlesDetails(emptyFamilleArticle);
+            MainViewModel.Instance.AfficherFamillesArticlesDetails(emptyFamilleArticle);
         }
     }
 }

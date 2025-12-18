@@ -284,7 +284,7 @@ namespace VinoModel.Seed
                 // Générer les hash BCrypt valides avec la version 2a
                 var adminPasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin123", workFactor: 11);
                 var userPasswordHash = BCrypt.Net.BCrypt.HashPassword("User123", workFactor: 11);
-                
+
                 var utilisateurs = new List<Utilisateur>
                 {
                     // Utilisateur Admin
@@ -325,6 +325,7 @@ namespace VinoModel.Seed
                         CodePostal = "75002",
                         Ville = "Paris",
                         Email = "sophie.martin@email.fr",
+                        Telephone = "0612345678",
                         MotDePasse = BCrypt.Net.BCrypt.HashPassword("Client123", workFactor: 11)
                     },
                     new Client
@@ -335,6 +336,7 @@ namespace VinoModel.Seed
                         CodePostal = "75008",
                         Ville = "Paris",
                         Email = "pierre.durand@email.fr",
+                        Telephone = "0612345678",
                         MotDePasse = BCrypt.Net.BCrypt.HashPassword("Client123", workFactor: 11)
                     },
                     new Client
@@ -345,6 +347,7 @@ namespace VinoModel.Seed
                         CodePostal = "75009",
                         Ville = "Paris",
                         Email = "marie.lefebvre@email.fr",
+                        Telephone = "0612345678",
                         MotDePasse = BCrypt.Net.BCrypt.HashPassword("Client123", workFactor: 11)
                     },
                     new Client
@@ -355,6 +358,7 @@ namespace VinoModel.Seed
                         CodePostal = "75008",
                         Ville = "Paris",
                         Email = "jean.moreau@email.fr",
+                        Telephone = "0612345678",
                         MotDePasse = BCrypt.Net.BCrypt.HashPassword("Client123", workFactor: 11)
                     },
                     new Client
@@ -365,6 +369,7 @@ namespace VinoModel.Seed
                         CodePostal = "75004",
                         Ville = "Paris",
                         Email = "isabelle.laurent@email.fr",
+                        Telephone = "0612345678",
                         MotDePasse = BCrypt.Net.BCrypt.HashPassword("Client123", workFactor: 11)
                     }
                 };
@@ -382,7 +387,7 @@ namespace VinoModel.Seed
 
                 var commandesFournisseur = new List<CommandeFournisseur>
                 {
-                    new CommandeFournisseur
+                    new ()
                     {
                         Reference = "CF-2024-0001",
                         DateCommande = DateTime.UtcNow.AddDays(-45),
@@ -390,19 +395,19 @@ namespace VinoModel.Seed
                         FournisseurId = tariquet.Id,
                         CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
                         {
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "RM2015CM").Id,
                                 Quantite = 50
                             },
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "RP2018CH").Id,
                                 Quantite = 30
                             }
                         }
                     },
-                    new CommandeFournisseur
+                    new ()
                     {
                         Reference = "CF-2024-0002",
                         DateCommande = DateTime.UtcNow.AddDays(-30),
@@ -410,19 +415,19 @@ namespace VinoModel.Seed
                         FournisseurId = pelleheaut.Id,
                         CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
                         {
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "BB2020CB").Id,
                                 Quantite = 80
                             },
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "BB2019MPC").Id,
                                 Quantite = 40
                             }
                         }
                     },
-                    new CommandeFournisseur
+                    new ()
                     {
                         Reference = "CF-2024-0003",
                         DateCommande = DateTime.UtcNow.AddDays(-15),
@@ -430,19 +435,19 @@ namespace VinoModel.Seed
                         FournisseurId = uby.Id,
                         CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
                         {
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "EC2015DPC").Id,
                                 Quantite = 24
                             },
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "EC2018KR").Id,
                                 Quantite = 18
                             }
                         }
                     },
-                    new CommandeFournisseur
+                    new ()
                     {
                         Reference = "CF-2024-0004",
                         DateCommande = DateTime.UtcNow.AddDays(-5),
@@ -450,7 +455,7 @@ namespace VinoModel.Seed
                         FournisseurId = tariquet.Id,
                         CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
                         {
-                            new CommandeFournisseurDetail
+                            new ()
                             {
                                 ArticleId = context.Articles.First(a => a.Reference == "VD2019SB").Id,
                                 Quantite = 20
@@ -463,7 +468,7 @@ namespace VinoModel.Seed
                 result = true;
             }
 
-            // Commandes Client
+            //Commandes Client
             if (!context.CommandesClients.Any())
             {
                 var sophieMartin = context.Clients.First(c => c.Nom == "Martin" && c.Prenom == "Sophie");
@@ -564,7 +569,11 @@ namespace VinoModel.Seed
                     }
                 };
                 context.CommandesClients.AddRange(commandesClient);
-            if (!context.Inventaires.Any()) 
+                await context.SaveChangesAsync();
+                result = true;
+            }
+            // Inventaires
+            if (!context.Inventaires.Any())
             {
                 var articles = context.Articles.ToList();
                 var firstInventaireDate = DateTime.UtcNow.AddMonths(-1);
@@ -597,24 +606,6 @@ namespace VinoModel.Seed
                 context.Inventaires.AddRange(lstInventaires);
                 await context.SaveChangesAsync();
                 result = true;
-            }
-
-            // Mise à jour des téléphones des clients si vides
-            var clientsSansTelephone = await context.Clients
-                .Where(c => string.IsNullOrEmpty(c.Telephone))
-                .ToListAsync();
-
-            if (clientsSansTelephone.Any())
-            {
-                var telephones = new[] { "0612345678", "0698765432", "0645123789", "0687654321", "0623456789" };
-                int index = 0;
-                foreach (var client in clientsSansTelephone)
-                {
-                    client.Telephone = telephones[index % telephones.Length];
-                    index++;
-                }
-                await context.SaveChangesAsync();
-                Console.WriteLine($"{clientsSansTelephone.Count} clients mis à jour avec des téléphones");
             }
 
             return result;
