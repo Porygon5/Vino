@@ -325,6 +325,23 @@ class HttpClientService : HttpClientBase
 
     #endregion
 
+    #region Clients
+    // -- PARTIE CLIENTS --
+    public async Task<List<ClientDto>> GetClients()
+    {
+        string route = $"Clients";
+        var response = await Client.GetAsync(route);
+
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<ClientDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+    #endregion
+
     #region CommandesFournisseur
     // -- PARTIE COMMANDES FOURNISSEUR --
     public async Task<List<CommandeFournisseurDto>> GetCommandesFournisseur()
