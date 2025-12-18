@@ -263,6 +263,9 @@ namespace VinoModel.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("EstClos")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.ToTable("inventaires", (string)null);

@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
 using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -27,15 +28,9 @@ namespace VinoApi.Controllers
         public async Task<ActionResult<IEnumerable<FournisseurDto>>> GetFournisseurs()
         {
 
-            return await _context.Fournisseurs
-            .Select(f => new FournisseurDto
-                {
-                    Id = f.Id,
-                    Nom = f.Nom,
-                    Mail = f.Mail,
-                    Telephone = f.Telephone
-                })
-            .ToListAsync();
+            var fournisseur = await _context.Fournisseurs.ToListAsync();
+
+            return Ok(fournisseur.Select(f => f.ToDto()));
         }
 
         // GET: api/Fournisseurs/5
@@ -98,12 +93,7 @@ namespace VinoApi.Controllers
         [HttpPost]
         public async Task<ActionResult<FournisseurDto>> PostFournisseur(FournisseurDto fournisseur)
         {
-            var newFournisseur = new Fournisseur
-            {
-                Nom = fournisseur.Nom,
-                Mail = fournisseur.Mail,
-                Telephone = fournisseur.Telephone
-            };
+            var newFournisseur = fournisseur.FromDto();
 
             _context.Fournisseurs.Add(newFournisseur);
             await _context.SaveChangesAsync();

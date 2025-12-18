@@ -33,6 +33,7 @@ namespace VinoApi.Controllers
                 {
                     Id = i.Id,
                     Date = i.Date,
+                    EstClos = i.EstClos,
                     InventaireDetails = i.InventaireDetails!
                     .Select(d => new InventaireDetailDto
                     {
@@ -94,6 +95,7 @@ namespace VinoApi.Controllers
             inventaireEntity.Date = inventaire.Date.Kind == DateTimeKind.Unspecified 
                 ? DateTime.SpecifyKind(inventaire.Date, DateTimeKind.Utc)
                 : inventaire.Date.ToUniversalTime();
+            inventaireEntity.EstClos = inventaire.EstClos;
 
             foreach (var detailDto in inventaire.InventaireDetails ?? new List<InventaireDetailDto>())
             {
@@ -143,6 +145,7 @@ namespace VinoApi.Controllers
                 Date = inventaire.Date.Kind == DateTimeKind.Unspecified 
                     ? DateTime.SpecifyKind(inventaire.Date, DateTimeKind.Utc)
                     : inventaire.Date.ToUniversalTime(),
+                EstClos = inventaire.EstClos,
                 InventaireDetails = inventaire.InventaireDetails?.Select(d => new InventaireDetail
                 {
                     QuantiteAvant = d.QuantiteAvant,

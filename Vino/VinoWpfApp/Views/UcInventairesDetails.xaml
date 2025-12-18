@@ -40,7 +40,12 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
+
+
+                        
 
                         <!-- Référence de l'inventaire -->
                         <StackPanel Grid.Column="0" Margin="0,0,12,0">
@@ -64,7 +69,19 @@
                                       FontSize="14"
                                       FontWeight="SemiBold"
                                       Foreground="{DynamicResource Primary}"/>
-                        </StackPanel>   
+                        </StackPanel>
+                        
+                        <!--Clos-->
+                        <StackPanel Grid.Column="4" VerticalAlignment="Center">
+                            <TextBlock Text="Clos"
+                                      FontSize="12"
+                                      Foreground="{DynamicResource MaterialDesignBodyLight}"
+                                      Margin="0,0,0,4"/>
+                            <CheckBox IsChecked="{Binding InventaireCourant.EstClos}"
+                                     Foreground="{DynamicResource Primary}"
+                                     FontWeight="SemiBold"/>
+                        </StackPanel>
+                        
                     </Grid>
                 </StackPanel>
             </materialDesign:Card>
@@ -190,7 +207,8 @@
                        Style="{StaticResource MaterialDesignRaisedButton}"
                        Command="{Binding EnregistrerCommand}"
                        Width="120"
-                       Background="{DynamicResource Primary}"/>
+                       Background="{DynamicResource Primary}"
+                       IsEnabled="{Binding PeutEnregistrer}"/>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>
