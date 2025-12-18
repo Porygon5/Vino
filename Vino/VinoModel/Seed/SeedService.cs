@@ -482,7 +482,7 @@ namespace VinoModel.Seed
                         Reference = "CC-2024-0001",
                         Date = DateTime.UtcNow.AddDays(-20),
                         Statut = "Livrée",
-                        IdClient = sophieMartin.Id,
+                        ClientId = sophieMartin.Id,
                         CommandesClients = new List<CommandeClientDetail>
                         {
                             new CommandeClientDetail
@@ -507,7 +507,7 @@ namespace VinoModel.Seed
                         Reference = "CC-2024-0002",
                         Date = DateTime.UtcNow.AddDays(-12),
                         Statut = "En attente",
-                        IdClient = pierreDurand.Id,
+                        ClientId = pierreDurand.Id,
                         CommandesClients = new List<CommandeClientDetail>
                         {
                             new CommandeClientDetail
@@ -527,7 +527,7 @@ namespace VinoModel.Seed
                         Reference = "CC-2024-0003",
                         Date = DateTime.UtcNow.AddDays(-8),
                         Statut = "En attente",
-                        IdClient = marieLefebvre.Id,
+                        ClientId = marieLefebvre.Id,
                         CommandesClients = new List<CommandeClientDetail>
                         {
                             new CommandeClientDetail
@@ -552,7 +552,7 @@ namespace VinoModel.Seed
                         Reference = "CC-2024-0004",
                         Date = DateTime.UtcNow.AddDays(-3),
                         Statut = "En attente",
-                        IdClient = sophieMartin.Id,
+                        ClientId = sophieMartin.Id,
                         CommandesClients = new List<CommandeClientDetail>
                         {
                             new CommandeClientDetail
