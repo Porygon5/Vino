@@ -140,5 +140,22 @@ namespace VinoApi.Controllers
         {
             return _context.Articles.Any(e => e.Id == id);
         }
+
+        // PUT: api/Articles/5/reappro
+        [HttpPut("{id}/reappro")]
+        public async Task<IActionResult> UpdateReappro(int id, [FromBody] bool reaproAuto)
+        {
+            var article = await _context.Articles.FindAsync(id);
+
+            if (article == null)
+            {
+                return NotFound();
+            }
+
+            article.ReaproAuto = reaproAuto;
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 }
