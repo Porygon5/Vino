@@ -52,14 +52,14 @@
                             Margin="0,0,12,0"
                             ItemsSource="{Binding FamillesArticles}"
                             DisplayMemberPath="Libelle"
-                            SelectedItem="{Binding FamilleSelectionnee}"/>
+                            SelectedItem="{Binding FamilleCourante}"/>
 
                     <ComboBox materialDesign:HintAssist.Hint="Fournisseur"
                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
                              Width="160"
                              ItemsSource="{Binding Fournisseurs}"
                              DisplayMemberPath="Nom"
-                             SelectedItem="{Binding FournisseurSelectionne}"/>
+                             SelectedItem="{Binding FournisseurCourant}"/>
 
                     <Button Style="{StaticResource MaterialDesignIconButton}"
                            ToolTip="Réinitialiser les filtres"
@@ -111,11 +111,10 @@
                          HeadersVisibility="Column"
                          VerticalScrollBarVisibility="Auto">
 
-                    <!--<DataGrid.InputBindings>
+                    <DataGrid.InputBindings>
                         <MouseBinding MouseAction="LeftDoubleClick" 
-                                    Command="{Binding DetailsArticleCommand}" 
-                                    CommandParameter="{Binding ArticleSelectionne}"/>
-                    </DataGrid.InputBindings>-->
+                                    Command="{Binding ModifierArticleCommand}"/>
+                    </DataGrid.InputBindings>
 
                     <DataGrid.Columns>
                         <!-- Référence -->
@@ -199,23 +198,14 @@
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
                                                Width="30" Height="30"
                                                ToolTip="Modifier"
-                                               Command="{Binding DataContext.ModifierArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                               CommandParameter="{Binding}">
+                                               Command="{Binding DataContext.ModifierArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                                            <!--CommandParameter="{Binding}">-->
                                             <materialDesign:PackIcon Kind="Pencil" Width="20" Height="20"/>
-                                        </Button>
-                                        <Button Style="{StaticResource MaterialDesignIconButton}"
-                                               Width="30" Height="30"
-                                               
-                                               ToolTip="Détails"
-                                               Command="{Binding DataContext.DetailsArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                               CommandParameter="{Binding}">
-                                            <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20"/>
                                         </Button>
                                         <Button Style="{StaticResource MaterialDesignIconButton}"
                                                Width="30" Height="30"
                                                ToolTip="Supprimer"
                                                Command="{Binding DataContext.SupprimerArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                               CommandParameter="{Binding}"
                                                Foreground="#F44336">
                                             <materialDesign:PackIcon Kind="Delete" Width="20" Height="20"/>
                                         </Button>
@@ -225,14 +215,6 @@
                         </DataGridTemplateColumn>
                     </DataGrid.Columns>
                 </DataGrid>
-
-                <!-- Indicateur de chargement --><!--
-                <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}"
-                            Value="0"
-                            IsIndeterminate="True"
-                            Width="50"
-                            Height="50"
-                            Visibility="{Binding EstEnChargement, Converter={StaticResource BoolToVisibility}}"/>-->
             </Grid>
         </materialDesign:Card>
     </Grid>

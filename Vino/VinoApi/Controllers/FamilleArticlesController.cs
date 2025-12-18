@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +24,15 @@ namespace VinoApi.Controllers
 
         // GET: api/FamilleArticles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<FamilleArticle>>> GetFamillesArticles()
+        public async Task<ActionResult<IEnumerable<FamilleArticleDto>>> GetFamillesArticles()
         {
-            return await _context.FamillesArticles.ToListAsync();
+            return await _context.FamillesArticles
+                .Select(fa => new FamilleArticleDto
+                {
+                    Id = fa.Id,
+                    Libelle = fa.Libelle,
+                })
+                .ToListAsync();
         }
 
         // GET: api/FamilleArticles/5
@@ -45,14 +52,21 @@ namespace VinoApi.Controllers
         // PUT: api/FamilleArticles/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutFamilleArticle(int id, FamilleArticle familleArticle)
+        public async Task<IActionResult> PutFamilleArticle(int id, FamilleArticleDto familleArticle)
         {
             if (id != familleArticle.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(familleArticle).State = EntityState.Modified;
+            var familleArticleEntity = await _context.FamillesArticles.FindAsync(id);
+            if (familleArticleEntity == null)
+            {
+                return NotFound();
+            }
+
+            familleArticleEntity.Libelle = familleArticle.Libelle;
+            _context.Entry(familleArticleEntity).State = EntityState.Modified;
 
             try
             {
@@ -76,9 +90,14 @@ namespace VinoApi.Controllers
         // POST: api/FamilleArticles
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<FamilleArticle>> PostFamilleArticle(FamilleArticle familleArticle)
+        public async Task<ActionResult<FamilleArticleDto>> PostFamilleArticle(FamilleArticleDto familleArticle)
         {
-            _context.FamillesArticles.Add(familleArticle);
+            var newFamilleArticle = new FamilleArticle
+            {
+                Libelle = familleArticle.Libelle,
+            };
+
+            _context.FamillesArticles.Add(newFamilleArticle);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction("GetFamilleArticle", new { id = familleArticle.Id }, familleArticle);
