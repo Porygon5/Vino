@@ -324,4 +324,145 @@ class HttpClientService : HttpClientBase
     // -- FIN PARTIE LOGIN --
 
     #endregion
+
+    #region CommandesFournisseur
+    // -- PARTIE COMMANDES FOURNISSEUR --
+    public async Task<List<CommandeFournisseurDto>> GetCommandesFournisseur()
+    {
+        string route = $"CommandeFournisseurs";
+        var response = await Client.GetAsync(route);
+
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<CommandeFournisseurDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    public async Task<CommandeFournisseurDto> PostCommandeFournisseur(CommandeFournisseurDto commande)
+    {
+        string route = "CommandeFournisseurs";
+        var jsonContent = JsonConvert.SerializeObject(commande);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+        var response = await Client.PostAsync(route, content);
+
+        if (response.IsSuccessStatusCode)
+        {
+            var resultJson = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<CommandeFournisseurDto>(resultJson)
+                ?? throw new FormatException($"Erreur de format lors de la création");
+        }
+
+        var errorContent = await response.Content.ReadAsStringAsync();
+        throw new Exception($"Erreur création commande : {errorContent}");
+    }
+
+    public async Task PostCommandeFournisseurEntity(VinoModel.Entities.CommandeFournisseur commande)
+    {
+        string route = "CommandeFournisseurs";
+        var jsonContent = JsonConvert.SerializeObject(commande);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+        var response = await Client.PostAsync(route, content);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur création commande : {errorContent}");
+        }
+    }
+
+    public async Task PutCommandeFournisseur(int id, CommandeFournisseurDto commande)
+    {
+        string route = $"CommandeFournisseurs/{id}";
+        var jsonContent = JsonConvert.SerializeObject(commande);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+        var response = await Client.PutAsync(route, content);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
+        }
+    }
+
+    public async Task DeleteCommandeFournisseur(int id)
+    {
+        string route = $"CommandeFournisseurs/{id}";
+        var response = await Client.DeleteAsync(route);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur suppression commande : {errorContent}");
+        }
+    }
+    #endregion
+
+    #region CommandesClient
+    // -- PARTIE COMMANDES CLIENT --
+    public async Task<List<CommandeClientDto>> GetCommandesClient()
+    {
+        string route = $"CommandeClients";
+        var response = await Client.GetAsync(route);
+
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<List<CommandeClientDto>>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    public async Task<CommandeClientDto> PostCommandeClient(CommandeClientDto commande)
+    {
+        string route = "CommandeClients";
+        var jsonContent = JsonConvert.SerializeObject(commande);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+        var response = await Client.PostAsync(route, content);
+
+        if (response.IsSuccessStatusCode)
+        {
+            var resultJson = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<CommandeClientDto>(resultJson)
+                ?? throw new FormatException($"Erreur de format lors de la création");
+        }
+
+        var errorContent = await response.Content.ReadAsStringAsync();
+        throw new Exception($"Erreur création commande : {errorContent}");
+    }
+
+    public async Task PutCommandeClient(int id, CommandeClientDto commande)
+    {
+        string route = $"CommandeClients/{id}";
+        var jsonContent = JsonConvert.SerializeObject(commande);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+        var response = await Client.PutAsync(route, content);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
+        }
+    }
+
+    public async Task DeleteCommandeClient(int id)
+    {
+        string route = $"CommandeClients/{id}";
+        var response = await Client.DeleteAsync(route);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur suppression commande : {errorContent}");
+        }
+    }
+    #endregion
 }
