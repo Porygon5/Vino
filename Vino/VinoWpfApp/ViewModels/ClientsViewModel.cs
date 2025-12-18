@@ -113,7 +113,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            //MainViewModel.Instance.AfficherClientDetails(ClientCourant);
+            MainViewModel.Instance.AfficherClientDetails(ClientCourant);
         }
 
         [RelayCommand]
@@ -135,7 +135,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            //await HttpClientService.Instance.DeleteClient(ClientCourant.Id);
+            await HttpClientService.Instance.DeleteClient(ClientCourant.Id);
 
             Clients.Remove(ClientCourant);
             ApplyFilters();
