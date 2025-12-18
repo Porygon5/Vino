@@ -180,9 +180,6 @@ namespace VinoWpfApp.ViewModels
 
                 await HttpClientService.Instance.PostCommandeFournisseurEntity(commande);
                 
-                MessageBox.Show("Commande créée avec succès !", "Succès",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
-                
                 return true;
             }
             catch (Exception ex)

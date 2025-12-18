@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
@@ -47,14 +48,17 @@ namespace VinoApi.Controllers
                 ClientNom = commande.Client?.Nom ?? string.Empty,
                 ClientPrenom = commande.Client?.Prenom ?? string.Empty,
                 //MontantTotal = commande.CommandesClients?.Sum(d => d.Quantite * d.Prix) ?? 0,
-                Details = commande.CommandesClients?.Select(d => new CommandeDetailDto
-                {
-                    Id = d.Id,
-                    ArticleId = d.ArticleId,
-                    ArticleReference = d.Article?.Reference ?? string.Empty,
-                    ArticleLibelle = d.Article?.Libelle ?? string.Empty,
-                    Quantite = d.Quantite
-                }).ToList() ?? new List<CommandeDetailDto>()
+                Details = new ObservableCollection<CommandeDetailDto>(
+                    commande.CommandesClients?.Select(d => new CommandeDetailDto
+                    {
+                        Id = d.Id,
+                        ArticleId = d.ArticleId,
+                        ArticleReference = d.Article?.Reference ?? string.Empty,
+                        ArticleLibelle = d.Article?.Libelle ?? string.Empty,
+                        Quantite = d.Quantite,
+                        PrixUnitaire = d.Article?.PrixUnitaireClient ?? 0
+                    }).ToList() ?? new List<CommandeDetailDto>()
+                )
             };
         }
 

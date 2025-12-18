@@ -1,5 +1,6 @@
 ﻿using System.Windows.Controls;
 using CommunityToolkit.Mvvm.Input;
+using VinoModel.Entities;
 using VinoTransverse.Dto;
 using VinoWpfApp.Views;
 
@@ -143,7 +144,7 @@ namespace VinoWpfApp.ViewModels
         }
 
         [RelayCommand]
-        private void AfficherCommandesFournisseur()
+        public void AfficherCommandesFournisseur()
         {
             this.Titre = "Commandes Fournisseur";
             ControlAffiche = new UcCommandesFournisseur();
@@ -152,11 +153,28 @@ namespace VinoWpfApp.ViewModels
         }
 
         [RelayCommand]
-        private void AfficherCommandesClient()
+        public void AfficherCommandesClient()
         {
             this.Titre = "Commandes Client";
             ControlAffiche = new UcCommandesClient();
             ControlAffiche.DataContext = new CommandesClientViewModel();
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
+        internal void AfficherCommandeClientDetails(CommandeClientDto commande)
+        {
+            if (commande.Id == 0)
+            {
+                this.Titre = "Nouvelle commande client";
+            }
+            else
+            {
+                this.Titre = $"Détails de la commande - {commande.Reference}";
+            }
+
+            var viewModel = new CommandesClientDetailsViewModel(commande);
+            ControlAffiche = new UcCommandesClientDetails();
+            ControlAffiche.DataContext = viewModel;
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
     }
