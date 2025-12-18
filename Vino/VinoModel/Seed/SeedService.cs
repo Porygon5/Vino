@@ -569,6 +569,7 @@ namespace VinoModel.Seed
                     }
                 };
                 context.CommandesClients.AddRange(commandesClient);
+<<<<<<< Updated upstream
                 await context.SaveChangesAsync();
                 result = true;
             }
@@ -578,8 +579,15 @@ namespace VinoModel.Seed
                 var articles = context.Articles.ToList();
                 var firstInventaireDate = DateTime.UtcNow.AddMonths(-1);
                 var secondInventaireDate = DateTime.UtcNow;
+=======
+                if (!context.Inventaires.Any())
+                {
+                    var articles = context.Articles.ToList();
+                    var firstInventaireDate = DateTime.UtcNow.AddMonths(-1);
+                    var secondInventaireDate = DateTime.UtcNow;
+>>>>>>> Stashed changes
 
-                var lstInventaires = new List<Inventaire>
+                    var lstInventaires = new List<Inventaire>
                 {
                     new()
                     {
@@ -603,9 +611,34 @@ namespace VinoModel.Seed
                     }
                 };
 
+<<<<<<< Updated upstream
                 context.Inventaires.AddRange(lstInventaires);
                 await context.SaveChangesAsync();
                 result = true;
+=======
+                    context.Inventaires.AddRange(lstInventaires);
+                    await context.SaveChangesAsync();
+                    result = true;
+                }
+
+                // Mise à jour des téléphones des clients si vides
+                var clientsSansTelephone = await context.Clients
+                    .Where(c => string.IsNullOrEmpty(c.Telephone))
+                    .ToListAsync();
+
+                if (clientsSansTelephone.Any())
+                {
+                    var telephones = new[] { "0612345678", "0698765432", "0645123789", "0687654321", "0623456789" };
+                    int index = 0;
+                    foreach (var client in clientsSansTelephone)
+                    {
+                        client.Telephone = telephones[index % telephones.Length];
+                        index++;
+                    }
+                    await context.SaveChangesAsync();
+                    Console.WriteLine($"{clientsSansTelephone.Count} clients mis à jour avec des téléphones");
+                }
+>>>>>>> Stashed changes
             }
 
             return result;

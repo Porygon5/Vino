@@ -6,9 +6,9 @@ namespace VinoWpfApp.Views
     /// <summary>
     /// Interaction logic for Login.xaml
     /// </summary>
-    public partial class Login : Window
+    public partial class UcLogin : Window
     {
-        public Login()
+        public UcLogin()
         {
             InitializeComponent();
             // Définir le DataContext avec le ViewModel
