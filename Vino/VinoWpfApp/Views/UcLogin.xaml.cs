@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 using VinoWpfApp.ViewModels;
 
 namespace VinoWpfApp.Views
@@ -13,6 +14,14 @@ namespace VinoWpfApp.Views
             InitializeComponent();
             // Définir le DataContext avec le ViewModel
             this.DataContext = new LoginViewModel();
+        }
+
+        private void Border_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Left)
+            {
+                this.DragMove();
+            }
         }
     }
 }

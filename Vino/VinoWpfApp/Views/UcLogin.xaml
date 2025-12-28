@@ -23,7 +23,7 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
 
-    <Border CornerRadius="10" BorderThickness="0">
+    <Border CornerRadius="10" BorderThickness="0" MouseDown="Border_MouseDown">
         <Border.Effect>
             <DropShadowEffect BlurRadius="30" ShadowDepth="0" Opacity="0.3"/>
         </Border.Effect>
