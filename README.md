@@ -102,7 +102,7 @@ L'API démarre sur `https://localhost:7139`
 ## Données de test
 
 Un seeder est exécuté au démarrage de l'API et crée :
-- Un utilisateur admin (email: admin@vino.fr / mot de passe: Admin123!)
+- Un utilisateur admin (email: admin@admin.fr / mot de passe: Admin123)
 - Des familles d'articles
 - Des articles de test
 - Des fournisseurs
@@ -110,8 +110,8 @@ Un seeder est exécuté au démarrage de l'API et crée :
 ## Connexion
 
 Au lancement de l'application WPF :
-- Email : `admin@vino.fr`
-- Mot de passe : `Admin123!`
+- Email : `admin@admin.fr`
+- Mot de passe : `Admin123`
 
 ## Fonctionnalités
 
