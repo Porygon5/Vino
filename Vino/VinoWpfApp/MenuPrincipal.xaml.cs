@@ -79,7 +79,7 @@ namespace VinoWpf
                 HttpClientService.Instance.Logout();
                 
                 // Retour à la fenêtre de connexion
-                var loginWindow = new Login();
+                var loginWindow = new UcLogin();
                 loginWindow.Show();
                 
                 this.Close();

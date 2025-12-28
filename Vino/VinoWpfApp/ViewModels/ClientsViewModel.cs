@@ -146,7 +146,7 @@ namespace VinoWpfApp.ViewModels
         public void NouveauArticle()
         {
             var emptyClient = new ClientDto();
-            MainViewModel.Instance.AfficherClientDetails(emptyClient);
+            //MainViewModel.Instance.AfficherClientDetails(emptyClient);
         }
     }
 }

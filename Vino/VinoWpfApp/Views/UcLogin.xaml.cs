@@ -4,7 +4,7 @@ using VinoWpfApp.ViewModels;
 namespace VinoWpfApp.Views
 {
     /// <summary>
-    /// Interaction logic for Login.xaml
+    /// Interaction logic for UcLogin.xaml
     /// </summary>
     public partial class UcLogin : Window
     {
