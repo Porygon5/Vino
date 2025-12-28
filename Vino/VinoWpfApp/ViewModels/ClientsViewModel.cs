@@ -117,7 +117,7 @@ namespace VinoWpfApp.ViewModels
         }
 
         [RelayCommand]
-        public async Task SupprimerClient()
+        public void SupprimerClient()
         {
             if (ClientCourant == null)
             {
