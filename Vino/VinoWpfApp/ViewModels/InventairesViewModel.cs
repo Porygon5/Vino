@@ -32,6 +32,22 @@ namespace VinoWpfApp.ViewModels
             get => Observer?.CurrentItem == null ? null : (InventaireDto?)Observer?.CurrentItem!;
         }
 
+        private async Task LoadInventairesAsync()
+        {
+            var inventaires = await HttpClientService.Instance.GetInventaires();
+            Inventaires = new ObservableCollection<InventaireDto>(inventaires);
+            Observer = CollectionViewSource.GetDefaultView(Inventaires);
+
+            Observer.CurrentChanged += (sender, e) =>
+            {
+                NotifyPropertyChanged(nameof(InventaireCourant));
+            };
+            NotifyPropertyChanged(nameof(Inventaires));
+
+            Observer.MoveCurrentTo(null);
+        }
+
+        #region Filtres
         // filtre les inventaires sur date
         private string filtre = string.Empty;
         public string Filtre
@@ -48,20 +64,6 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
-        private async Task LoadInventairesAsync()
-        {
-            var inventaires = await HttpClientService.Instance.GetInventaires();
-            Inventaires = new ObservableCollection<InventaireDto>(inventaires);
-            Observer = CollectionViewSource.GetDefaultView(Inventaires);
-
-            Observer.CurrentChanged += (sender, e) =>
-            {
-                NotifyPropertyChanged(nameof(InventaireCourant));
-            };
-            NotifyPropertyChanged(nameof(Inventaires));
-
-            Observer.MoveCurrentTo(null);
-        }
 
         //appliquer les filtres
         private void ApplyFilters()
@@ -94,6 +96,8 @@ namespace VinoWpfApp.ViewModels
         {
             Filtre = string.Empty;
         }
+
+        #endregion
 
         [RelayCommand]
         public async Task Actualiser()

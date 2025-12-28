@@ -11,6 +11,7 @@ namespace VinoModel.Entities
     {
         public int Id { get; set; }
         public DateTime Date { get; set; }
+        public bool EstClos { get; set; }
 
         public List<InventaireDetail>? InventaireDetails { get; set; }
     }

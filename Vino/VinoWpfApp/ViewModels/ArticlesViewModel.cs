@@ -62,6 +62,7 @@ namespace VinoWpfApp.ViewModels
             get => Observer?.CurrentItem == null ? null : (ArticleDto?)Observer?.CurrentItem!;
         }
 
+        #region filtres
         // filtre des articles sur référence,libellé,année,maison
         private string filtre = string.Empty;
         public string Filtre
@@ -77,27 +78,6 @@ namespace VinoWpfApp.ViewModels
                 }
             }
         }
-
-
-        private async Task LoadArticlesAsync()
-        {
-            var articles = await HttpClientService.Instance.GetArticles();
-
-            Articles = new ObservableCollection<ArticleDto>(articles);
-
-            Observer = CollectionViewSource.GetDefaultView(Articles);
-
-            Observer.CurrentChanged += (sender, e) =>
-            {
-                NotifyPropertyChanged(nameof(ArticleCourant));
-            };
-
-            NotifyPropertyChanged(nameof(Articles));
-
-            Observer.MoveCurrentTo(null);
-
-        }
-
         private void ApplyFilters()
         {
             Observer.Filter = AllFilters;
@@ -143,6 +123,27 @@ namespace VinoWpfApp.ViewModels
             FournisseurCourant = null;
             Filtre = string.Empty;
         }
+        #endregion
+
+        private async Task LoadArticlesAsync()
+        {
+            var articles = await HttpClientService.Instance.GetArticles();
+
+            Articles = new ObservableCollection<ArticleDto>(articles);
+
+            Observer = CollectionViewSource.GetDefaultView(Articles);
+
+            Observer.CurrentChanged += (sender, e) =>
+            {
+                NotifyPropertyChanged(nameof(ArticleCourant));
+            };
+
+            NotifyPropertyChanged(nameof(Articles));
+
+            Observer.MoveCurrentTo(null);
+
+        }
+
 
         [RelayCommand]
         public async Task Actualiser()
