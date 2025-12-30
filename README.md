@@ -58,23 +58,7 @@ Configurer la chaîne de connexion dans `VinoApi/appsettings.json` :
   }
 }
 ```
-
-### 3. Appliquer les migrations
-
-Ouvrir le Package Manager Console dans Visual Studio et exécuter :
-
-```bash
-Update-Database
-```
-
-Ou en ligne de commande :
-
-```bash
-cd VinoApi
-dotnet ef database update
-```
-
-### 4. Lancer l'application
+### 3. Lancer l'application
 
 **Option 1 : Via Visual Studio**
 
