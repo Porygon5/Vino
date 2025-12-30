@@ -15,7 +15,47 @@ namespace VinoWpfApp.ViewModels
 
         public List<ClientDto>? Clients { get => HttpClientService.Instance.Clients; }
 
+        // Liste des statuts possibles
+        public List<string> Statuts { get; } = new List<string>
+        {
+            "En attente",
+            "En préparation",
+            "Expédiée",
+            "Livrée",
+            "Annulée"
+        };
 
+        // Filtre de recherche textuelle
+        private string filtre = string.Empty;
+        public string Filtre
+        {
+            get { return filtre; }
+            set
+            {
+                if (filtre != value)
+                {
+                    filtre = value;
+                    ApplyFilters();
+                    NotifyPropertyChanged(nameof(Filtre));
+                }
+            }
+        }
+
+        // Filtre par statut
+        private string? statutCourant = null;
+        public string? StatutCourant
+        {
+            get { return statutCourant; }
+            set
+            {
+                if (statutCourant != value)
+                {
+                    statutCourant = value;
+                    ApplyFilters();
+                    NotifyPropertyChanged(nameof(StatutCourant));
+                }
+            }
+        }
 
         public CommandesClientViewModel()
         {
@@ -32,6 +72,7 @@ namespace VinoWpfApp.ViewModels
                 Observer = CollectionViewSource.GetDefaultView(Commandes);
                 NotifyPropertyChanged(nameof(Commandes));
                 NotifyPropertyChanged(nameof(Observer));
+                ApplyFilters();
             }
             catch (Exception ex)
             {
@@ -42,10 +83,53 @@ namespace VinoWpfApp.ViewModels
 
 
 
+        private void ApplyFilters()
+        {
+            if (Observer != null)
+            {
+                Observer.Filter = AllFilters;
+                Observer.Refresh();
+            }
+        }
+
+        private bool AllFilters(object obj)
+        {
+            if (obj is not CommandeClientDto commande)
+            {
+                return false;
+            }
+
+            // Filtre par statut
+            if (statutCourant != null && commande.Statut != statutCourant)
+            {
+                return false;
+            }
+
+            // Filtre textuel sur référence et client
+            if (!string.IsNullOrWhiteSpace(filtre))
+            {
+                if (!commande.Reference.Contains(filtre, StringComparison.InvariantCultureIgnoreCase)
+                    && !commande.ClientComplet.Contains(filtre, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        [RelayCommand]
+        public void ResetFiltres()
+        {
+            StatutCourant = null;
+            Filtre = string.Empty;
+        }
+
         [RelayCommand]
         private async Task Actualiser()
         {
             await LoadCommandesAsync();
+            ApplyFilters();
         }
 
         [RelayCommand]

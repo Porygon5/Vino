@@ -178,6 +178,23 @@ namespace VinoWpfApp.ViewModels
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
 
+        internal void AfficherCommandeFournisseurDetails(CommandeFournisseurDto commande)
+        {
+            if (commande.Id == 0)
+            {
+                this.Titre = "Nouvelle commande fournisseur";
+            }
+            else
+            {
+                this.Titre = $"Détails de la commande - {commande.Reference}";
+            }
+
+            var viewModel = new CommandesFournisseurDetailsViewModel(commande);
+            ControlAffiche = new UcCommandesFournisseurDetails();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
+
         [RelayCommand]
         public void AfficherClients()
         {
