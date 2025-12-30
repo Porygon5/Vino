@@ -4,7 +4,7 @@ namespace VinoWpfApp.Services
 {
     abstract class HttpClientBase
     {
-        private const string baseAddress = "https://localhost:56498/api/";
+        private const string baseAddress = "https://localhost:59314/api/";
         private HttpClient client = null!;
         protected HttpClient Client
         {
