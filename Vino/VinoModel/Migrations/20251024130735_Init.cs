@@ -217,7 +217,6 @@ namespace VinoModel.Migrations
                     Reference = table.Column<string>(type: "text", nullable: false),
                     Date = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     Statut = table.Column<string>(type: "text", nullable: false),
-                    IdClient = table.Column<int>(type: "integer", nullable: false),
                     ClientId = table.Column<int>(type: "integer", nullable: true)
                 },
                 constraints: table =>

@@ -5,8 +5,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Vino.Context;
+using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +25,12 @@ namespace VinoApi.Controllers
 
         // GET: api/Fournisseurs
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Fournisseur>>> GetFournisseurs()
+        public async Task<ActionResult<IEnumerable<FournisseurDto>>> GetFournisseurs()
         {
-            return await _context.Fournisseurs.ToListAsync();
+
+            var fournisseur = await _context.Fournisseurs.ToListAsync();
+
+            return Ok(fournisseur.Select(f => f.ToDto()));
         }
 
         // GET: api/Fournisseurs/5
@@ -45,14 +50,24 @@ namespace VinoApi.Controllers
         // PUT: api/Fournisseurs/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutFournisseur(int id, Fournisseur fournisseur)
+        public async Task<IActionResult> PutFournisseur(int id, FournisseurDto fournisseur)
         {
             if (id != fournisseur.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(fournisseur).State = EntityState.Modified;
+            var existingFournisseur = await _context.Fournisseurs.FindAsync(id);
+            if (existingFournisseur == null)
+            {
+                return NotFound();
+            }
+
+            existingFournisseur.Nom = fournisseur.Nom;
+            existingFournisseur.Mail = fournisseur.Mail;
+            existingFournisseur.Telephone = fournisseur.Telephone;
+
+            _context.Entry(existingFournisseur).State = EntityState.Modified;
 
             try
             {
@@ -76,12 +91,14 @@ namespace VinoApi.Controllers
         // POST: api/Fournisseurs
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Fournisseur>> PostFournisseur(Fournisseur fournisseur)
+        public async Task<ActionResult<FournisseurDto>> PostFournisseur(FournisseurDto fournisseur)
         {
-            _context.Fournisseurs.Add(fournisseur);
+            var newFournisseur = fournisseur.FromDto();
+
+            _context.Fournisseurs.Add(newFournisseur);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetFournisseur", new { id = fournisseur.Id }, fournisseur);
+            return CreatedAtAction("GetFournisseur", new { id = newFournisseur.Id }, newFournisseur);
         }
 
         // DELETE: api/Fournisseurs/5

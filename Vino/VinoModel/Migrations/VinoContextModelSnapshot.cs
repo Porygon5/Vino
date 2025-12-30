@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Vino.Context;
+using VinoModel.Context;
 
 #nullable disable
 
@@ -72,7 +72,7 @@ namespace VinoModel.Migrations
                     b.Property<int>("QuantiteReservee")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("ReapronAuto")
+                    b.Property<bool>("ReaproAuto")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Reference")
@@ -102,14 +102,11 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ClientId")
+                    b.Property<int>("ClientId")
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("IdClient")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Reference")
                         .IsRequired()
@@ -136,6 +133,9 @@ namespace VinoModel.Migrations
 
                     b.Property<int>("ArticleId")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("Carton")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("CommandeClientId")
                         .HasColumnType("integer");
@@ -260,6 +260,9 @@ namespace VinoModel.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("EstClos")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.ToTable("inventaires", (string)null);
@@ -366,6 +369,10 @@ namespace VinoModel.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Telephone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Ville")
                         .IsRequired()
                         .HasColumnType("text");
@@ -397,7 +404,8 @@ namespace VinoModel.Migrations
                     b.HasOne("VinoModel.Entities.Client", "Client")
                         .WithMany("CommandesClient")
                         .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Client");
                 });
@@ -411,7 +419,7 @@ namespace VinoModel.Migrations
                         .IsRequired();
 
                     b.HasOne("VinoModel.Entities.CommandeClient", "CommandeClient")
-                        .WithMany("CommandeClientsDetail")
+                        .WithMany("CommandesClients")
                         .HasForeignKey("CommandeClientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -511,7 +519,7 @@ namespace VinoModel.Migrations
 
             modelBuilder.Entity("VinoModel.Entities.CommandeClient", b =>
                 {
-                    b.Navigation("CommandeClientsDetail");
+                    b.Navigation("CommandesClients");
                 });
 
             modelBuilder.Entity("VinoModel.Entities.CommandeFournisseur", b =>

@@ -1,0 +1,164 @@
+﻿<UserControl x:Class="VinoWpfApp.Views.UcInventaires"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="Transparent">
+
+    <UserControl.Resources>
+        <!-- Style pour les boutons d'action -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Height" Value="32"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barre d'outils -->
+        <materialDesign:Card Grid.Row="0" 
+                            Padding="8" 
+                            Margin="0,0,0,8"
+                            materialDesign:ElevationAssist.Elevation="Dp1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBox materialDesign:HintAssist.Hint="Rechercher (Date)"
+                        Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                        Width="300"
+                        Margin="0,0,12,0"
+                        Text="{Binding Filtre, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                           ToolTip="Réinitialiser les filtres"
+                           Command="{Binding ResetFiltresCommand}"
+                           Margin="8,0,0,0">
+                        <materialDesign:PackIcon Kind="FilterRemove" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+
+
+                <!-- Boutons d'action -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource ActionButtonStyle}"
+                           Command="{Binding NouveauInventaireCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Plus" 
+                                                   Width="18" 
+                                                   Height="18" 
+                                                   VerticalAlignment="Center"/>
+                            <TextBlock Text="NOUVEL INVENTAIRE" 
+                                      Margin="8,0,0,0" 
+                                      VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                           ToolTip="Actualiser"
+                           Command="{Binding ActualiserCommand}"
+                           Margin="5,0,0,0">
+                        <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
+
+        <!-- DataGrid des inventaires -->
+        <materialDesign:Card Grid.Row="1" 
+                            materialDesign:ElevationAssist.Elevation="Dp2">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Inventaires}"
+                         IsSynchronizedWithCurrentItem="True"
+                         AutoGenerateColumns="False"
+                         CanUserAddRows="False"
+                         CanUserDeleteRows="False"
+                         IsReadOnly="True"
+                         SelectionMode="Single"
+                         SelectionUnit="FullRow"
+                         materialDesign:DataGridAssist.CellPadding="13 8 8 8"
+                         materialDesign:DataGridAssist.ColumnHeaderPadding="8"
+                         HeadersVisibility="Column"
+                         VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.InputBindings>
+                        <MouseBinding MouseAction="LeftDoubleClick" 
+                                    Command="{Binding ModifierInventaireCommand}"/>
+                    </DataGrid.InputBindings>
+                    
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="RÉFÉRENCE" 
+                                          Binding="{Binding Id}" 
+                                          Width="*" 
+                                          MinWidth="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="DATE" 
+                                          Binding="{Binding Date, StringFormat='dd/MM/yyyy'}" 
+                                          Width="*" 
+                                          MinWidth="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridCheckBoxColumn Header="CLOS" 
+                        Binding="{Binding EstClos}" 
+                        Width="80">
+                            <DataGridCheckBoxColumn.ElementStyle>
+                                <Style TargetType="CheckBox" BasedOn="{StaticResource MaterialDesignDataGridCheckBoxColumnStyle}">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    <Setter Property="IsHitTestVisible" Value="False"/>
+                                </Style>
+                            </DataGridCheckBoxColumn.ElementStyle>
+                        </DataGridCheckBoxColumn>
+
+                        <!-- Actions -->
+                        <DataGridTemplateColumn Header="ACTIONS" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Width="30" Height="30"
+                                               ToolTip="Modifier"
+                                               Command="{Binding DataContext.ModifierInventaireCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                                            <materialDesign:PackIcon Kind="Pencil" Width="20" Height="20"/>
+                                        </Button>
+                                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Width="30" Height="30"
+                                               ToolTip="Supprimer"
+                                               Command="{Binding DataContext.SupprimerInventaireCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                               Foreground="#F44336">
+                                            <materialDesign:PackIcon Kind="Delete" Width="20" Height="20"/>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

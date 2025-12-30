@@ -13,6 +13,8 @@ namespace VinoModel.Entities
         public int Id { get; set; }
         public int Quantite { get; set; }
 
+        public bool Carton { get; set; }
+
         public int ArticleId { get; set; }
         [DeleteBehavior(DeleteBehavior.Restrict)]
 

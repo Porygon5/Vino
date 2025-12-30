@@ -5,8 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Vino.Context;
+using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
 
 namespace VinoApi.Controllers
 {
@@ -23,9 +24,39 @@ namespace VinoApi.Controllers
 
         // GET: api/CommandeFournisseurs
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<CommandeFournisseur>>> GetCommandesFournisseurs()
+        // GET: api/CommandeFournisseurs
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<CommandeFournisseurDto>>> GetCommandesFournisseurs()
         {
-            return await _context.CommandesFournisseurs.ToListAsync();
+            var commandes = await _context.CommandesFournisseurs
+                .Include(cf => cf.Fournisseur)
+                .Include(cf => cf.CommandeFournisseurDetails!)
+                    .ThenInclude(d => d.Article)
+                .ToListAsync();
+
+            return commandes.Select(MapToDto).ToList();
+        }
+
+        private CommandeFournisseurDto MapToDto(CommandeFournisseur commande)
+        {
+            return new CommandeFournisseurDto
+            {
+                Id = commande.Id,
+                Reference = commande.Reference,
+                DateCommande = commande.DateCommande,
+                Statut = commande.Statut,
+                FournisseurId = commande.FournisseurId,
+                FournisseurNom = commande.Fournisseur?.Nom ?? string.Empty,
+                Details = commande.CommandeFournisseurDetails?.Select(d => new CommandeDetailDto
+                {
+                    Id = d.Id,
+                    ArticleId = d.ArticleId,
+                    ArticleReference = d.Article?.Reference ?? string.Empty,
+                    ArticleLibelle = d.Article?.Libelle ?? string.Empty,
+                    Quantite = d.Quantite,
+                    PrixUnitaire = d.Article?.PrixUnitaireFournisseur ?? 0
+                }).ToList() ?? new List<CommandeDetailDto>()
+            };
         }
 
         // GET: api/CommandeFournisseurs/5
@@ -74,10 +105,20 @@ namespace VinoApi.Controllers
         }
 
         // POST: api/CommandeFournisseurs
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<CommandeFournisseur>> PostCommandeFournisseur(CommandeFournisseur commandeFournisseur)
         {
+            // Générer une référence si elle n'existe pas
+            if (string.IsNullOrEmpty(commandeFournisseur.Reference))
+            {
+                var derniere = await _context.CommandesFournisseurs
+                    .OrderByDescending(cf => cf.Id)
+                    .FirstOrDefaultAsync();
+                
+                int numero = (derniere?.Id ?? 0) + 1;
+                commandeFournisseur.Reference = $"CF-{DateTime.Now:yyyy}-{numero:D4}";
+            }
+
             _context.CommandesFournisseurs.Add(commandeFournisseur);
             await _context.SaveChangesAsync();
 
