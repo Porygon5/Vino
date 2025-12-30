@@ -2,10 +2,13 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
-    <Compile Update="Views\AjouterArticleCommandeDialog.xaml.cs">
+    <Compile Update="Views\UcAjouterArticleCommandeDialog.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Views\UcClients.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\UcClientsDetails.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Views\UcCommandesClientDetails.xaml.cs">

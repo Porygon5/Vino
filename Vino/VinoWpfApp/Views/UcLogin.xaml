@@ -1,4 +1,4 @@
-﻿<Window x:Class="VinoWpfApp.Views.Login"
+﻿<Window x:Class="VinoWpfApp.Views.UcLogin"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -23,7 +23,7 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Window.Resources>
 
-    <Border CornerRadius="10" BorderThickness="0">
+    <Border CornerRadius="10" BorderThickness="0" MouseDown="Border_MouseDown">
         <Border.Effect>
             <DropShadowEffect BlurRadius="30" ShadowDepth="0" Opacity="0.3"/>
         </Border.Effect>
