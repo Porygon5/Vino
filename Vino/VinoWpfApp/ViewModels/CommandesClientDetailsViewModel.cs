@@ -200,7 +200,7 @@ namespace VinoWpfApp.ViewModels
             }
 
             // Ouvrir la dialog de sélection
-            var dialog = new AjouterArticleCommandeDialog(Articles);
+            var dialog = new UcAjouterArticleCommandeDialog(Articles);
             if (dialog.ShowDialog() == true)
             {
                 var viewModel = (AjouterArticleCommandeViewModel)dialog.DataContext;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,7 @@ namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class CommandeClientsController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -149,6 +151,48 @@ namespace VinoApi.Controllers
             };
 
             _context.CommandesClients.Add(commandeClient);
+            await _context.SaveChangesAsync();
+
+            // Vérifier le réapprovisionnement automatique
+            foreach (var detail in commandeClient.CommandesClients!)
+            {
+                var article = await _context.Articles
+                    .Include(a => a.Fournisseur)
+                    .FirstOrDefaultAsync(a => a.Id == detail.ArticleId);
+
+                if (article != null && article.ReaproAuto)
+                {
+                    // Stock après cette commande
+                    var stockDisponibleApresCommande = article.QuantiteActuelle - article.QuantiteReservee - detail.Quantite;
+
+                    System.Diagnostics.Debug.WriteLine($"Article {article.Id}: Stock={article.QuantiteActuelle}, Reservé={article.QuantiteReservee}, Commande={detail.Quantite}, Dispo={stockDisponibleApresCommande}, Seuil={article.SeuilMinimum}");
+
+                    if (stockDisponibleApresCommande < article.SeuilMinimum)
+                    {
+                        // Calculer quantité pour revenir à SeuilMinimum * 2
+                        var quantiteACommander = (article.SeuilMinimum * 2) - stockDisponibleApresCommande;
+
+                        var commandeAuto = new CommandeFournisseur
+                        {
+                            Reference = $"AUTO-{DateTime.UtcNow:yyyyMMddHHmmss}",
+                            DateCommande = DateTime.UtcNow,
+                            Statut = "En attente",
+                            FournisseurId = article.FournisseurId,
+                            CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
+                    {
+                        new CommandeFournisseurDetail
+                        {
+                            ArticleId = article.Id,
+                            Quantite = quantiteACommander
+                        }
+                    }
+                        };
+
+                        _context.CommandesFournisseurs.Add(commandeAuto); // ← ICI, DANS LE IF !
+                    }
+                }
+            }
+
             await _context.SaveChangesAsync();
 
             // Recharger avec les includes pour retourner un DTO complet

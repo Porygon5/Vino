@@ -4,7 +4,6 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.Input;
 using VinoTransverse.Dto;
 using VinoWpfApp.Services;
-using VinoWpfApp.Views;
 
 namespace VinoWpfApp.ViewModels
 {
@@ -120,19 +119,30 @@ namespace VinoWpfApp.ViewModels
         [RelayCommand]
         private void NouvelleCommande()
         {
-            var window = new NouvelleCommandeFournisseurWindow();
-            if (window.ShowDialog() == true)
+            var nouvelleCommande = new CommandeFournisseurDto
             {
-                _ = LoadCommandesAsync();
-            }
+                Id = 0,
+                Reference = $"CF-{DateTime.UtcNow:yyyyMMddHHmmss}",
+                DateCommande = DateTime.UtcNow,
+                Statut = "En attente",
+                FournisseurId = 0,
+                Details = new List<CommandeDetailDto>()
+            };
+
+            MainViewModel.Instance.AfficherCommandeFournisseurDetails(nouvelleCommande);
         }
 
         [RelayCommand]
         private void ModifierCommande(CommandeFournisseurDto? commande)
         {
+            if (commande == null && Observer?.CurrentItem != null)
+            {
+                commande = (CommandeFournisseurDto)Observer.CurrentItem;
+            }
+
             if (commande == null) return;
-            System.Windows.MessageBox.Show($"Modifier la commande {commande.Reference}",
-                "Info", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+
+            MainViewModel.Instance.AfficherCommandeFournisseurDetails(commande);
         }
 
         [RelayCommand]

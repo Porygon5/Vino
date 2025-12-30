@@ -5,9 +5,9 @@ using VinoWpfApp.ViewModels;
 
 namespace VinoWpfApp.Views
 {
-    public partial class AjouterArticleCommandeDialog : Window
+    public partial class UcAjouterArticleCommandeDialog : Window
     {
-        public AjouterArticleCommandeDialog(List<ArticleDto> articles)
+        public UcAjouterArticleCommandeDialog(List<ArticleDto> articles)
         {
             InitializeComponent();
             DataContext = new AjouterArticleCommandeViewModel(this, articles);

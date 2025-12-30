@@ -117,7 +117,7 @@ namespace VinoWpfApp.ViewModels
         }
 
         [RelayCommand]
-        public async Task SupprimerClient()
+        public void SupprimerClient()
         {
             if (ClientCourant == null)
             {
@@ -146,7 +146,7 @@ namespace VinoWpfApp.ViewModels
         public void NouveauArticle()
         {
             var emptyClient = new ClientDto();
-            MainViewModel.Instance.AfficherClientDetails(emptyClient);
+            //MainViewModel.Instance.AfficherClientDetails(emptyClient);
         }
     }
 }
