@@ -15,7 +15,47 @@ namespace VinoWpfApp.ViewModels
 
         public List<ClientDto>? Clients { get => HttpClientService.Instance.Clients; }
 
+        // Liste des statuts possibles
+        public List<string> Statuts { get; } = new List<string>
+        {
+            "En attente",
+            "En préparation",
+            "Expédiée",
+            "Livrée",
+            "Annulée"
+        };
 
+        // Filtre de recherche textuelle
+        private string filtre = string.Empty;
+        public string Filtre
+        {
+            get { return filtre; }
+            set
+            {
+                if (filtre != value)
+                {
+                    filtre = value;
+                    ApplyFilters();
+                    NotifyPropertyChanged(nameof(Filtre));
+                }
+            }
+        }
+
+        // Filtre par statut
+        private string? statutCourant = null;
+        public string? StatutCourant
+        {
+            get { return statutCourant; }
+            set
+            {
+                if (statutCourant != value)
+                {
+                    statutCourant = value;
+                    ApplyFilters();
+                    NotifyPropertyChanged(nameof(StatutCourant));
+                }
+            }
+        }
 
         public CommandesClientViewModel()
         {
@@ -32,6 +72,7 @@ namespace VinoWpfApp.ViewModels
                 Observer = CollectionViewSource.GetDefaultView(Commandes);
                 NotifyPropertyChanged(nameof(Commandes));
                 NotifyPropertyChanged(nameof(Observer));
+                ApplyFilters();
             }
             catch (Exception ex)
             {
@@ -42,68 +83,84 @@ namespace VinoWpfApp.ViewModels
 
 
 
+        private void ApplyFilters()
+        {
+            if (Observer != null)
+            {
+                Observer.Filter = AllFilters;
+                Observer.Refresh();
+            }
+        }
+
+        private bool AllFilters(object obj)
+        {
+            if (obj is not CommandeClientDto commande)
+            {
+                return false;
+            }
+
+            // Filtre par statut
+            if (statutCourant != null && commande.Statut != statutCourant)
+            {
+                return false;
+            }
+
+            // Filtre textuel sur référence et client
+            if (!string.IsNullOrWhiteSpace(filtre))
+            {
+                if (!commande.Reference.Contains(filtre, StringComparison.InvariantCultureIgnoreCase)
+                    && !commande.ClientComplet.Contains(filtre, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        [RelayCommand]
+        public void ResetFiltres()
+        {
+            StatutCourant = null;
+            Filtre = string.Empty;
+        }
+
         [RelayCommand]
         private async Task Actualiser()
         {
             await LoadCommandesAsync();
+            ApplyFilters();
         }
 
         [RelayCommand]
         private void NouvelleCommande()
         {
-            var dialog = new NouvelleCommandeClientDialog();
-            if (dialog.ShowDialog() == true)
+            // Créer une nouvelle commande vide
+            var nouvelleCommande = new CommandeClientDto
             {
-                _ = LoadCommandesAsync();
-            }
+                Id = 0,  // ID = 0 indique une nouvelle commande
+                Reference = $"CC-{DateTime.Now:yyyyMMddHHmmss}",
+                Date = DateTime.UtcNow,
+                Statut = "En attente",
+                ClientId = 0,
+                Details = new ObservableCollection<CommandeDetailDto>()
+            };
+
+            // Ouvrir la page de détails avec la commande vide
+            MainViewModel.Instance.AfficherCommandeClientDetails(nouvelleCommande);
         }
 
         [RelayCommand]
         private void ModifierCommande(CommandeClientDto? commande)
-        {
-            if (commande == null) return;
-            
-            var dialog = new ModifierCommandeClientDialog(commande);
-            if (dialog.ShowDialog() == true)
+        {   // Si le param est passé, on l'utilise, sinon on prend l'élément courant de l'observer
+            if (commande == null && Observer?.CurrentItem != null)
             {
-                _ = LoadCommandesAsync();
-            }
-        }
-
-        [RelayCommand]
-        private async Task ChangerStatut(CommandeClientDto? commande)
-        {
-            if (commande == null) return;
-
-            if (commande.Statut == "Livrée")
-            {
-                System.Windows.MessageBox.Show("Cette commande est déjà livrée.", "Info", 
-                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
-                return;
+                commande = (CommandeClientDto)Observer.CurrentItem;
             }
 
-            try
-            {
-                commande.Statut = "Livrée";
-                await HttpClientService.Instance.PutCommandeClient(commande.Id, commande);
-                await LoadCommandesAsync();
-                System.Windows.MessageBox.Show($"Commande marquée comme livrée",
-                    "Succès", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                System.Windows.MessageBox.Show($"Erreur : {ex.Message}",
-                    "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
-            }
-        }
+            if (commande == null ) return;
 
-        [RelayCommand]
-        private void VoirDetails(CommandeClientDto? commande)
-        {
-            if (commande == null) return;
-
-            var dialog = new DetailsCommandeClientDialog(commande, commande.Details);
-            dialog.ShowDialog();
+            MainViewModel.Instance.AfficherCommandeClientDetails(commande);
         }
 
         [RelayCommand]

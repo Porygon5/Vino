@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+
 namespace VinoTransverse.Dto
 {
     public class CommandeClientDto
@@ -11,9 +13,9 @@ namespace VinoTransverse.Dto
         public int ClientId { get; set; }
         public string ClientNom { get; set; } = string.Empty;
         public string ClientPrenom { get; set; } = string.Empty;
-        
-        public List<CommandeDetailDto> Details { get; set; } = new();
-        
+
+        public ObservableCollection<CommandeDetailDto> Details { get; set; } = new();
+
         public string DateFormatee => Date.ToString("dd/MM/yyyy");
         public string ClientComplet => $"{ClientPrenom} {ClientNom}";
         public int NombreArticles => Details.Sum(d => d.Quantite);

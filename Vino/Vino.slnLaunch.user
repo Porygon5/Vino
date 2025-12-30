@@ -1,6 +1,6 @@
 [
   {
-    "Name": "Nouveau profil",
+    "Name": "api+wpf",
     "Projects": [
       {
         "Path": "VinoApi\\VinoApi.csproj",

@@ -28,13 +28,32 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Recherche et filtres (Supprimé) -->
+                <!-- Recherche et filtres -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Gestion des Commandes Clients" 
-                               FontSize="18" 
-                               FontWeight="SemiBold" 
-                               VerticalAlignment="Center"
-                               Margin="10,0,0,0"/>
+                    <TextBox materialDesign:HintAssist.Hint="Rechercher (référence, client...)"
+                            Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                            Width="300"
+                            Margin="0,0,12,0"
+                            Text="{Binding Filtre, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+
+                    <ComboBox materialDesign:HintAssist.Hint="Statut"
+                             Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                             Width="160"
+                             ItemsSource="{Binding Statuts}"
+                             SelectedItem="{Binding StatutCourant}"/>
+
+                    <Button Style="{StaticResource MaterialDesignIconButton}"
+                           ToolTip="Réinitialiser les filtres"
+                           Command="{Binding ResetFiltresCommand}"
+                           Margin="8,0,0,0">
+                        <materialDesign:PackIcon Kind="FilterRemove" Width="20" Height="20"/>
+                    </Button>
                 </StackPanel>
 
                 <!-- Boutons d'action -->
@@ -76,6 +95,11 @@
                      materialDesign:DataGridAssist.ColumnHeaderPadding="8"
                      HeadersVisibility="Column"
                      VerticalScrollBarVisibility="Auto">
+
+                <DataGrid.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick" 
+                  Command="{Binding ModifierCommandeCommand}" />
+                </DataGrid.InputBindings>
 
                 <DataGrid.Columns>
                     <!-- Référence -->
@@ -170,20 +194,6 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Style="{StaticResource MaterialDesignIconButton}"
-                                           Width="30" Height="30"
-                                           ToolTip="Marquer comme livrée"
-                                           Command="{Binding DataContext.ChangerStatutCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}">
-                                        <materialDesign:PackIcon Kind="CheckCircleOutline" Width="20" Height="20"/>
-                                    </Button>
-                                    <Button Style="{StaticResource MaterialDesignIconButton}"
-                                           Width="30" Height="30"
-                                           ToolTip="Détails"
-                                           Command="{Binding DataContext.VoirDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}">
-                                        <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20"/>
-                                    </Button>
                                     <Button Style="{StaticResource MaterialDesignIconButton}"
                                            Width="30" Height="30"
                                            ToolTip="Modifier"

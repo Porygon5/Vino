@@ -81,7 +81,7 @@
         <materialDesign:Card Grid.Row="1" 
                             materialDesign:ElevationAssist.Elevation="Dp2">
             <Grid>
-                <DataGrid ItemsSource="{Binding Observer}"
+                <DataGrid ItemsSource="{Binding Inventaires}"
                          IsSynchronizedWithCurrentItem="True"
                          AutoGenerateColumns="False"
                          CanUserAddRows="False"
@@ -122,6 +122,17 @@
                                 </Style>
                             </DataGridTextColumn.ElementStyle>
                         </DataGridTextColumn>
+
+                        <DataGridCheckBoxColumn Header="CLOS" 
+                        Binding="{Binding EstClos}" 
+                        Width="80">
+                            <DataGridCheckBoxColumn.ElementStyle>
+                                <Style TargetType="CheckBox" BasedOn="{StaticResource MaterialDesignDataGridCheckBoxColumnStyle}">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    <Setter Property="IsHitTestVisible" Value="False"/>
+                                </Style>
+                            </DataGridCheckBoxColumn.ElementStyle>
+                        </DataGridCheckBoxColumn>
 
                         <!-- Actions -->
                         <DataGridTemplateColumn Header="ACTIONS" Width="150">

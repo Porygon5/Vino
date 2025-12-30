@@ -2,17 +2,20 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
 using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class FamilleArticlesController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -26,13 +29,9 @@ namespace VinoApi.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<FamilleArticleDto>>> GetFamillesArticles()
         {
-            return await _context.FamillesArticles
-                .Select(fa => new FamilleArticleDto
-                {
-                    Id = fa.Id,
-                    Libelle = fa.Libelle,
-                })
-                .ToListAsync();
+            var familles = await _context.FamillesArticles.ToListAsync();
+
+            return Ok(familles.Select(f => f.ToDto()));
         }
 
         // GET: api/FamilleArticles/5
@@ -66,6 +65,7 @@ namespace VinoApi.Controllers
             }
 
             familleArticleEntity.Libelle = familleArticle.Libelle;
+
             _context.Entry(familleArticleEntity).State = EntityState.Modified;
 
             try
@@ -92,10 +92,7 @@ namespace VinoApi.Controllers
         [HttpPost]
         public async Task<ActionResult<FamilleArticleDto>> PostFamilleArticle(FamilleArticleDto familleArticle)
         {
-            var newFamilleArticle = new FamilleArticle
-            {
-                Libelle = familleArticle.Libelle,
-            };
+            var newFamilleArticle = familleArticle.FromDto();
 
             _context.FamillesArticles.Add(newFamilleArticle);
             await _context.SaveChangesAsync();

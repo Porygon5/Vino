@@ -195,20 +195,6 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Button Style="{StaticResource MaterialDesignIconButton}"
                                            Width="30" Height="30"
-                                           ToolTip="Changer statut"
-                                           Command="{Binding DataContext.ChangerStatutCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}">
-                                        <materialDesign:PackIcon Kind="SwapHorizontal" Width="20" Height="20"/>
-                                    </Button>
-                                    <Button Style="{StaticResource MaterialDesignIconButton}"
-                                           Width="30" Height="30"
-                                           ToolTip="Détails"
-                                           Command="{Binding DataContext.VoirDetailsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}">
-                                        <materialDesign:PackIcon Kind="InformationOutline" Width="20" Height="20"/>
-                                    </Button>
-                                    <Button Style="{StaticResource MaterialDesignIconButton}"
-                                           Width="30" Height="30"
                                            ToolTip="Modifier"
                                            Command="{Binding DataContext.ModifierCommandeCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                            CommandParameter="{Binding}">

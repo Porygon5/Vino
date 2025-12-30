@@ -1,0 +1,274 @@
+﻿<UserControl x:Class="VinoWpfApp.Views.UcCommandesFournisseurDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="Transparent">
+
+    <UserControl.Resources>
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Primary}"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="FormFieldStyle" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <!-- ⭐ AJOUT DU CONVERTER -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0">
+        <StackPanel Margin="20">
+
+            <!-- Bloc Informations de la commande -->
+            <materialDesign:Card Style="{StaticResource MaterialDesignElevatedCard}"
+                                 Padding="20" Margin="0,0,0,20"
+                                 materialDesign:ElevationAssist.Elevation="Dp4"
+                                 Background="{DynamicResource MaterialDesignPaper}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Informations de la commande" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                        <materialDesign:PackIcon Kind="ClipboardText" 
+                                                Width="18" 
+                                                Height="18" 
+                                                Foreground="{DynamicResource Primary}"
+                                                VerticalAlignment="Center"
+                                                Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Ligne 1: Référence et Date -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Column="0"
+                        materialDesign:HintAssist.Hint="Référence"
+                        Style="{StaticResource FormFieldStyle}"
+                        Text="{Binding Commande.Reference, UpdateSourceTrigger=PropertyChanged}"
+                        IsEnabled="False"/>
+
+                        <DatePicker Grid.Column="2"
+                                   materialDesign:HintAssist.Hint="Date de commande"
+                                   Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                   SelectedDate="{Binding Commande.DateCommande, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+
+                    <!-- Ligne 2: Statut - ⭐ CORRIGÉ -->
+                    <ComboBox materialDesign:HintAssist.Hint="Statut"
+                             Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                             Text="{Binding Commande.Statut, UpdateSourceTrigger=PropertyChanged}"
+                             IsEditable="True"
+                             IsReadOnly="True">
+                        <ComboBoxItem Content="En attente"/>
+                        <ComboBoxItem Content="En préparation"/>
+                        <ComboBoxItem Content="Expédiée"/>
+                        <ComboBoxItem Content="Livrée"/>
+                        <ComboBoxItem Content="Annulée"/>
+                    </ComboBox>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Bloc Fournisseur -->
+            <materialDesign:Card Style="{StaticResource MaterialDesignElevatedCard}"
+                                 Padding="20" Margin="0,0,0,20"
+                                 materialDesign:ElevationAssist.Elevation="Dp4"
+                                 Background="{DynamicResource MaterialDesignPaper}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Fournisseur" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                        <materialDesign:PackIcon Kind="TruckDelivery" 
+                                                Width="18" 
+                                                Height="18" 
+                                                Foreground="{DynamicResource Primary}"
+                                                VerticalAlignment="Center"
+                                                Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <ComboBox materialDesign:HintAssist.Hint="Sélectionner un fournisseur *"
+                             Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                             ItemsSource="{Binding Fournisseurs}"
+                             SelectedItem="{Binding FournisseurCourant, UpdateSourceTrigger=PropertyChanged}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Nom}" FontWeight="SemiBold"/>
+                                    <TextBlock Text=" " />
+                                    <TextBlock Text="{Binding Prenom}"/>
+                                    <TextBlock Text=" - " Margin="5,0"/>
+                                    <TextBlock Text="{Binding Email}" Foreground="Gray"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Bloc Articles commandés -->
+            <materialDesign:Card Style="{StaticResource MaterialDesignElevatedCard}"
+                                 Padding="20" Margin="0,0,0,20"
+                                 materialDesign:ElevationAssist.Elevation="Dp4"
+                                 Background="{DynamicResource MaterialDesignPaper}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="Articles commandés" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                        <materialDesign:PackIcon Kind="ShoppingOutline" 
+                                                Width="18" 
+                                                Height="18" 
+                                                Foreground="{DynamicResource Primary}"
+                                                VerticalAlignment="Center"
+                                                Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Bouton Ajouter un article -->
+                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                           Command="{Binding AjouterArticleCommand}"
+                           Margin="0,0,0,12"
+                           HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Plus" 
+                                                   Width="18" 
+                                                   Height="18" 
+                                                   VerticalAlignment="Center"/>
+                            <TextBlock Text="AJOUTER UN ARTICLE" 
+                                      Margin="8,0,0,0" 
+                                      VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- DataGrid des articles -->
+                    <DataGrid ItemsSource="{Binding Details}"
+                             AutoGenerateColumns="False"
+                             CanUserAddRows="False"
+                             CanUserDeleteRows="False"
+                             SelectionMode="Single"
+                             SelectionUnit="FullRow"
+                             materialDesign:DataGridAssist.CellPadding="8"
+                             materialDesign:DataGridAssist.ColumnHeaderPadding="8"
+                             HeadersVisibility="Column"
+                             MaxHeight="400"
+                             VerticalScrollBarVisibility="Auto"
+                             MinHeight="100">
+
+                        <DataGrid.Columns>
+                            <!-- Référence Article -->
+                            <DataGridTextColumn Header="RÉFÉRENCE" 
+                                              Binding="{Binding ArticleReference}" 
+                                              Width="120"
+                                              IsReadOnly="True">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <!-- Libellé Article -->
+                            <DataGridTextColumn Header="ARTICLE" 
+                                              Binding="{Binding ArticleLibelle}" 
+                                              Width="*" 
+                                              MinWidth="200"
+                                              IsReadOnly="True"/>
+
+                            <!-- Quantité (éditable) -->
+                            <DataGridTemplateColumn Header="QUANTITÉ" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Text="{Binding Quantite, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                                Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                materialDesign:HintAssist.Hint="Qté"
+                                                Margin="5"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Prix unitaire (lecture seule) - ⭐ SUPPRIMÉ, n'existe pas dans le DTO -->
+
+                            <!-- Actions (Supprimer) -->
+                            <DataGridTemplateColumn Header="ACTIONS" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource MaterialDesignIconButton}"
+                                               Width="30" Height="30"
+                                               ToolTip="Supprimer"
+                                               Command="{Binding DataContext.SupprimerArticleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                               CommandParameter="{Binding}"
+                                               Foreground="#F44336">
+                                            <materialDesign:PackIcon Kind="Delete" Width="20" Height="20"/>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Message si aucun article -->
+                    <TextBlock Text="Aucun article ajouté pour le moment"
+                              Foreground="Gray"
+                              FontStyle="Italic"
+                              Margin="0,20,0,0"
+                              HorizontalAlignment="Center"
+                              Visibility="{Binding HasNoArticles, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Bloc Récapitulatif -->
+            <materialDesign:Card Style="{StaticResource MaterialDesignElevatedCard}"
+                                 Padding="20" Margin="0,0,0,20"
+                                 materialDesign:ElevationAssist.Elevation="Dp4"
+                                 Background="{DynamicResource MaterialDesignPaper}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="CurrencyEur" 
+                                                Width="24" 
+                                                Height="24" 
+                                                Foreground="{DynamicResource Primary}"
+                                                VerticalAlignment="Center"
+                                                Margin="0,0,10,0"/>
+                        <TextBlock Text="MONTANT TOTAL" 
+                                  FontSize="16"
+                                  FontWeight="SemiBold"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                              Text="{Binding MontantTotal, StringFormat=C2}"
+                              FontSize="24"
+                              FontWeight="Bold"
+                              Foreground="#4CAF50"
+                              VerticalAlignment="Center"/>
+                </Grid>
+            </materialDesign:Card>
+
+            <!-- Boutons d'action -->
+            <StackPanel Orientation="Horizontal" 
+                       HorizontalAlignment="Right" 
+                       Margin="0,10,0,0">
+                <Button Content="Annuler"
+                       Style="{StaticResource MaterialDesignOutlinedButton}"
+                       Command="{Binding AnnulerCommand}"
+                       Width="120"
+                       Margin="0,0,10,0"
+                       Foreground="{DynamicResource Primary}"
+                       BorderBrush="{DynamicResource Primary}"/>
+                <Button Content="Enregistrer"
+                       Style="{StaticResource MaterialDesignRaisedButton}"
+                       Command="{Binding EnregistrerCommand}"
+                       Width="120"
+                       Background="{DynamicResource Primary}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
+

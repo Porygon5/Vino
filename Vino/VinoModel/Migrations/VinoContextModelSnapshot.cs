@@ -102,14 +102,11 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ClientId")
+                    b.Property<int>("ClientId")
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("IdClient")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Reference")
                         .IsRequired()
@@ -263,6 +260,9 @@ namespace VinoModel.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("EstClos")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.ToTable("inventaires", (string)null);
@@ -404,7 +404,8 @@ namespace VinoModel.Migrations
                     b.HasOne("VinoModel.Entities.Client", "Client")
                         .WithMany("CommandesClient")
                         .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Client");
                 });

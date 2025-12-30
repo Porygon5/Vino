@@ -10,6 +10,7 @@ namespace VinoTransverse.Dto
     {
         public int Id { get; set; }
         public DateTime Date { get; set; }
+        public bool EstClos { get; set; }
 
         public List<InventaireDetailDto>? InventaireDetails { get; set; }
     }

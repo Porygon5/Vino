@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +15,7 @@ namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class CommandeClientsController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -43,18 +46,21 @@ namespace VinoApi.Controllers
                 Reference = commande.Reference,
                 Date = commande.Date,
                 Statut = commande.Statut,
-                ClientId = commande.IdClient,
+                ClientId = commande.ClientId,
                 ClientNom = commande.Client?.Nom ?? string.Empty,
                 ClientPrenom = commande.Client?.Prenom ?? string.Empty,
                 //MontantTotal = commande.CommandesClients?.Sum(d => d.Quantite * d.Prix) ?? 0,
-                Details = commande.CommandesClients?.Select(d => new CommandeDetailDto
-                {
-                    Id = d.Id,
-                    ArticleId = d.ArticleId,
-                    ArticleReference = d.Article?.Reference ?? string.Empty,
-                    ArticleLibelle = d.Article?.Libelle ?? string.Empty,
-                    Quantite = d.Quantite
-                }).ToList() ?? new List<CommandeDetailDto>()
+                Details = new ObservableCollection<CommandeDetailDto>(
+                    commande.CommandesClients?.Select(d => new CommandeDetailDto
+                    {
+                        Id = d.Id,
+                        ArticleId = d.ArticleId,
+                        ArticleReference = d.Article?.Reference ?? string.Empty,
+                        ArticleLibelle = d.Article?.Libelle ?? string.Empty,
+                        Quantite = d.Quantite,
+                        PrixUnitaire = d.Article?.PrixUnitaireClient ?? 0
+                    }).ToList() ?? new List<CommandeDetailDto>()
+                )
             };
         }
 
@@ -94,7 +100,7 @@ namespace VinoApi.Controllers
             existingCommande.Reference = commandeDto.Reference;
             existingCommande.Date = commandeDto.Date;
             existingCommande.Statut = commandeDto.Statut;
-            existingCommande.IdClient = commandeDto.ClientId;
+            existingCommande.ClientId = commandeDto.ClientId;
 
             // Supprimer les anciennes lignes
             _context.CommandeClientDetails.RemoveRange(existingCommande.CommandesClients ?? new List<CommandeClientDetail>());
@@ -136,7 +142,7 @@ namespace VinoApi.Controllers
                 Reference = commandeDto.Reference,
                 Date = commandeDto.Date,
                 Statut = commandeDto.Statut,
-                IdClient = commandeDto.ClientId,
+                ClientId = commandeDto.ClientId,
                 CommandesClients = commandeDto.Details.Select(d => new CommandeClientDetail
                 {
                     ArticleId = d.ArticleId,
@@ -145,6 +151,48 @@ namespace VinoApi.Controllers
             };
 
             _context.CommandesClients.Add(commandeClient);
+            await _context.SaveChangesAsync();
+
+            // Vérifier le réapprovisionnement automatique
+            foreach (var detail in commandeClient.CommandesClients!)
+            {
+                var article = await _context.Articles
+                    .Include(a => a.Fournisseur)
+                    .FirstOrDefaultAsync(a => a.Id == detail.ArticleId);
+
+                if (article != null && article.ReaproAuto)
+                {
+                    // Stock après cette commande
+                    var stockDisponibleApresCommande = article.QuantiteActuelle - article.QuantiteReservee - detail.Quantite;
+
+                    System.Diagnostics.Debug.WriteLine($"Article {article.Id}: Stock={article.QuantiteActuelle}, Reservé={article.QuantiteReservee}, Commande={detail.Quantite}, Dispo={stockDisponibleApresCommande}, Seuil={article.SeuilMinimum}");
+
+                    if (stockDisponibleApresCommande < article.SeuilMinimum)
+                    {
+                        // Calculer quantité pour revenir à SeuilMinimum * 2
+                        var quantiteACommander = (article.SeuilMinimum * 2) - stockDisponibleApresCommande;
+
+                        var commandeAuto = new CommandeFournisseur
+                        {
+                            Reference = $"AUTO-{DateTime.UtcNow:yyyyMMddHHmmss}",
+                            DateCommande = DateTime.UtcNow,
+                            Statut = "En attente",
+                            FournisseurId = article.FournisseurId,
+                            CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
+                    {
+                        new CommandeFournisseurDetail
+                        {
+                            ArticleId = article.Id,
+                            Quantite = quantiteACommander
+                        }
+                    }
+                        };
+
+                        _context.CommandesFournisseurs.Add(commandeAuto); // ← ICI, DANS LE IF !
+                    }
+                }
+            }
+
             await _context.SaveChangesAsync();
 
             // Recharger avec les includes pour retourner un DTO complet
