@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
 using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -28,37 +29,13 @@ namespace VinoApi.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<InventaireDto>>> GetInventaires()
         {
-            return await _context.Inventaires
+            var inventaires = await _context.Inventaires
                 .Include(i => i.InventaireDetails)!
                 .ThenInclude(d => d.Article)
-                .Select(i => new InventaireDto
-                {
-                    Id = i.Id,
-                    Date = i.Date,
-                    EstClos = i.EstClos,
-                    InventaireDetails = i.InventaireDetails!
-                    .Select(d => new InventaireDetailDto
-                    {
-                        Id = d.Id,
-                        QuantiteAvant = d.QuantiteAvant,
-                        QuantiteApres = d.QuantiteApres,
-                        Article = d.Article != null ? new ArticleDto
-                        {
-                            Id = d.Article.Id,
-                            Reference = d.Article.Reference,
-                            Description = d.Article.Description,
-                            Libelle = d.Article.Libelle,
-                            Annee = d.Article.Annee,
-                            Maison = d.Article.Maison,
-                            Volume = d.Article.Volume,
-                            DateCreation = d.Article.DateCreation,
-                            QuantiteActuelle = d.Article.QuantiteActuelle,
-                            QuantiteReservee = d.Article.QuantiteReservee
-                        } : null
-                    }).ToList()
-                })
                 .OrderByDescending(i => i.Date)
                 .ToListAsync();
+
+            return Ok(inventaires.Select(i => i.ToDto()));
         }
 
         // GET: api/Inventaires/5
@@ -94,10 +71,7 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            inventaireEntity.Date = inventaire.Date.Kind == DateTimeKind.Unspecified 
-                ? DateTime.SpecifyKind(inventaire.Date, DateTimeKind.Utc)
-                : inventaire.Date.ToUniversalTime();
-            inventaireEntity.EstClos = inventaire.EstClos;
+            inventaireEntity.UpdateFromDto(inventaire);
 
             foreach (var detailDto in inventaire.InventaireDetails ?? new List<InventaireDetailDto>())
             {
@@ -106,18 +80,11 @@ namespace VinoApi.Controllers
                 
                 if (existingDetail != null)
                 {
-                    existingDetail.QuantiteAvant = detailDto.QuantiteAvant;
-                    existingDetail.QuantiteApres = detailDto.QuantiteApres;
-                    existingDetail.ArticleId = detailDto.Article?.Id ?? 0;
+                    existingDetail.UpdateFromDto(detailDto);
                 }
                 else
                 {
-                    inventaireEntity.InventaireDetails!.Add(new InventaireDetail
-                    {
-                        QuantiteAvant = detailDto.QuantiteAvant,
-                        QuantiteApres = detailDto.QuantiteApres,
-                        ArticleId = detailDto.Article?.Id ?? 0
-                    });
+                    inventaireEntity.InventaireDetails!.Add(detailDto.FromDto());
                 }
             }
 
@@ -142,19 +109,7 @@ namespace VinoApi.Controllers
         [HttpPost]
         public async Task<ActionResult<InventaireDto>> PostInventaire(InventaireDto inventaire)
         {
-            var newInventaire = new Inventaire
-            {
-                Date = inventaire.Date.Kind == DateTimeKind.Unspecified 
-                    ? DateTime.SpecifyKind(inventaire.Date, DateTimeKind.Utc)
-                    : inventaire.Date.ToUniversalTime(),
-                EstClos = inventaire.EstClos,
-                InventaireDetails = inventaire.InventaireDetails?.Select(d => new InventaireDetail
-                {
-                    QuantiteAvant = d.QuantiteAvant,
-                    QuantiteApres = d.QuantiteApres,
-                    ArticleId = d.Article != null ? d.Article.Id : 0
-                }).ToList()
-            };
+            var newInventaire = inventaire.FromDto();
             _context.Inventaires.Add(newInventaire);
             await _context.SaveChangesAsync();
 
