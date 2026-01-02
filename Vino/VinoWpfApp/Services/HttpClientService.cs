@@ -340,6 +340,46 @@ class HttpClientService : HttpClientBase
         }
         throw new Exception(response.ReasonPhrase);
     }
+
+    public async Task<ClientDto> CreateClient(ClientDto client)
+    {
+        string route = $"Clients";
+        var jsonContent = JsonConvert.SerializeObject(client);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<ClientDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    public async Task<ClientDto> UpdateClient(ClientDto client)
+    {
+        string route = $"Clients/{client.Id}";
+        var jsonContent = JsonConvert.SerializeObject(client);
+        var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+        var response = await Client.PutAsync(route, content);
+        if (response.IsSuccessStatusCode)
+        {
+            string resultat = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<ClientDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
+        }
+        throw new Exception(response.ReasonPhrase);
+    }
+
+    public async Task DeleteClient(int clientId)
+    {
+        string route = $"Clients/{clientId}";
+        var response = await Client.DeleteAsync(route);
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception(response.ReasonPhrase);
+        }
+    }
     #endregion
 
     #region CommandesFournisseur

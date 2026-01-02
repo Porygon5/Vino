@@ -203,5 +203,19 @@ namespace VinoWpfApp.ViewModels
             ControlAffiche.DataContext = new ClientsViewModel();
             NotifyPropertyChanged(nameof(ControlAffiche));
         }
+
+        [RelayCommand]
+        public void AfficherClientDetails(ClientDto client)
+        {
+            if (client == null)
+            {
+                return;
+            }
+            this.Titre = $"Détails du client - {client.Nom}";
+            var viewModel = new ClientsDetailsViewModel(client);
+            ControlAffiche = new UcClientsDetails();
+            ControlAffiche.DataContext = viewModel;
+            NotifyPropertyChanged(nameof(ControlAffiche));
+        }
     }
 }

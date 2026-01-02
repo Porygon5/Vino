@@ -113,11 +113,11 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            //MainViewModel.Instance.AfficherClientDetails(ClientCourant);
+            MainViewModel.Instance.AfficherClientDetails(ClientCourant);
         }
 
         [RelayCommand]
-        public void SupprimerClient()
+        public async Task SupprimerClient()
         {
             if (ClientCourant == null)
             {
@@ -135,7 +135,7 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            //await HttpClientService.Instance.DeleteClient(ClientCourant.Id);
+            await HttpClientService.Instance.DeleteClient(ClientCourant.Id);
 
             Clients.Remove(ClientCourant);
             ApplyFilters();
@@ -146,7 +146,7 @@ namespace VinoWpfApp.ViewModels
         public void NouveauArticle()
         {
             var emptyClient = new ClientDto();
-            //MainViewModel.Instance.AfficherClientDetails(emptyClient);
+            MainViewModel.Instance.AfficherClientDetails(emptyClient);
         }
     }
 }
