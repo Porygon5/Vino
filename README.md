@@ -9,7 +9,7 @@ Application de gestion de stock et d'inventaire pour NEGOSUD, un négociant en v
 ## Stack technique
 
 **Backend**
-- ASP.NET Core 8.0 Web API
+- ASP.NET Core 9.0 Web API
 - Entity Framework Core 9.0.11
 - PostgreSQL (Npgsql)
 - JWT Authentication
