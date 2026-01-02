@@ -15,7 +15,7 @@ namespace VinoTransverse.Extensions
                 Nom = utilisateur.Nom,
                 Prenom = utilisateur.Prenom,
                 Email = utilisateur.Email,
-                Role = utilisateur.Role
+                EstAdmin = utilisateur.EstAdmin
             };
         }
 
@@ -29,7 +29,7 @@ namespace VinoTransverse.Extensions
                 Nom = dto.Nom,
                 Prenom = dto.Prenom,
                 Email = dto.Email,
-                Role = dto.Role
+                EstAdmin = dto.EstAdmin
             };
         }
 
@@ -40,7 +40,7 @@ namespace VinoTransverse.Extensions
             entity.Nom = dto.Nom;
             entity.Prenom = dto.Prenom;
             entity.Email = dto.Email;
-            entity.Role = dto.Role;
+            entity.EstAdmin = dto.EstAdmin;
         }
     }
 }

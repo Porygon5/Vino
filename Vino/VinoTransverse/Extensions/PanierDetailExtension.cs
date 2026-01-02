@@ -12,7 +12,7 @@ namespace VinoTransverse.Extensions
             return new PanierDetailDto
             {
                 Id = panierDetail.Id,
-                UtilisateurId = panierDetail.UtilisateurId,
+                ClientId = panierDetail.ClientId,
                 ArticleId = panierDetail.ArticleId,
                 Quantite = panierDetail.Quantite,
                 Article = panierDetail.Article?.ToDto()
@@ -26,7 +26,7 @@ namespace VinoTransverse.Extensions
             return new PanierDetail
             {
                 Id = dto.Id,
-                UtilisateurId = dto.UtilisateurId,
+                ClientId = dto.ClientId,
                 ArticleId = dto.ArticleId,
                 Quantite = dto.Quantite
             };
@@ -36,7 +36,7 @@ namespace VinoTransverse.Extensions
         {
             if (entity == null || dto == null) return;
 
-            entity.UtilisateurId = dto.UtilisateurId;
+            entity.ClientId = dto.ClientId;
             entity.ArticleId = dto.ArticleId;
             entity.Quantite = dto.Quantite;
         }

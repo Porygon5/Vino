@@ -246,11 +246,6 @@
                                ToolTip="Notifications">
                             <materialDesign:PackIcon Kind="Bell" Width="24" Height="24"/>
                         </Button>
-                        <Button Style="{StaticResource MaterialDesignIconButton}"
-                               ToolTip="Paramètres"
-                               Margin="10,0,0,0">
-                            <materialDesign:PackIcon Kind="Cog" Width="24" Height="24"/>
-                        </Button>
                     </StackPanel>
                 </Grid>
             </materialDesign:ColorZone>
