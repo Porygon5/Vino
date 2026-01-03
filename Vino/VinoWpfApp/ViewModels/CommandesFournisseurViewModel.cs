@@ -75,8 +75,7 @@ namespace VinoWpfApp.ViewModels
             }
             catch (Exception ex)
             {
-                System.Windows.MessageBox.Show($"Erreur lors du chargement des commandes : {ex.Message}",
-                    "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur lors du chargement : {ex.Message}");
             }
         }
 
@@ -114,6 +113,7 @@ namespace VinoWpfApp.ViewModels
         private async Task Actualiser()
         {
             await LoadCommandesAsync();
+            NotificationService.Instance.Success("Commandes actualisées");
         }
 
         [RelayCommand]
@@ -155,13 +155,11 @@ namespace VinoWpfApp.ViewModels
                 commande.Statut = commande.Statut == "En attente" ? "Livrée" : "En attente";
                 await HttpClientService.Instance.PutCommandeFournisseur(commande.Id, commande);
                 await LoadCommandesAsync();
-                System.Windows.MessageBox.Show($"Statut changé en '{commande.Statut}'",
-                    "Succès", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                NotificationService.Instance.Success($"Statut changé en '{commande.Statut}'");
             }
             catch (Exception ex)
             {
-                System.Windows.MessageBox.Show($"Erreur : {ex.Message}",
-                    "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
             }
         }
 
@@ -203,13 +201,11 @@ namespace VinoWpfApp.ViewModels
                 {
                     await HttpClientService.Instance.DeleteCommandeFournisseur(commande.Id);
                     await LoadCommandesAsync();
-                    System.Windows.MessageBox.Show("Commande supprimée avec succès",
-                        "Succès", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                    NotificationService.Instance.Success("Commande supprimée");
                 }
                 catch (Exception ex)
                 {
-                    System.Windows.MessageBox.Show($"Erreur : {ex.Message}",
-                        "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                    NotificationService.Instance.Error($"Erreur : {ex.Message}");
                 }
             }
         }

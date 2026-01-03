@@ -88,6 +88,9 @@ namespace VinoWpfApp.ViewModels
                 var menuPrincipal = new MenuPrincipal();
                 menuPrincipal.Show();
 
+                // Notification de bienvenue
+                NotificationService.Instance.Success($"Bienvenue {result.Prenom} !");
+
                 // Fermer la fenêtre de login proprement
                 Window? loginWindow = Window.GetWindow(passwordBox);
                 loginWindow?.Close();

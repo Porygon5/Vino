@@ -146,3 +146,65 @@ L'application WPF utilise le pattern MVVM strict avec un minimum de code-behind.
 ## Auteurs
 
 Mathis & Hugo - Promotion DI24 CESI
+
+## Diagrammes d'utilisation
+
+Voici une représentation visuelle des principales fonctionnalités de l'application Back-Office (WPF) destinée à l'administrateur.
+
+```mermaid
+useCaseDiagram
+    actor "Administrateur" as Admin
+
+    package "Authentification" {
+        usecase "Se connecter" as UC_Login
+    }
+
+    package "Gestion Catalogue" {
+        usecase "Gérer les articles" as UC_Articles
+        usecase "Gérer les familles" as UC_Familles
+    }
+
+    package "Gestion des Tiers" {
+        usecase "Gérer les clients" as UC_Clients
+        usecase "Gérer les fournisseurs" as UC_Fournisseurs
+    }
+
+    package "Gestion Commerciale" {
+        usecase "Gérer commandes clients" as UC_CmdClients
+        usecase "Gérer commandes fournisseurs" as UC_CmdFournisseurs
+        usecase "Gérer réapprovisionnement" as UC_Reappro
+    }
+
+    package "Gestion des Stocks" {
+        usecase "Réaliser un inventaire" as UC_Inventaire
+        usecase "Régulariser les stocks" as UC_Regularisation
+    }
+
+    Admin --> UC_Login
+    Admin --> UC_Articles
+    Admin --> UC_Familles
+    Admin --> UC_Clients
+    Admin --> UC_Fournisseurs
+    Admin --> UC_CmdClients
+    Admin --> UC_CmdFournisseurs
+    Admin --> UC_Inventaire
+
+    UC_CmdFournisseurs ..> UC_Reappro : <<include>>
+    UC_Inventaire ..> UC_Regularisation : <<include>>
+    
+    note right of Admin
+        L'administrateur a accès à 
+        l'ensemble des fonctionnalités
+        du Back-Office.
+    end note
+```
+
+### Détail des cas d'utilisation
+
+1.  **Authentification** : Sécurisation de l'accès à l'application (réservé aux admins).
+2.  **Gestion Catalogue** : CRUD complet sur les articles et leurs familles.
+3.  **Gestion des Tiers** : Administration des bases clients et fournisseurs.
+4.  **Gestion Commerciale** :
+    *   *Clients* : Saisie et suivi des commandes de vente.
+    *   *Fournisseurs* : Saisie des commandes d'achat et déclenchement du réapprovisionnement (manuel ou automatique).
+5.  **Gestion des Stocks** : Suivi des quantités physiques vs théoriques via des inventaires et régularisation des écarts.

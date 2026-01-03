@@ -81,19 +81,19 @@ namespace VinoWpfApp.ViewModels
             {
                 if (ArticleCourant.Id == 0)
                 {
-                    // CrÈer un nouvel article
                     await HttpClientService.Instance.CreateArticle(ArticleCourant);
+                    NotificationService.Instance.Success($"Article '{ArticleCourant.Libelle}' cr√©√©");
                 }
                 else
                 {
-                    // Modifier l'article existant
                     await HttpClientService.Instance.UpdateArticle(ArticleCourant);
+                    NotificationService.Instance.Success($"Article '{ArticleCourant.Libelle}' modifi√©");
                 }
             }
             catch (Exception ex)
             {
-                // GÈrer l'erreur
-                System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
+                NotificationService.Instance.Error($"Erreur lors de l'enregistrement : {ex.Message}");
+                return;
             }
 
             MainViewModel.Instance.AfficherArticles();
