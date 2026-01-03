@@ -35,21 +35,22 @@ namespace VinoWpfApp.ViewModels
         {
             try
             {
+                var nom = $"{ClientCourant.Prenom} {ClientCourant.Nom}";
                 if (ClientCourant.Id == 0)
                 {
-                    // Créer un nouvel article
                     await HttpClientService.Instance.CreateClient(ClientCourant);
+                    NotificationService.Instance.Success($"Client '{nom}' créé");
                 }
                 else
                 {
-                    // Modifier l'article existant
                     await HttpClientService.Instance.UpdateClient(ClientCourant);
+                    NotificationService.Instance.Success($"Client '{nom}' modifié");
                 }
             }
             catch (Exception ex)
             {
-                // Gérer l'erreur
-                System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+                return;
             }
 
             MainViewModel.Instance.AfficherClients();

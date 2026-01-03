@@ -150,6 +150,7 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadArticlesAsync();
             ApplyFilters();
+            NotificationService.Instance.Success("Liste des articles actualisée");
         }
 
         [RelayCommand]
@@ -182,11 +183,18 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            await HttpClientService.Instance.DeleteArticle(ArticleCourant.Id);
-
-            Articles.Remove(ArticleCourant);
-            ApplyFilters();
-
+            try
+            {
+                await HttpClientService.Instance.DeleteArticle(ArticleCourant.Id);
+                var libelle = ArticleCourant.Libelle;
+                Articles.Remove(ArticleCourant);
+                ApplyFilters();
+                NotificationService.Instance.Success($"Article '{libelle}' supprimé");
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Instance.Error($"Erreur lors de la suppression : {ex.Message}");
+            }
         }
 
         [RelayCommand]

@@ -103,6 +103,7 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadClientsAsync();
             ApplyFilters();
+            NotificationService.Instance.Success("Liste des clients actualisée");
         }
 
         [RelayCommand]
@@ -135,11 +136,18 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            await HttpClientService.Instance.DeleteClient(ClientCourant.Id);
-
-            Clients.Remove(ClientCourant);
-            ApplyFilters();
-
+            try
+            {
+                var nom = $"{ClientCourant.Prenom} {ClientCourant.Nom}";
+                await HttpClientService.Instance.DeleteClient(ClientCourant.Id);
+                Clients.Remove(ClientCourant);
+                ApplyFilters();
+                NotificationService.Instance.Success($"Client '{nom}' supprimé");
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+            }
         }
 
         [RelayCommand]

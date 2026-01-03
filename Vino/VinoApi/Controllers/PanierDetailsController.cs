@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -25,35 +27,47 @@ namespace VinoApi.Controllers
 
         // GET: api/PanierDetails
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<PanierDetail>>> GetPanierDetails()
+        public async Task<ActionResult<IEnumerable<PanierDetailDto>>> GetPanierDetails()
         {
-            return await _context.PanierDetails.ToListAsync();
+            var panierDetails = await _context.PanierDetails
+                .Include(pd => pd.Article)
+                .ToListAsync();
+            return Ok(panierDetails.Select(pd => pd.ToDto()));
         }
 
         // GET: api/PanierDetails/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<PanierDetail>> GetPanierDetail(int id)
+        public async Task<ActionResult<PanierDetailDto>> GetPanierDetail(int id)
         {
-            var panierDetail = await _context.PanierDetails.FindAsync(id);
+            var panierDetail = await _context.PanierDetails
+                .Include(pd => pd.Article)
+                .FirstOrDefaultAsync(pd => pd.Id == id);
 
             if (panierDetail == null)
             {
                 return NotFound();
             }
 
-            return panierDetail;
+            return panierDetail.ToDto();
         }
 
         // PUT: api/PanierDetails/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutPanierDetail(int id, PanierDetail panierDetail)
+        public async Task<IActionResult> PutPanierDetail(int id, PanierDetailDto panierDetailDto)
         {
-            if (id != panierDetail.Id)
+            if (id != panierDetailDto.Id)
             {
                 return BadRequest();
             }
 
+            var panierDetail = await _context.PanierDetails.FindAsync(id);
+            if (panierDetail == null)
+            {
+                return NotFound();
+            }
+
+            panierDetail.UpdateFromDto(panierDetailDto);
             _context.Entry(panierDetail).State = EntityState.Modified;
 
             try
@@ -78,12 +92,17 @@ namespace VinoApi.Controllers
         // POST: api/PanierDetails
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<PanierDetail>> PostPanierDetail(PanierDetail panierDetail)
+        public async Task<ActionResult<PanierDetailDto>> PostPanierDetail(PanierDetailDto panierDetailDto)
         {
+            var panierDetail = panierDetailDto.FromDto();
             _context.PanierDetails.Add(panierDetail);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetPanierDetail", new { id = panierDetail.Id }, panierDetail);
+            var savedPanierDetail = await _context.PanierDetails
+                .Include(pd => pd.Article)
+                .FirstOrDefaultAsync(pd => pd.Id == panierDetail.Id);
+
+            return CreatedAtAction("GetPanierDetail", new { id = panierDetail.Id }, savedPanierDetail!.ToDto());
         }
 
         // DELETE: api/PanierDetails/5

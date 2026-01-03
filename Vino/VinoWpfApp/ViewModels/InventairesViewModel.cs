@@ -104,6 +104,7 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadInventairesAsync();
             ApplyFilters();
+            NotificationService.Instance.Success("Inventaires actualisés");
         }
 
         [RelayCommand]
@@ -144,11 +145,17 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            await HttpClientService.Instance.DeleteInventaire(InventaireCourant.Id);
-
-            Inventaires.Remove(InventaireCourant);
-            ApplyFilters();
-
+            try
+            {
+                await HttpClientService.Instance.DeleteInventaire(InventaireCourant.Id);
+                Inventaires.Remove(InventaireCourant);
+                ApplyFilters();
+                NotificationService.Instance.Success("Inventaire supprimé");
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+            }
         }
     }
 }

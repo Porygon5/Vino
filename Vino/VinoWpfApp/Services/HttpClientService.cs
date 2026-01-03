@@ -127,7 +127,10 @@ class HttpClientService : HttpClientBase
         var response = await Client.PostAsync(route, content);
         if (response.IsSuccessStatusCode)
         {
+            string resultat = await response.Content.ReadAsStringAsync();
             FamillesArticles = await GetFamillesArticles();
+            return JsonConvert.DeserializeObject<FamilleArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
         }
         throw new Exception(response.ReasonPhrase);
     }
@@ -141,7 +144,10 @@ class HttpClientService : HttpClientBase
         var response = await Client.PutAsync(route, content);
         if (response.IsSuccessStatusCode)
         {
+            string resultat = await response.Content.ReadAsStringAsync();
             FamillesArticles = await GetFamillesArticles();
+            return JsonConvert.DeserializeObject<FamilleArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
         }
         throw new Exception(response.ReasonPhrase);
     }
@@ -184,7 +190,10 @@ class HttpClientService : HttpClientBase
         var response = await Client.PostAsync(route, content);
         if (response.IsSuccessStatusCode)
         {
+            string resultat = await response.Content.ReadAsStringAsync();
             Fournisseurs = await GetFournisseurs();
+            return JsonConvert.DeserializeObject<FournisseurDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
         }
         throw new Exception(response.ReasonPhrase);
     }
@@ -198,7 +207,10 @@ class HttpClientService : HttpClientBase
         var response = await Client.PutAsync(route, content);
         if (response.IsSuccessStatusCode)
         {
+            string resultat = await response.Content.ReadAsStringAsync();
             Fournisseurs = await GetFournisseurs();
+            return JsonConvert.DeserializeObject<FournisseurDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
         }
         throw new Exception(response.ReasonPhrase);
     }

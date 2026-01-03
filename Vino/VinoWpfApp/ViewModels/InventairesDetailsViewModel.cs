@@ -58,19 +58,34 @@ namespace VinoWpfApp.ViewModels
         {
             try
             {
+                // Vérifier les écarts
+                var ecarts = InventaireCourant.InventaireDetails?
+                    .Where(d => d.QuantiteAvant != d.QuantiteApres)
+                    .ToList();
+
                 if (InventaireCourant.Id == 0)
                 {
                     await HttpClientService.Instance.CreateInventaire(InventaireCourant);
+                    
+                    if (ecarts != null && ecarts.Any())
+                    {
+                        NotificationService.Instance.Warning($"Inventaire créé avec {ecarts.Count} écart(s) de stock");
+                    }
+                    else
+                    {
+                        NotificationService.Instance.Success("Inventaire créé");
+                    }
                 }
                 else
                 {
                     await HttpClientService.Instance.UpdateInventaire(InventaireCourant);
+                    NotificationService.Instance.Success("Inventaire mis à jour");
                 }
             }
             catch (Exception ex)
             {
-                // Gérer l'erreur
-                System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+                return;
             }
 
             MainViewModel.Instance.AfficherInventaires();
