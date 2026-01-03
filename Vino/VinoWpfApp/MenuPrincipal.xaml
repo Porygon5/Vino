@@ -232,23 +232,10 @@
                                      Mode="Dark" 
                                      Padding="20,15"
                                      materialDesign:ElevationAssist.Elevation="Dp2">
-                <Grid>
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Titre}" 
-                                  FontSize="24" 
-                                  FontWeight="SemiBold"
-                                  VerticalAlignment="Center"/>
-                    </StackPanel>
-
-                    <StackPanel Orientation="Horizontal" 
-                               HorizontalAlignment="Right" 
-                               VerticalAlignment="Center">
-                        <Button Style="{StaticResource MaterialDesignIconButton}"
-                               ToolTip="Notifications">
-                            <materialDesign:PackIcon Kind="Bell" Width="24" Height="24"/>
-                        </Button>
-                    </StackPanel>
-                </Grid>
+                <TextBlock Text="{Binding Titre}" 
+                          FontSize="24" 
+                          FontWeight="SemiBold"
+                          VerticalAlignment="Center"/>
             </materialDesign:ColorZone>
 
             <!-- Contenu dynamique -->
