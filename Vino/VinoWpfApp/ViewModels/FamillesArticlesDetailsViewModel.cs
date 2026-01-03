@@ -32,19 +32,19 @@ namespace VinoWpfApp.ViewModels
             {
                 if (FamilleCourante.Id == 0)
                 {
-                    // Créer un nouvel article
                     await HttpClientService.Instance.CreateFamilleArticle(FamilleCourante);
+                    NotificationService.Instance.Success($"Famille '{FamilleCourante.Libelle}' créée");
                 }
                 else
                 {
-                    // Modifier l'article existant
                     await HttpClientService.Instance.UpdateFamilleArticle(FamilleCourante);
+                    NotificationService.Instance.Success($"Famille '{FamilleCourante.Libelle}' modifiée");
                 }
             }
             catch (Exception ex)
             {
-                // Gérer l'erreur
-                System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+                return;
             }
 
             MainViewModel.Instance.AfficherFamillesArticles();

@@ -65,9 +65,7 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            existingFournisseur.Nom = fournisseur.Nom;
-            existingFournisseur.Mail = fournisseur.Mail;
-            existingFournisseur.Telephone = fournisseur.Telephone;
+            existingFournisseur.UpdateFromDto(fournisseur);
 
             _context.Entry(existingFournisseur).State = EntityState.Modified;
 

@@ -20,18 +20,19 @@ namespace VinoWpfApp.ViewModels
             {
                 if (FournisseurCourant.Id == 0)
                 {
-                    // Créer un nouveau fournisseur
                     await HttpClientService.Instance.CreateFournisseur(FournisseurCourant);
+                    NotificationService.Instance.Success($"Fournisseur '{FournisseurCourant.Nom}' créé");
                 }
                 else
                 {
-                    // Modifier le fournisseur 
                     await HttpClientService.Instance.UpdateFournisseur(FournisseurCourant);
+                    NotificationService.Instance.Success($"Fournisseur '{FournisseurCourant.Nom}' modifié");
                 }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erreur lors de l'enregistrement: {ex.Message}");
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+                return;
             }
 
             MainViewModel.Instance.AfficherFournisseurs();

@@ -107,6 +107,7 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadFamillesArticlesAsync();
             ApplyFilters();
+            NotificationService.Instance.Success("Liste des familles actualisée");
         }
 
 
@@ -140,11 +141,18 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            await HttpClientService.Instance.DeleteFamilleArticle(FamilleCourante.Id);
-
-            FamillesArticles.Remove(FamilleCourante);
-            ApplyFilters();
-
+            try
+            {
+                var libelle = FamilleCourante.Libelle;
+                await HttpClientService.Instance.DeleteFamilleArticle(FamilleCourante.Id);
+                FamillesArticles.Remove(FamilleCourante);
+                ApplyFilters();
+                NotificationService.Instance.Success($"Famille '{libelle}' supprimée");
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+            }
         }
 
         [RelayCommand]

@@ -103,6 +103,7 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadFournisseursAsync();
             ApplyFilters();
+            NotificationService.Instance.Success("Liste des fournisseurs actualisée");
         }
 
         [RelayCommand]
@@ -135,11 +136,18 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            await HttpClientService.Instance.DeleteFournisseur(FournisseurCourant.Id);
-
-            Fournisseurs.Remove(FournisseurCourant);
-            ApplyFilters();
-
+            try
+            {
+                var nom = FournisseurCourant.Nom;
+                await HttpClientService.Instance.DeleteFournisseur(FournisseurCourant.Id);
+                Fournisseurs.Remove(FournisseurCourant);
+                ApplyFilters();
+                NotificationService.Instance.Success($"Fournisseur '{nom}' supprimé");
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
+            }
         }
 
         [RelayCommand]

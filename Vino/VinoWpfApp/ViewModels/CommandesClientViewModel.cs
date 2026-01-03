@@ -76,8 +76,7 @@ namespace VinoWpfApp.ViewModels
             }
             catch (Exception ex)
             {
-                System.Windows.MessageBox.Show($"Erreur lors du chargement des commandes : {ex.Message}",
-                    "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur lors du chargement : {ex.Message}");
             }
         }
 
@@ -130,6 +129,7 @@ namespace VinoWpfApp.ViewModels
         {
             await LoadCommandesAsync();
             ApplyFilters();
+            NotificationService.Instance.Success("Commandes client actualisées");
         }
 
         [RelayCommand]
@@ -180,13 +180,11 @@ namespace VinoWpfApp.ViewModels
                 {
                     await HttpClientService.Instance.DeleteCommandeClient(commande.Id);
                     await LoadCommandesAsync();
-                    System.Windows.MessageBox.Show("Commande supprimée avec succès",
-                        "Succès", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                    NotificationService.Instance.Success($"Commande {commande.Reference} supprimée");
                 }
                 catch (Exception ex)
                 {
-                    System.Windows.MessageBox.Show($"Erreur : {ex.Message}",
-                        "Erreur", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                    NotificationService.Instance.Error($"Erreur : {ex.Message}");
                 }
             }
         }
