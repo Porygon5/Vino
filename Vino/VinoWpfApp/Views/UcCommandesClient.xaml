@@ -85,6 +85,7 @@
         <materialDesign:Card Grid.Row="1" 
                             materialDesign:ElevationAssist.Elevation="Dp2">
             <DataGrid ItemsSource="{Binding Observer}"
+                     IsSynchronizedWithCurrentItem="True"
                      AutoGenerateColumns="False"
                      CanUserAddRows="False"
                      CanUserDeleteRows="False"
