@@ -8,7 +8,7 @@ namespace VinoTransverse.Dto
         public string Reference { get; set; } = string.Empty;
         public DateTime Date { get; set; }
         public string Statut { get; set; } = string.Empty;
-        public decimal MontantTotal { get; set; }
+        public decimal MontantTotal => Details.Sum(d => d.SousTotal);
         
         public int ClientId { get; set; }
         public string ClientNom { get; set; } = string.Empty;
