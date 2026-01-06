@@ -18,7 +18,7 @@ namespace VinoWpfApp.Services
     /// Représente une notification individuelle
     public class NotificationItem : INotifyPropertyChanged
     {
-        private string _message;
+        private string? _message;
         private NotificationType _type;
         private bool _isClosing;
 

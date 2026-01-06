@@ -78,26 +78,45 @@ namespace VinoApi.Controllers
             var ancienStatut = existingCommande.Statut;
             var nouveauStatut = commandeDto.Statut;
 
+            // Mise à jour des propriétés de base
             existingCommande.UpdateFromDto(commandeDto);
 
+            // Mise à jour des détails
+            // Supprimer les anciens détails
+            if (existingCommande.CommandeFournisseurDetails != null)
+            {
+                _context.CommandeFournisseurDetails.RemoveRange(existingCommande.CommandeFournisseurDetails);
+            }
+
+            // Ajouter les nouveaux détails
+            existingCommande.CommandeFournisseurDetails = commandeDto.Details.Select(d => new CommandeFournisseurDetail
+            {
+                CommandeFournisseurId = id,
+                ArticleId = d.ArticleId,
+                Quantite = d.Quantite
+            }).ToList();
+
+            // Gestion du stock si passage en "Livrée"
             if (ancienStatut != "Livrée" && nouveauStatut == "Livrée")
             {
-                foreach (var detail in existingCommande.CommandeFournisseurDetails!)
+                foreach (var detail in existingCommande.CommandeFournisseurDetails)
                 {
-                    if (detail.Article != null)
+                    var article = await _context.Articles.FindAsync(detail.ArticleId);
+                    if (article != null)
                     {
-                        detail.Article.QuantiteActuelle += detail.Quantite;
+                        article.QuantiteActuelle += detail.Quantite;
                     }
                 }
             }
 
             if (ancienStatut == "Livrée" && nouveauStatut != "Livrée")
             {
-                foreach (var detail in existingCommande.CommandeFournisseurDetails!)
+                foreach (var detail in existingCommande.CommandeFournisseurDetails)
                 {
-                    if (detail.Article != null)
+                    var article = await _context.Articles.FindAsync(detail.ArticleId);
+                    if (article != null)
                     {
-                        detail.Article.QuantiteActuelle -= detail.Quantite;
+                        article.QuantiteActuelle -= detail.Quantite;
                     }
                 }
             }
