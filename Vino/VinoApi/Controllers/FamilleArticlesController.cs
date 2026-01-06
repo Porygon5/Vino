@@ -64,7 +64,7 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            familleArticleEntity.Libelle = familleArticle.Libelle;
+            familleArticleEntity.UpdateFromDto(familleArticle);
 
             _context.Entry(familleArticleEntity).State = EntityState.Modified;
 

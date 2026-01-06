@@ -33,5 +33,14 @@ namespace VinoTransverse.Extensions
                 Telephone = fournisseurDto.Telephone
             };
         }
+
+        public static void UpdateFromDto(this Fournisseur entity, FournisseurDto dto)
+        {
+            if (entity == null || dto == null) return;
+
+            entity.Nom = dto.Nom;
+            entity.Mail = dto.Mail;
+            entity.Telephone = dto.Telephone;
+        }
     }
 }

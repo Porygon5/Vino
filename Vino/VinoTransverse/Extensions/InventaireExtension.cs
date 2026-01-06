@@ -29,10 +29,22 @@ namespace VinoTransverse.Extensions
             return new Inventaire
             {
                 Id = inventaireDto.Id,
-                Date = inventaireDto.Date,
+                Date = inventaireDto.Date.Kind == DateTimeKind.Unspecified 
+                    ? DateTime.SpecifyKind(inventaireDto.Date, DateTimeKind.Utc)
+                    : inventaireDto.Date.ToUniversalTime(),
                 EstClos = inventaireDto.EstClos,
                 InventaireDetails = inventaireDto.InventaireDetails?.Select(d => d.FromDto()).ToList()
             };
+        }
+
+        public static void UpdateFromDto(this Inventaire entity, InventaireDto dto)
+        {
+            if (entity == null || dto == null) return;
+
+            entity.Date = dto.Date.Kind == DateTimeKind.Unspecified 
+                ? DateTime.SpecifyKind(dto.Date, DateTimeKind.Utc)
+                : dto.Date.ToUniversalTime();
+            entity.EstClos = dto.EstClos;
         }
     }
 }

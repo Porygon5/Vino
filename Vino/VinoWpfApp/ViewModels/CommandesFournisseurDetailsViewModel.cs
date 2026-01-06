@@ -79,7 +79,7 @@ namespace VinoWpfApp.ViewModels
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Erreur : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
             }
         }
 
@@ -110,13 +110,13 @@ namespace VinoWpfApp.ViewModels
         {
             if (ArticleSelectionne == null)
             {
-                MessageBox.Show("Veuillez sélectionner un article", "Attention", MessageBoxButton.OK, MessageBoxImage.Warning);
+                NotificationService.Instance.Warning("Veuillez sélectionner un article");
                 return;
             }
 
-            if (Quantite <= 0)
+            if (Articles == null || Articles.Count == 0)
             {
-                MessageBox.Show("La quantité doit être supérieure à 0", "Attention", MessageBoxButton.OK, MessageBoxImage.Warning);
+                NotificationService.Instance.Warning("Aucun article disponible");
                 return;
             }
 
@@ -157,19 +157,19 @@ namespace VinoWpfApp.ViewModels
         {
             if (FournisseurCourant == null)
             {
-                MessageBox.Show("Veuillez sélectionner un fournisseur", "Attention", MessageBoxButton.OK, MessageBoxImage.Warning);
+                NotificationService.Instance.Warning("Veuillez sélectionner un fournisseur");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(Commande.Statut))
             {
-                MessageBox.Show("Veuillez sélectionner un statut", "Attention", MessageBoxButton.OK, MessageBoxImage.Warning);
+                NotificationService.Instance.Warning("Veuillez sélectionner un statut");
                 return;
             }
 
             if (!Details.Any())
             {
-                MessageBox.Show("Veuillez ajouter au moins un article", "Attention", MessageBoxButton.OK, MessageBoxImage.Warning);
+                NotificationService.Instance.Warning("Ajoutez au moins un article");
                 return;
             }
 
@@ -194,19 +194,19 @@ namespace VinoWpfApp.ViewModels
                     };
 
                     await HttpClientService.Instance.PostCommandeFournisseurEntity(entite);
-                    MessageBox.Show("Commande créée avec succès !", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                    NotificationService.Instance.Success($"Commande {Commande.Reference} créée");
                 }
                 else
                 {
                     await HttpClientService.Instance.PutCommandeFournisseur(Commande.Id, Commande);
-                    MessageBox.Show("Commande modifiée avec succès !", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                    NotificationService.Instance.Success($"Commande {Commande.Reference} modifiée");
                 }
 
                 MainViewModel.Instance.AfficherCommandesFournisseur();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Erreur : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
             }
         }
 

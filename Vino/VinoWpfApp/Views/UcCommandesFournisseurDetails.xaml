@@ -125,6 +125,36 @@
                                                 Margin="8,0,0,0"/>
                     </StackPanel>
 
+                    <!-- Sélection d'article à ajouter -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox Grid.Column="0"
+                                  materialDesign:HintAssist.Hint="Sélectionner un article"
+                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                  ItemsSource="{Binding Articles}"
+                                  SelectedItem="{Binding ArticleSelectionne, UpdateSourceTrigger=PropertyChanged}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Reference}" FontWeight="SemiBold"/>
+                                        <TextBlock Text=" - "/>
+                                        <TextBlock Text="{Binding Libelle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <TextBox Grid.Column="2"
+                                 materialDesign:HintAssist.Hint="Quantité"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Text="{Binding Quantite, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+
                     <!-- Bouton Ajouter un article -->
                     <Button Style="{StaticResource MaterialDesignOutlinedButton}"
                            Command="{Binding AjouterArticleCommand}"

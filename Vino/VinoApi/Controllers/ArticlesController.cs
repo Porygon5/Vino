@@ -67,23 +67,7 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            articleEntity.Reference = article.Reference;
-            articleEntity.Description = article.Description;
-            articleEntity.Libelle = article.Libelle;
-            articleEntity.PrixUnitaireClient = article.PrixUnitaireClient;
-            articleEntity.PrixGroupeClient = article.PrixGroupeClient;
-            articleEntity.PrixUnitaireFournisseur = article.PrixUnitaireFournisseur;
-            articleEntity.Annee = article.Annee;
-            articleEntity.Maison = article.Maison;
-            articleEntity.Volume = article.Volume;
-            articleEntity.DegreAlcool = article.DegreAlcool;
-            articleEntity.DateCreation = article.DateCreation;
-            articleEntity.QuantiteActuelle = article.QuantiteActuelle;
-            articleEntity.QuantiteReservee = article.QuantiteReservee;
-            articleEntity.SeuilMinimum = article.SeuilMinimum;
-            articleEntity.ReaproAuto = article.ReaproAuto;
-            articleEntity.FournisseurId = article.Fournisseur != null ? article.Fournisseur.Id : articleEntity.FournisseurId;
-            articleEntity.FamilleArticleId = article.FamilleArticle != null ? article.FamilleArticle.Id : articleEntity.FamilleArticleId;
+            articleEntity.UpdateFromDto(article);
 
             _context.Entry(articleEntity).State = EntityState.Modified;
 

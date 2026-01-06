@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -25,14 +27,15 @@ namespace VinoApi.Controllers
 
         // GET: api/Utilisateurs
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Utilisateur>>> GetUtilisateurs()
+        public async Task<ActionResult<IEnumerable<UtilisateurDto>>> GetUtilisateurs()
         {
-            return await _context.Utilisateurs.ToListAsync();
+            var utilisateurs = await _context.Utilisateurs.ToListAsync();
+            return Ok(utilisateurs.Select(u => u.ToDto()));
         }
 
         // GET: api/Utilisateurs/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Utilisateur>> GetUtilisateur(int id)
+        public async Task<ActionResult<UtilisateurDto>> GetUtilisateur(int id)
         {
             var utilisateur = await _context.Utilisateurs.FindAsync(id);
 
@@ -41,19 +44,26 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            return utilisateur;
+            return utilisateur.ToDto();
         }
 
         // PUT: api/Utilisateurs/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutUtilisateur(int id, Utilisateur utilisateur)
+        public async Task<IActionResult> PutUtilisateur(int id, UtilisateurDto utilisateurDto)
         {
-            if (id != utilisateur.Id)
+            if (id != utilisateurDto.Id)
             {
                 return BadRequest();
             }
 
+            var utilisateur = await _context.Utilisateurs.FindAsync(id);
+            if (utilisateur == null)
+            {
+                return NotFound();
+            }
+
+            utilisateur.UpdateFromDto(utilisateurDto);
             _context.Entry(utilisateur).State = EntityState.Modified;
 
             try
@@ -78,12 +88,12 @@ namespace VinoApi.Controllers
         // POST: api/Utilisateurs
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Utilisateur>> PostUtilisateur(Utilisateur utilisateur)
+        public async Task<ActionResult<UtilisateurDto>> PostUtilisateur(Utilisateur utilisateur)
         {
             _context.Utilisateurs.Add(utilisateur);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetUtilisateur", new { id = utilisateur.Id }, utilisateur);
+            return CreatedAtAction("GetUtilisateur", new { id = utilisateur.Id }, utilisateur.ToDto());
         }
 
         // DELETE: api/Utilisateurs/5

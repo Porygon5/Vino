@@ -28,10 +28,19 @@ namespace VinoTransverse.Extensions
             return new InventaireDetail
             {
                 Id = inventaireDetailDto.Id,
-                Article = inventaireDetailDto.Article?.FromDto(),
+                ArticleId = inventaireDetailDto.Article?.Id ?? 0,
                 QuantiteAvant = inventaireDetailDto.QuantiteAvant,
                 QuantiteApres = inventaireDetailDto.QuantiteApres
             };
+        }
+
+        public static void UpdateFromDto(this InventaireDetail entity, InventaireDetailDto dto)
+        {
+            if (entity == null || dto == null) return;
+
+            entity.QuantiteAvant = dto.QuantiteAvant;
+            entity.QuantiteApres = dto.QuantiteApres;
+            entity.ArticleId = dto.Article?.Id ?? entity.ArticleId;
         }
     }
 }

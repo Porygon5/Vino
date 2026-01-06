@@ -43,12 +43,6 @@ cd Vino
 
 ### 2. Configuration de la base de données
 
-Créer une base PostgreSQL vide :
-
-```sql
-CREATE DATABASE vino_db;
-```
-
 Configurer la chaîne de connexion dans `VinoApi/appsettings.json` :
 
 ```json
@@ -59,45 +53,29 @@ Configurer la chaîne de connexion dans `VinoApi/appsettings.json` :
 }
 ```
 
-### 3. Appliquer les migrations
+### 3. Modifier la chaîne de connexion du service WPF
 
-Ouvrir le Package Manager Console dans Visual Studio et exécuter :
+Copier le port de l'URL dans `VinoApi/Properties/launchSettings.json` 
 
-```bash
-Update-Database
+```json
+{
+  "applicationUrl": "https://localhost:60674;http://localhost:60675"
+}
 ```
+Remplacer le port dans `VinoWpfApp/Services/HttpClientBase.cs` 
 
-Ou en ligne de commande :
-
-```bash
-cd VinoApi
-dotnet ef database update
+```csharp
+  private const string baseAddress = "https://localhost:60675/api/";
 ```
 
 ### 4. Lancer l'application
 
-**Option 1 : Via Visual Studio**
+**Via Visual Studio**
 
 1. Clic droit sur la solution > Propriétés
 2. Projets de démarrage multiples
 3. Définir VinoApi et VinoWpfApp sur "Démarrer"
 4. Appuyer sur F5
-
-**Option 2 : Ligne de commande**
-
-Terminal 1 (API) :
-```bash
-cd VinoApi
-dotnet run
-```
-
-Terminal 2 (WPF) :
-```bash
-cd VinoWpfApp
-dotnet run
-```
-
-L'API démarre sur `https://localhost:7139`
 
 ## Données de test
 

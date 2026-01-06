@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -25,14 +27,15 @@ namespace VinoApi.Controllers
 
         // GET: api/Clients
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Client>>> GetClients()
+        public async Task<ActionResult<IEnumerable<ClientDto>>> GetClients()
         {
-            return await _context.Clients.ToListAsync();
+            var clients = await _context.Clients.ToListAsync();
+            return Ok(clients.Select(c => c.ToDto()));
         }
 
         // GET: api/Clients/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Client>> GetClient(int id)
+        public async Task<ActionResult<ClientDto>> GetClient(int id)
         {
             var client = await _context.Clients.FindAsync(id);
 
@@ -41,20 +44,26 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            return client;
+            return client.ToDto();
         }
 
         // PUT: api/Clients/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutClient(int id, Client client)
+        public async Task<IActionResult> PutClient(int id, ClientDto clientDto)
         {
-            if (id != client.Id)
+            if (id != clientDto.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(client).State = EntityState.Modified;
+            var existingClient = await _context.Clients.FindAsync(id);
+            if (existingClient == null)
+            {
+                return NotFound();
+            }
+
+            existingClient.UpdateFromDto(clientDto);
+            _context.Entry(existingClient).State = EntityState.Modified;
 
             try
             {
@@ -76,14 +85,15 @@ namespace VinoApi.Controllers
         }
 
         // POST: api/Clients
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Client>> PostClient(Client client)
+        public async Task<ActionResult<ClientDto>> PostClient(ClientDto clientDto)
         {
+            var client = clientDto.FromDto();
+            
             _context.Clients.Add(client);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetClient", new { id = client.Id }, client);
+            return CreatedAtAction("GetClient", new { id = client.Id }, client.ToDto());
         }
 
         // DELETE: api/Clients/5

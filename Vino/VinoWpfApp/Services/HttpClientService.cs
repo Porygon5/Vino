@@ -75,19 +75,17 @@ class HttpClientService : HttpClientBase
     }
 
     //modifie un article
-    public async Task<ArticleDto> UpdateArticle(ArticleDto article)
+    public async Task UpdateArticle(ArticleDto article)
     {
         string route = $"Articles/{article.Id}";
         var jsonContent = JsonConvert.SerializeObject(article);
         var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
         var response = await Client.PutAsync(route, content);
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            string resultat = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<ArticleDto>(resultat)
-                ?? throw new FormatException($"Erreur Http : {route}");
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
         }
-        throw new Exception(response.ReasonPhrase);
     }
 
     // supprime un article
@@ -127,23 +125,26 @@ class HttpClientService : HttpClientBase
         var response = await Client.PostAsync(route, content);
         if (response.IsSuccessStatusCode)
         {
+            string resultat = await response.Content.ReadAsStringAsync();
             FamillesArticles = await GetFamillesArticles();
+            return JsonConvert.DeserializeObject<FamilleArticleDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
         }
         throw new Exception(response.ReasonPhrase);
     }
 
     //modifie une famille d'articles
-    public async Task<FamilleArticleDto> UpdateFamilleArticle(FamilleArticleDto familleArticle)
+    public async Task UpdateFamilleArticle(FamilleArticleDto familleArticle)
     {
         string route = $"FamilleArticles/{familleArticle.Id}";
         var jsonContent = JsonConvert.SerializeObject(familleArticle);
         var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
         var response = await Client.PutAsync(route, content);
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            FamillesArticles = await GetFamillesArticles();
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
         }
-        throw new Exception(response.ReasonPhrase);
     }
 
     //supprime une famille d'articles
@@ -184,23 +185,26 @@ class HttpClientService : HttpClientBase
         var response = await Client.PostAsync(route, content);
         if (response.IsSuccessStatusCode)
         {
+            string resultat = await response.Content.ReadAsStringAsync();
             Fournisseurs = await GetFournisseurs();
+            return JsonConvert.DeserializeObject<FournisseurDto>(resultat)
+                ?? throw new FormatException($"Erreur Http : {route}");
         }
         throw new Exception(response.ReasonPhrase);
     }
 
     //modifie un fournisseur
-    public async Task<FournisseurDto> UpdateFournisseur(FournisseurDto fournisseur)
+    public async Task UpdateFournisseur(FournisseurDto fournisseur)
     {
         string route = $"Fournisseurs/{fournisseur.Id}";
         var jsonContent = JsonConvert.SerializeObject(fournisseur);
         var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
         var response = await Client.PutAsync(route, content);
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            Fournisseurs = await GetFournisseurs();
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
         }
-        throw new Exception(response.ReasonPhrase);
     }
 
     //supprime un fournisseur
@@ -249,19 +253,17 @@ class HttpClientService : HttpClientBase
     }
 
     //modifie un inventaire
-    public async Task<InventaireDto> UpdateInventaire(InventaireDto inventaire)
+    public async Task UpdateInventaire(InventaireDto inventaire)
     {
         string route = $"Inventaires/{inventaire.Id}";
         var jsonContent = JsonConvert.SerializeObject(inventaire);
         var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
         var response = await Client.PutAsync(route, content);
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            string resultat = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<InventaireDto>(resultat)
-                ?? throw new FormatException($"Erreur Http : {route}");
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
         }
-        throw new Exception(response.ReasonPhrase);
     }
 
     //supprime un inventaire
@@ -356,19 +358,17 @@ class HttpClientService : HttpClientBase
         throw new Exception(response.ReasonPhrase);
     }
 
-    public async Task<ClientDto> UpdateClient(ClientDto client)
+    public async Task UpdateClient(ClientDto client)
     {
         string route = $"Clients/{client.Id}";
         var jsonContent = JsonConvert.SerializeObject(client);
         var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
         var response = await Client.PutAsync(route, content);
-        if (response.IsSuccessStatusCode)
+        if (!response.IsSuccessStatusCode)
         {
-            string resultat = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<ClientDto>(resultat)
-                ?? throw new FormatException($"Erreur Http : {route}");
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur modification commande : {errorContent}");
         }
-        throw new Exception(response.ReasonPhrase);
     }
 
     public async Task DeleteClient(int clientId)

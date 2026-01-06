@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
 using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -26,8 +27,6 @@ namespace VinoApi.Controllers
 
         // GET: api/CommandeFournisseurs
         [HttpGet]
-        // GET: api/CommandeFournisseurs
-        [HttpGet]
         public async Task<ActionResult<IEnumerable<CommandeFournisseurDto>>> GetCommandesFournisseurs()
         {
             var commandes = await _context.CommandesFournisseurs
@@ -36,43 +35,25 @@ namespace VinoApi.Controllers
                     .ThenInclude(d => d.Article)
                 .ToListAsync();
 
-            return commandes.Select(MapToDto).ToList();
-        }
-
-        private CommandeFournisseurDto MapToDto(CommandeFournisseur commande)
-        {
-            return new CommandeFournisseurDto
-            {
-                Id = commande.Id,
-                Reference = commande.Reference,
-                DateCommande = commande.DateCommande,
-                Statut = commande.Statut,
-                FournisseurId = commande.FournisseurId,
-                FournisseurNom = commande.Fournisseur?.Nom ?? string.Empty,
-                Details = commande.CommandeFournisseurDetails?.Select(d => new CommandeDetailDto
-                {
-                    Id = d.Id,
-                    ArticleId = d.ArticleId,
-                    ArticleReference = d.Article?.Reference ?? string.Empty,
-                    ArticleLibelle = d.Article?.Libelle ?? string.Empty,
-                    Quantite = d.Quantite,
-                    PrixUnitaire = d.Article?.PrixUnitaireFournisseur ?? 0
-                }).ToList() ?? new List<CommandeDetailDto>()
-            };
+            return Ok(commandes.Select(c => c.ToDto()));
         }
 
         // GET: api/CommandeFournisseurs/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<CommandeFournisseur>> GetCommandeFournisseur(int id)
+        public async Task<ActionResult<CommandeFournisseurDto>> GetCommandeFournisseur(int id)
         {
-            var commandeFournisseur = await _context.CommandesFournisseurs.FindAsync(id);
+            var commandeFournisseur = await _context.CommandesFournisseurs
+                .Include(cf => cf.Fournisseur)
+                .Include(cf => cf.CommandeFournisseurDetails!)
+                    .ThenInclude(d => d.Article)
+                .FirstOrDefaultAsync(cf => cf.Id == id);
 
             if (commandeFournisseur == null)
             {
                 return NotFound();
             }
 
-            return commandeFournisseur;
+            return commandeFournisseur.ToDto();
         }
 
         // PUT: api/CommandeFournisseurs/5
@@ -84,7 +65,6 @@ namespace VinoApi.Controllers
                 return BadRequest();
             }
 
-            // Charger la commande existante avec ses détails
             var existingCommande = await _context.CommandesFournisseurs
                 .Include(cf => cf.CommandeFournisseurDetails!)
                     .ThenInclude(d => d.Article)
@@ -95,36 +75,48 @@ namespace VinoApi.Controllers
                 return NotFound();
             }
 
-            // Sauvegarder l'ancien statut
             var ancienStatut = existingCommande.Statut;
             var nouveauStatut = commandeDto.Statut;
 
-            // Mettre à jour les propriétés de base
-            existingCommande.Reference = commandeDto.Reference;
-            existingCommande.DateCommande = commandeDto.DateCommande;
-            existingCommande.Statut = commandeDto.Statut;
-            existingCommande.FournisseurId = commandeDto.FournisseurId;
+            // Mise à jour des propriétés de base
+            existingCommande.UpdateFromDto(commandeDto);
 
-            // Si le statut passe à "Livrée", augmenter le stock
+            // Mise à jour des détails
+            // Supprimer les anciens détails
+            if (existingCommande.CommandeFournisseurDetails != null)
+            {
+                _context.CommandeFournisseurDetails.RemoveRange(existingCommande.CommandeFournisseurDetails);
+            }
+
+            // Ajouter les nouveaux détails
+            existingCommande.CommandeFournisseurDetails = commandeDto.Details.Select(d => new CommandeFournisseurDetail
+            {
+                CommandeFournisseurId = id,
+                ArticleId = d.ArticleId,
+                Quantite = d.Quantite
+            }).ToList();
+
+            // Gestion du stock si passage en "Livrée"
             if (ancienStatut != "Livrée" && nouveauStatut == "Livrée")
             {
-                foreach (var detail in existingCommande.CommandeFournisseurDetails!)
+                foreach (var detail in existingCommande.CommandeFournisseurDetails)
                 {
-                    if (detail.Article != null)
+                    var article = await _context.Articles.FindAsync(detail.ArticleId);
+                    if (article != null)
                     {
-                        detail.Article.QuantiteActuelle += detail.Quantite;
+                        article.QuantiteActuelle += detail.Quantite;
                     }
                 }
             }
 
-            // Si le statut revient en arrière (de "Livrée" à autre chose), diminuer le stock
             if (ancienStatut == "Livrée" && nouveauStatut != "Livrée")
             {
-                foreach (var detail in existingCommande.CommandeFournisseurDetails!)
+                foreach (var detail in existingCommande.CommandeFournisseurDetails)
                 {
-                    if (detail.Article != null)
+                    var article = await _context.Articles.FindAsync(detail.ArticleId);
+                    if (article != null)
                     {
-                        detail.Article.QuantiteActuelle -= detail.Quantite;
+                        article.QuantiteActuelle -= detail.Quantite;
                     }
                 }
             }
@@ -150,9 +142,8 @@ namespace VinoApi.Controllers
 
         // POST: api/CommandeFournisseurs
         [HttpPost]
-        public async Task<ActionResult<CommandeFournisseur>> PostCommandeFournisseur(CommandeFournisseur commandeFournisseur)
+        public async Task<ActionResult<CommandeFournisseurDto>> PostCommandeFournisseur(CommandeFournisseur commandeFournisseur)
         {
-            // Générer une référence si elle n'existe pas
             if (string.IsNullOrEmpty(commandeFournisseur.Reference))
             {
                 var derniere = await _context.CommandesFournisseurs
@@ -166,7 +157,13 @@ namespace VinoApi.Controllers
             _context.CommandesFournisseurs.Add(commandeFournisseur);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetCommandeFournisseur", new { id = commandeFournisseur.Id }, commandeFournisseur);
+            var savedCommande = await _context.CommandesFournisseurs
+                .Include(cf => cf.Fournisseur)
+                .Include(cf => cf.CommandeFournisseurDetails!)
+                    .ThenInclude(d => d.Article)
+                .FirstOrDefaultAsync(cf => cf.Id == commandeFournisseur.Id);
+
+            return CreatedAtAction("GetCommandeFournisseur", new { id = commandeFournisseur.Id }, savedCommande!.ToDto());
         }
 
         // DELETE: api/CommandeFournisseurs/5

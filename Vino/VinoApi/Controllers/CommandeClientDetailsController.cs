@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
+using VinoTransverse.Dto;
+using VinoTransverse.Extensions;
 
 namespace VinoApi.Controllers
 {
@@ -25,35 +27,47 @@ namespace VinoApi.Controllers
 
         // GET: api/CommandeClientDetails
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<CommandeClientDetail>>> GetCommandeClientDetails()
+        public async Task<ActionResult<IEnumerable<CommandeDetailDto>>> GetCommandeClientDetails()
         {
-            return await _context.CommandeClientDetails.ToListAsync();
+            var details = await _context.CommandeClientDetails
+                .Include(d => d.Article)
+                .ToListAsync();
+            return Ok(details.Select(d => d.ToDto()));
         }
 
         // GET: api/CommandeClientDetails/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<CommandeClientDetail>> GetCommandeClientDetail(int id)
+        public async Task<ActionResult<CommandeDetailDto>> GetCommandeClientDetail(int id)
         {
-            var commandeClientDetail = await _context.CommandeClientDetails.FindAsync(id);
+            var commandeClientDetail = await _context.CommandeClientDetails
+                .Include(d => d.Article)
+                .FirstOrDefaultAsync(d => d.Id == id);
 
             if (commandeClientDetail == null)
             {
                 return NotFound();
             }
 
-            return commandeClientDetail;
+            return commandeClientDetail.ToDto();
         }
 
         // PUT: api/CommandeClientDetails/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutCommandeClientDetail(int id, CommandeClientDetail commandeClientDetail)
+        public async Task<IActionResult> PutCommandeClientDetail(int id, CommandeDetailDto commandeDetailDto)
         {
-            if (id != commandeClientDetail.Id)
+            if (id != commandeDetailDto.Id)
             {
                 return BadRequest();
             }
 
+            var commandeClientDetail = await _context.CommandeClientDetails.FindAsync(id);
+            if (commandeClientDetail == null)
+            {
+                return NotFound();
+            }
+
+            commandeClientDetail.UpdateFromDto(commandeDetailDto);
             _context.Entry(commandeClientDetail).State = EntityState.Modified;
 
             try
@@ -78,12 +92,17 @@ namespace VinoApi.Controllers
         // POST: api/CommandeClientDetails
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<CommandeClientDetail>> PostCommandeClientDetail(CommandeClientDetail commandeClientDetail)
+        public async Task<ActionResult<CommandeDetailDto>> PostCommandeClientDetail(CommandeDetailDto commandeDetailDto)
         {
+            var commandeClientDetail = commandeDetailDto.FromDtoToCommandeClient();
             _context.CommandeClientDetails.Add(commandeClientDetail);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetCommandeClientDetail", new { id = commandeClientDetail.Id }, commandeClientDetail);
+            var savedDetail = await _context.CommandeClientDetails
+                .Include(d => d.Article)
+                .FirstOrDefaultAsync(d => d.Id == commandeClientDetail.Id);
+
+            return CreatedAtAction("GetCommandeClientDetail", new { id = commandeClientDetail.Id }, savedDetail!.ToDto());
         }
 
         // DELETE: api/CommandeClientDetails/5

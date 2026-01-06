@@ -110,8 +110,7 @@ namespace VinoWpfApp.ViewModels
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Erreur lors du chargement des données : {ex.Message}",
-                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur lors du chargement : {ex.Message}");
             }
         }
 
@@ -126,22 +125,19 @@ namespace VinoWpfApp.ViewModels
                 // Validation
                 if (string.IsNullOrWhiteSpace(Commande.Reference))
                 {
-                    MessageBox.Show("La référence est obligatoire.",
-                        "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NotificationService.Instance.Warning("La référence est obligatoire");
                     return;
                 }
 
                 if (ClientCourant == null)
                 {
-                    MessageBox.Show("Veuillez sélectionner un client.",
-                        "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NotificationService.Instance.Warning("Veuillez sélectionner un client");
                     return;
                 }
 
                 if (Commande.Details == null || Commande.Details.Count == 0)
                 {
-                    MessageBox.Show("Veuillez ajouter au moins un article à la commande.",
-                        "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NotificationService.Instance.Warning("Ajoutez au moins un article");
                     return;
                 }
 
@@ -151,15 +147,13 @@ namespace VinoWpfApp.ViewModels
                 // Sauvegarder
                 if (Commande.Id == 0)
                 {
-                    // Nouvelle commande
                     await HttpClientService.Instance.PostCommandeClient(Commande);
+                    NotificationService.Instance.Success($"Commande {Commande.Reference} créée");
                 }
                 else
                 {
-                    // Modification de commande existante
                     await HttpClientService.Instance.PutCommandeClient(Commande.Id, Commande);
-                    MessageBox.Show("Commande modifiée avec succès !",
-                        "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+                    NotificationService.Instance.Success($"Commande {Commande.Reference} modifiée");
                 }
 
                 // Retour à la liste
@@ -167,8 +161,7 @@ namespace VinoWpfApp.ViewModels
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Erreur lors de l'enregistrement : {ex.Message}",
-                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                NotificationService.Instance.Error($"Erreur : {ex.Message}");
             }
         }
 
@@ -194,8 +187,7 @@ namespace VinoWpfApp.ViewModels
         {
             if (Articles == null || Articles.Count == 0)
             {
-                MessageBox.Show("Aucun article disponible.",
-                    "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                NotificationService.Instance.Warning("Aucun article disponible");
                 return;
             }
 
@@ -213,8 +205,7 @@ namespace VinoWpfApp.ViewModels
                     var existant = Commande.Details.FirstOrDefault(d => d.ArticleId == article.Id);
                     if (existant != null)
                     {
-                        MessageBox.Show("Cet article est déjà dans la commande. Modifiez la quantité si nécessaire.",
-                            "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                        NotificationService.Instance.Warning("Article déjà dans la commande");
                         return;
                     }
 

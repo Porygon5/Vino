@@ -29,5 +29,12 @@ namespace VinoTransverse.Extensions
                 Libelle = familleArticleDto.Libelle
             };
         }
+
+        public static void UpdateFromDto(this FamilleArticle entity, FamilleArticleDto dto)
+        {
+            if (entity == null || dto == null) return;
+
+            entity.Libelle = dto.Libelle;
+        }
     }
 }
