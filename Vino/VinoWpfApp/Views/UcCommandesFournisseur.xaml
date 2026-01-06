@@ -93,6 +93,7 @@
         <materialDesign:Card Grid.Row="1" 
                             materialDesign:ElevationAssist.Elevation="Dp2">
             <DataGrid ItemsSource="{Binding Observer}"
+                     IsSynchronizedWithCurrentItem="True"
                      AutoGenerateColumns="False"
                      CanUserAddRows="False"
                      CanUserDeleteRows="False"
@@ -104,6 +105,11 @@
                      HeadersVisibility="Column"
                      VerticalScrollBarVisibility="Auto">
 
+                <DataGrid.InputBindings>
+                    <MouseBinding MouseAction="LeftDoubleClick"
+                                  Command="{Binding ModifierCommandeCommand}" />
+                </DataGrid.InputBindings>
+                
                 <DataGrid.Columns>
                     <!-- Référence -->
                     <DataGridTextColumn Header="RÉFÉRENCE" 
@@ -181,7 +187,7 @@
                                 <TextBlock Foreground="#B04F55"
                                          FontWeight="Bold"
                                          FontSize="14">
-                                    <Run Text="{Binding MontantTotal, StringFormat={}{0:N2}}"/>
+                                    <Run Text="{Binding MontantTotal, StringFormat={}{0:N2}, Mode=OneWay}"/>
                                     <Run Text=" €"/>
                                 </TextBlock>
                             </DataTemplate>

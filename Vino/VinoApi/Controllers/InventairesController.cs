@@ -63,13 +63,17 @@ namespace VinoApi.Controllers
             }
 
             var inventaireEntity = await _context.Inventaires
-                .Include(i => i.InventaireDetails)
+                .Include(i => i.InventaireDetails)!
+                .ThenInclude(d => d.Article)
                 .FirstOrDefaultAsync(i => i.Id == id);
             
             if (inventaireEntity == null)
             {
                 return NotFound();
             }
+
+            // Mémoriser si l'inventaire était déjà clos avant la mise à jour
+            var etaitClos = inventaireEntity.EstClos;
 
             inventaireEntity.UpdateFromDto(inventaire);
 
@@ -85,6 +89,18 @@ namespace VinoApi.Controllers
                 else
                 {
                     inventaireEntity.InventaireDetails!.Add(detailDto.FromDto());
+                }
+            }
+
+            // Si l'inventaire passe à clos, mettre à jour les stocks des articles
+            if (inventaireEntity.EstClos == true && etaitClos != true)
+            {
+                foreach (var detail in inventaireEntity.InventaireDetails!)
+                {
+                    if (detail.Article != null)
+                    {
+                        detail.Article.QuantiteActuelle = detail.QuantiteApres;
+                    }
                 }
             }
 
@@ -118,7 +134,7 @@ namespace VinoApi.Controllers
                 .ThenInclude(d => d.Article)
                 .FirstOrDefaultAsync(i => i.Id == newInventaire.Id);
 
-            if (createdInventaire?.InventaireDetails != null)
+            if (createdInventaire?.InventaireDetails != null && createdInventaire.EstClos == true)
             {
                 foreach (var detail in createdInventaire.InventaireDetails)
                 {
