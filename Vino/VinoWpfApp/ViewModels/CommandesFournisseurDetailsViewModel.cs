@@ -114,9 +114,9 @@ namespace VinoWpfApp.ViewModels
                 return;
             }
 
-            if (Quantite <= 0)
+            if (Articles == null || Articles.Count == 0)
             {
-                NotificationService.Instance.Warning("La quantité doit être supérieure à 0");
+                NotificationService.Instance.Warning("Aucun article disponible");
                 return;
             }
 

@@ -28,7 +28,6 @@ namespace VinoTransverse.Extensions
             return new InventaireDetail
             {
                 Id = inventaireDetailDto.Id,
-                Article = inventaireDetailDto.Article?.FromDto(),
                 ArticleId = inventaireDetailDto.Article?.Id ?? 0,
                 QuantiteAvant = inventaireDetailDto.QuantiteAvant,
                 QuantiteApres = inventaireDetailDto.QuantiteApres
