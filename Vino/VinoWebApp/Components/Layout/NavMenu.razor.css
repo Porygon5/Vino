@@ -1,0 +1,149 @@
+.navbar-container {
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    padding: 0 1rem;
+}
+
+.navbar-brand-section {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wineLogo {
+    font-size: 250%;
+    color: #FFC107;
+}
+
+    .navbar-brand:hover {
+        color: #ffc107;
+    }
+
+.brand-icon {
+    font-size: 1.75rem;
+}
+
+.navbar-toggler {
+    appearance: none;
+    cursor: pointer;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center;
+    background-size: 1.5rem;
+    display: none;
+}
+
+    .navbar-toggler:checked {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .navbar-toggler:checked ~ .nav-menu {
+        display: flex;
+    }
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: row;
+    align-items: center;
+}
+
+.nav-item {
+    margin: 0;
+    padding: 0;
+}
+
+    .nav-item ::deep .nav-link {
+        color: #d7d7d7;
+        background: none;
+        border: none;
+        border-radius: 4px;
+        padding: 0.5rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .nav-item ::deep .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+    .nav-item ::deep a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #ffc107;
+        font-weight: 500;
+    }
+
+/* Responsive - Mobile */
+@media (max-width: 640px) {
+    .navbar-container {
+        flex-wrap: wrap;
+    }
+
+    .navbar-toggler {
+        display: block;
+        order: -1;
+    }
+
+    .nav-menu {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        order: 3;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-item {
+        width: 100%;
+    }
+
+        .nav-item ::deep .nav-link {
+            padding: 0.75rem 1rem;
+            border-radius: 0;
+            width: 100%;
+        }
+}
+
+/* Desktop */
+@media (min-width: 641px) {
+    .navbar-container {
+        height: 3.5rem;
+    }
+
+    .nav-menu {
+        display: flex !important;
+    }
+
+    .navbar-toggler {
+        display: none;
+    }
+}
