@@ -1,0 +1,43 @@
+﻿@page "/register"
+
+<PageTitle>Inscription - Vino</PageTitle>
+
+@* Conteneur principal qui remplace le 'body' de votre CSS *@
+<div class="register-wrapper">
+
+    <div class="login-container">
+        <div class="header">
+            <div class="logo">
+                @* Icône verre/bouteille (Bootstrap Icons) *@
+                <i class="bi bi-cup-straw"></i>
+                <span>VINO APP</span>
+            </div>
+            <h1>Créer un nouveau compte</h1>
+        </div>
+
+        <form method="post">
+
+            <div class="form-row">
+                <input type="text" placeholder="Prénom" required />
+                <input type="text" placeholder="Nom" required />
+            </div>
+
+            <input type="email" class="full-width" placeholder="Adresse e-mail" required />
+
+            <input type="password" class="full-width" placeholder="Mot de passe" required />
+            <input type="password" class="full-width" placeholder="Confirmer le mot de passe" required />
+
+            <div class="form-row zip-city">
+                <input type="text" placeholder="CP" />
+                <input type="text" placeholder="Ville" />
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="cgu" required />
+                <label for="cgu">J'accepte les conditions générales d'utilisation</label>
+            </div>
+
+            <button type="submit">S'INSCRIRE</button>
+        </form>
+    </div>
+</div>
