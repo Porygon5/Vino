@@ -101,10 +101,19 @@ namespace VinoApi.Controllers
             {
                 foreach (var detail in existingCommande.CommandeFournisseurDetails)
                 {
-                    var article = await _context.Articles.FindAsync(detail.ArticleId);
-                    if (article != null)
+                    detail.Article = await _context.Articles.FindAsync(detail.ArticleId);
+
+                    if (detail.Article != null)
                     {
-                        article.QuantiteActuelle += detail.Quantite;
+                        int quantiteRecue = detail.Quantite;
+
+                        // On couvre d'abord les réservations (commandes en attente)
+                        int quantitePourReservations = Math.Min(detail.Article.QuantiteReservee, quantiteRecue);
+                        detail.Article.QuantiteReservee -= quantitePourReservations;
+
+                        // Le reste va dans le stock disponible
+                        int surplus = quantiteRecue - quantitePourReservations;
+                        detail.Article.QuantiteActuelle += surplus;
                     }
                 }
             }

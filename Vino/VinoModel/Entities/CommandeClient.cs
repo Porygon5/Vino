@@ -9,6 +9,7 @@ namespace VinoModel.Entities
         public string Reference { get; set; } = string.Empty;
         public DateTime Date { get; set; }
         public string Statut { get; set; } = string.Empty;
+        public string AdresseLivraison { get; set; } = string.Empty;
 
         [NotMapped]
         public decimal Montant { get; set; }
