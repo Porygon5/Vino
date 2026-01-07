@@ -1,48 +1,57 @@
-﻿    <div class="navbar-container">
-    <div class="navbar-brand-section">
+﻿@* Components/Layout/NavMenu.razor *@
+
+<div class="navbar-container">
+
+    <div class="navbar-left">
         <a class="navbar-brand" href="">
             <div class="wineLogo">
                 <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
             </div>
             <span>VINO</span>
         </a>
+
+        <a href="wines" class="nav-item-link" style="color: white; text-decoration: none;">
+            Vins
+        </a>
     </div>
 
-    <input type="checkbox" title="Navigation menu" class="navbar-toggler" id="navToggle" />
+    <div class="navbar-right-section">
 
-    <div class="nav-menu">
-        <nav class="navbar-nav">
-            <div class="nav-item">
-                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                    <MudIcon Icon="@Icons.Material.Filled.Home" />
-                    <span>Accueil</span>
-                </NavLink>
+        <div class="search-bar">
+            <MudIcon Icon="@Icons.Material.Filled.Search" Style="color: #555; font-size: 1.3rem; margin-right: 5px;" />
+            <input type="text" placeholder="Rechercher" />
+        </div>
+
+        <div class="action-icons">
+
+            <div class="cart-menu">
+                <a href="cart" class="icon-btn">
+                    <MudIcon Icon="@Icons.Material.Outlined.ShoppingBasket" />
+                </a>
+
+                <div class="dropdown-content">
+                    <a href="cart">Afficher mon panier</a>
+                </div>
             </div>
 
-            <div class="nav-item">
-                <NavLink class="nav-link" href="register">
-                    <MudIcon Icon="@Icons.Material.Filled.PersonAdd" />
-                    <span>Inscription</span>
-                </NavLink>
+            <div class="profile-menu">
+                <a href="login" class="icon-btn">
+                    <MudIcon Icon="@Icons.Material.Filled.AccountCircle" />
+                </a>
+
+                <div class="dropdown-content">
+                    <a href="login">Se connecter</a>
+                    <a href="orders">Historique des commandes</a>
+                    <a href="logout">Se déconnecter</a>
+                </div>
             </div>
 
-            <div class="nav-item">
-                <NavLink class="nav-link" href="login">
-                    <MudIcon Icon="@Icons.Material.Filled.Login" />
-                    <span>Connexion</span>
-                </NavLink>
-            </div>
-        </nav>
+        </div>
     </div>
+
 </div>
 
 @code {
-    private void CloseMenu()
-    {
-        var element = JSRuntime.InvokeVoidAsync("document.querySelector", ".navbar-toggler").ConfigureAwait(false);
-    }
-
     [Inject]
     private IJSRuntime JSRuntime { get; set; } = null!;
 }
-
