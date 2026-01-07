@@ -102,6 +102,10 @@ namespace VinoModel.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AdresseLivraison")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("ClientId")
                         .HasColumnType("integer");
 

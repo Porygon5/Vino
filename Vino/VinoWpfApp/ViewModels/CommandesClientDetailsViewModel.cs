@@ -43,6 +43,21 @@ namespace VinoWpfApp.ViewModels
             }
         }
 
+        public bool PeutModifier
+        {
+            get
+            {
+                if (commande.Id > 0)
+                {
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }
+            }
+        }
+
         // Liste de tous les clients disponibles
         public List<ClientDto>? Clients { get; private set; }
 
