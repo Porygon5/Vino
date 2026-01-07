@@ -1,156 +1,139 @@
 ﻿/* --- RESET & GLOBAL POUR CETTE PAGE --- */
-/* On remplace 'body' par '.register-wrapper' pour ne pas casser le reste du site */
 .register-wrapper {
-	background-color: #262626; /* Gris très foncé */
-	color: white;
-	font-family: 'Arial', sans-serif;
-	/* Centrage parfait */
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	/* Prend toute la hauteur disponible moins la barre du haut si elle est visible */
-	min-height: 85vh;
-	width: 100%;
-	border-radius: 8px; /* Petit arrondi sympa si affiché dans le layout */
+    background-color: #262626;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* REMPLACEZ: min-height: 100%; */
+    flex: 1; /* AJOUTEZ CECI */
+    width: 100%;
 }
 
 .login-container {
-	width: 100%;
-	max-width: 450px;
-	padding: 40px;
-	/* Optionnel : ajout d'un fond légèrement plus clair pour détacher le formulaire */
-	/* background-color: #2f2f2f; */
-	/* border-radius: 10px; */
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
 }
 
 /* --- EN-TÊTE & LOGO --- */
 .header {
-	text-align: center;
-	margin-bottom: 35px;
+    text-align: center;
+    margin-bottom: 35px;
 }
 
 .logo {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 48px;
 }
 
-	/* Adaptation pour Bootstrap Icons (bi) au lieu de (i) */
-	.logo i, .logo .bi {
-		font-size: 40px;
-		color: #ffc107; /* Jaune moutarde */
-		margin-bottom: 10px;
-	}
-
-	.logo span {
-		font-size: 24px;
-		letter-spacing: 2px;
-		font-weight: bold;
-		text-transform: uppercase;
-		color: white;
-	}
+.wineLogo {
+    font-size: 150%;
+    color: #FFC107;
+}
 
 h1 {
-	font-size: 16px;
-	font-weight: normal;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	color: #b0b0b0; /* Gris clair pour le sous-titre */
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;    
+    color: #b0b0b0;
 }
 
 /* --- FORMULAIRE --- */
 form {
-	display: flex;
-	flex-direction: column;
-	gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 input {
-	padding: 14px 15px;
-	border-radius: 4px;
-	border: 1px solid transparent;
-	background-color: #ffffff;
-	font-size: 14px;
-	color: #333;
-	outline: none;
-	transition: border-color 0.3s;
+    padding: 14px 15px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s;
 }
 
-	input:focus {
-		border-color: #ffc107; /* Bordure jaune au focus */
-	}
+    input:focus {
+        border-color: #ffc107;
+    }
 
 ::placeholder {
-	color: #a0a0a0;
+    color: #a0a0a0;
 }
 
-/* Lignes avec deux champs */
 .form-row {
-	display: flex;
-	gap: 15px;
+    display: flex;
+    gap: 15px;
 }
 
-	.form-row input {
-		width: 100%;
-	}
+    .form-row input {
+        width: 100%;
+    }
 
-/* Ratio Code Postal / Ville */
 .zip-city input:first-child {
-	flex: 0.4;
+    flex: 0.4;
 }
 
 .zip-city input:last-child {
-	flex: 1;
+    flex: 1;
 }
 
 .full-width {
-	width: 100%;
+    width: 100%;
 }
 
 /* --- CHECKBOX --- */
 .checkbox-container {
-	display: flex;
-	align-items: center;
-	font-size: 12px;
-	margin-top: 5px;
-	color: #ccc;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 5px;
+    color: #ccc;
 }
 
-	.checkbox-container input {
-		margin-right: 10px;
-		width: auto;
-		cursor: pointer;
-	}
+    .checkbox-container input {
+        margin-right: 10px;
+        width: auto;
+        cursor: pointer;
+    }
 
-	.checkbox-container label {
-		cursor: pointer;
-		text-decoration: none;
-	}
+    .checkbox-container label {
+        cursor: pointer;
+        text-decoration: none;
+    }
 
-		.checkbox-container label:hover {
-			text-decoration: underline;
-			color: #ffc107;
-		}
+        .checkbox-container label:hover {
+            text-decoration: underline;
+            color: #ffc107;
+        }
 
 /* --- BOUTON --- */
 button {
-	background-color: #ffc107;
-	color: #000;
-	border: none;
-	padding: 14px;
-	border-radius: 4px;
-	font-weight: bold;
-	font-size: 15px;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	cursor: pointer;
-	margin-top: 15px;
-	transition: all 0.3s ease;
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
 }
 
-	button:hover {
-		background-color: #e0a800;
-		transform: translateY(-1px); /* Petit effet de relief */
-	}
+    button:hover {
+        background-color: #e0a800;
+        transform: translateY(-1px);
+    }
