@@ -1,0 +1,48 @@
+﻿    <div class="navbar-container">
+    <div class="navbar-brand-section">
+        <a class="navbar-brand" href="">
+            <div class="wineLogo">
+                <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+            </div>
+            <span>VINO</span>
+        </a>
+    </div>
+
+    <input type="checkbox" title="Navigation menu" class="navbar-toggler" id="navToggle" />
+
+    <div class="nav-menu">
+        <nav class="navbar-nav">
+            <div class="nav-item">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                    <MudIcon Icon="@Icons.Material.Filled.Home" />
+                    <span>Accueil</span>
+                </NavLink>
+            </div>
+
+            <div class="nav-item">
+                <NavLink class="nav-link" href="register">
+                    <MudIcon Icon="@Icons.Material.Filled.PersonAdd" />
+                    <span>Inscription</span>
+                </NavLink>
+            </div>
+
+            <div class="nav-item">
+                <NavLink class="nav-link" href="login">
+                    <MudIcon Icon="@Icons.Material.Filled.Login" />
+                    <span>Connexion</span>
+                </NavLink>
+            </div>
+        </nav>
+    </div>
+</div>
+
+@code {
+    private void CloseMenu()
+    {
+        var element = JSRuntime.InvokeVoidAsync("document.querySelector", ".navbar-toggler").ConfigureAwait(false);
+    }
+
+    [Inject]
+    private IJSRuntime JSRuntime { get; set; } = null!;
+}
+
