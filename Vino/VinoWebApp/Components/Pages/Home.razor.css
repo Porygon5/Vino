@@ -44,6 +44,12 @@
         background-color: #3a3a3a;
     }
 
+.wine-card-link {
+    text-decoration: none; /* Enlève le soulignement */
+    color: inherit; /* Garde la couleur blanche du texte */
+    display: block; /* Important pour envelopper correctement la carte */
+}
+
 /* PLACEHOLDER IMAGE */
 .card-image-placeholder {
     width: 100%;

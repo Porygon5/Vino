@@ -6,20 +6,23 @@
     <h2 class="section-title">NOUVEAUX VINS</h2>
 
     <div class="wine-grid">
-        @* Modification : On génère exactement 6 cartes (2 rangées de 3) *@
-        @for (int i = 0; i < 6; i++)
+        @* On utilise un index commençant à 1 pour avoir des IDs cohérents (1 à 6) *@
+        @for (int i = 1; i <= 6; i++)
         {
-            <div class="wine-card">
-                <div class="card-image-placeholder">
-                    <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
-                </div>
+            @* AJOUT DU LIEN ICI *@
+            <a href="product/@i" class="wine-card-link">
+                <div class="wine-card">
+                    <div class="card-image-placeholder">
+                        <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
+                    </div>
 
-                <div class="card-info">
-                    <div class="wine-label">Libellé</div>
-                    <div class="wine-maison">Maison</div>
-                    <div class="wine-price">Prix</div>
+                    <div class="card-info">
+                        <div class="wine-label">Libellé @i</div>
+                        <div class="wine-maison">Maison</div>
+                        <div class="wine-price">150€</div>
+                    </div>
                 </div>
-            </div>
+            </a>
         }
     </div>
 </div>
