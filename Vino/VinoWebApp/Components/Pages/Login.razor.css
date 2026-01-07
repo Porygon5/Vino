@@ -1,0 +1,143 @@
+﻿/* Components/Pages/Login.razor.css */
+
+.login-wrapper {
+    background-color: #262626;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1; /* Important pour remplir la hauteur */
+    width: 100%;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+}
+
+/* --- EN-TÊTE & LOGO (Identique à Register) --- */
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 48px;
+}
+
+.wineLogo {
+    font-size: 150%;
+    color: #FFC107;
+}
+
+h1 {
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b0b0b0; /* Repris exactement de Register */
+}
+
+/* --- FORMULAIRE --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Était 20px, remis à 15px comme Register */
+}
+
+input {
+    padding: 14px 15px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box; /* Ajouté pour éviter le débordement avec le padding */
+    transition: border-color 0.3s;
+}
+
+    input:focus {
+        border-color: #ffc107;
+    }
+
+::placeholder {
+    color: #a0a0a0;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* --- CHECKBOX (Identique à Register) --- */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 5px;
+    color: #ccc;
+}
+
+    .checkbox-container input {
+        margin-right: 10px;
+        width: auto;
+        cursor: pointer;
+    }
+
+    .checkbox-container label {
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+        .checkbox-container label:hover {
+            text-decoration: underline;
+            color: #ffc107;
+        }
+
+/* --- BOUTON (Identique à Register) --- */
+button {
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+    button:hover {
+        background-color: #e0a800;
+        transform: translateY(-1px);
+    }
+
+/* --- LIEN PIED DE PAGE (Spécifique Login) --- */
+.footer-link {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 15px;
+    color: #ccc;
+}
+
+    .footer-link a {
+        color: #ffffff;
+        text-decoration: underline;
+        font-weight: bold;
+        margin-left: 5px;
+    }
+
+        .footer-link a:hover {
+            color: #ffc107;
+        }

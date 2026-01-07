@@ -1,0 +1,104 @@
+﻿@page "/orders"
+@* C'est cette ligne qui active les clics *@
+@rendermode InteractiveServer
+
+<PageTitle>Historique des commandes - Vino</PageTitle>
+
+<div class="orders-wrapper">
+    <h2 class="page-title">HISTORIQUE DES COMMANDES</h2>
+
+    <div class="orders-list">
+        @foreach (var order in myOrders)
+        {
+            @* On crée une variable locale pour éviter les bugs de boucle *@
+            var currentOrder = order;
+
+            <div class="order-card">
+                <div class="order-header" @onclick="() => ToggleOrder(currentOrder)">
+
+                    <div class="header-info-group">
+                        <span class="info-label">Commande effectuée le :</span>
+                        <span class="info-value">@currentOrder.Date</span>
+                    </div>
+
+                    <div class="header-info-group">
+                        <span class="info-label">Total :</span>
+                        <span class="info-value">@currentOrder.Total</span>
+                    </div>
+
+                    <div class="header-info-group">
+                        <span class="info-label">Référence :</span>
+                        <span class="info-value">@currentOrder.Reference</span>
+                    </div>
+
+                    <div class="expand-icon">
+                        <MudIcon Icon="@(currentOrder.IsExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" />
+                    </div>
+                </div>
+
+                @if (currentOrder.IsExpanded)
+                {
+                    <div class="order-body">
+                        @foreach (var item in currentOrder.Items)
+                        {
+                            <div class="order-item">
+                                <div class="item-image-placeholder">
+                                    <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
+                                </div>
+
+                                <div class="item-details">
+                                    <div class="item-label">@item.Label</div>
+                                    <div class="item-maison">@item.Maison</div>
+
+                                    <div class="item-qty-badge">
+                                        <span>Quantité : </span>
+                                        <span class="qty-pill">@item.Quantity</span>
+                                    </div>
+                                </div>
+
+                                <div class="item-price">Prix : @item.Price</div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    class OrderItem
+    {
+        public string Label { get; set; } = "Libellé";
+        public string Maison { get; set; } = "Maison";
+        public int Quantity { get; set; } = 2;
+        public string Price { get; set; } = "300€";
+    }
+
+    class Order
+    {
+        public string Date { get; set; } = "15/05/2025";
+        public string Total { get; set; } = "350€";
+        public string Reference { get; set; } = "REF-15052025XC";
+        public bool IsExpanded { get; set; } = false;
+        public List<OrderItem> Items { get; set; } = new();
+    }
+
+    List<Order> myOrders = new List<Order>();
+
+    protected override void OnInitialized()
+    {
+        var itemsList = new List<OrderItem> { new OrderItem(), new OrderItem() };
+        // Une ouverte, une fermée pour tester
+        myOrders.Add(new Order { IsExpanded = true, Items = itemsList });
+        myOrders.Add(new Order { IsExpanded = false, Items = itemsList });
+    }
+
+    void ToggleOrder(Order order)
+    {
+        // La logique est bien ici !
+        order.IsExpanded = !order.IsExpanded;
+        // On force Blazor à redessiner la page
+        StateHasChanged();
+    }
+}

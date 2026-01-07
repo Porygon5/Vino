@@ -4,6 +4,32 @@
 @inject HttpClientService HttpService
 @inject NavigationManager Navigation
 
+<PageTitle>Accueil - Vino</PageTitle>
+
+<div class="home-container">
+    <h2 class="section-title">NOUVEAUX VINS</h2>
+
+    <div class="wine-grid">
+        @* On utilise un index commençant à 1 pour avoir des IDs cohérents (1 à 6) *@
+        @for (int i = 1; i <= 6; i++)
+        {
+            @* AJOUT DU LIEN ICI *@
+            <a href="product/@i" class="wine-card-link">
+                <div class="wine-card">
+                    <div class="card-image-placeholder">
+                        <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
+                    </div>
+
+                    <div class="card-info">
+                        <div class="wine-label">Libellé @i</div>
+                        <div class="wine-maison">Maison</div>
+                        <div class="wine-price">150€</div>
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+</div>
 <div class="container-fluid mt-5">
     <div class="row mb-4">
         <div class="col-12">
