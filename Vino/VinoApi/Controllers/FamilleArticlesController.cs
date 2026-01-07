@@ -15,7 +15,6 @@ namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class FamilleArticlesController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -48,8 +47,10 @@ namespace VinoApi.Controllers
             return familleArticle;
         }
 
+
         // PUT: api/FamilleArticles/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutFamilleArticle(int id, FamilleArticleDto familleArticle)
         {
@@ -89,6 +90,7 @@ namespace VinoApi.Controllers
 
         // POST: api/FamilleArticles
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<FamilleArticleDto>> PostFamilleArticle(FamilleArticleDto familleArticle)
         {
@@ -102,6 +104,7 @@ namespace VinoApi.Controllers
 
         // DELETE: api/FamilleArticles/5
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<IActionResult> DeleteFamilleArticle(int id)
         {
             var familleArticle = await _context.FamillesArticles.FindAsync(id);

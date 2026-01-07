@@ -15,7 +15,6 @@ namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class FournisseursController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -51,6 +50,7 @@ namespace VinoApi.Controllers
 
         // PUT: api/Fournisseurs/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutFournisseur(int id, FournisseurDto fournisseur)
         {
@@ -90,6 +90,7 @@ namespace VinoApi.Controllers
 
         // POST: api/Fournisseurs
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<FournisseurDto>> PostFournisseur(FournisseurDto fournisseur)
         {
@@ -102,6 +103,7 @@ namespace VinoApi.Controllers
         }
 
         // DELETE: api/Fournisseurs/5
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFournisseur(int id)
         {
