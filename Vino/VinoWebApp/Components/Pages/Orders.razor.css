@@ -1,0 +1,193 @@
+﻿/* Components/Pages/Orders.razor.css */
+
+.orders-wrapper {
+    background-color: #262626;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    /* Ces marges créent l'espace sur les côtés (comme sur la capture) */
+    padding: 2rem 4rem;
+    flex: 1;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* ON ENLÈVE : align-items: center; pour que ça reste aligné à gauche */
+}
+
+.page-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: #e0e0e0;
+    letter-spacing: 0.5px;
+    text-align: left;
+    /* ON ENLÈVE : max-width */
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* On force la largeur à 100% du conteneur parent (moins les paddings) */
+    width: 100%;
+    /* ON ENLÈVE : max-width pour que ça prenne toute la largeur */
+}
+
+/* --- CARTE COMMANDE --- */
+.order-card {
+    background-color: #333333;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* EN-TÊTE */
+.order-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+    .order-header:hover {
+        background-color: #3a3a3a;
+    }
+
+.header-info-group {
+    display: flex;
+    gap: 5px;
+    font-size: 0.95rem;
+}
+
+.info-label {
+    color: #e0e0e0;
+}
+
+.info-value {
+    color: white;
+    font-weight: bold;
+}
+
+.expand-icon {
+    color: #ccc;
+    display: flex;
+    align-items: center;
+}
+
+/* CORPS */
+.order-body {
+    background-color: #383838;
+    padding: 0 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 1px solid #444;
+}
+
+/* ARTICLE */
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 20px;
+}
+
+    .order-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+/* Image */
+.item-image-placeholder {
+    width: 80px;
+    height: 60px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+::deep .placeholder-icon {
+    font-size: 2rem;
+    color: #ccc;
+}
+
+/* Détails */
+.item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-label {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+
+.item-maison {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: bold;
+}
+
+.item-qty-badge {
+    font-size: 0.9rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.qty-pill {
+    background-color: white;
+    color: black;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Prix */
+.item-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .orders-wrapper {
+        padding: 1rem; /* Réduit les marges sur mobile */
+    }
+
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+    }
+
+    .expand-icon {
+        position: absolute;
+        right: 0;
+        top: 20px;
+    }
+
+    .order-item {
+        flex-wrap: wrap;
+    }
+
+    .item-price {
+        margin-left: auto;
+    }
+}

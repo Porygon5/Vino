@@ -1,0 +1,35 @@
+﻿@page "/login"
+
+<PageTitle>Connexion - Vino</PageTitle>
+
+<div class="login-wrapper">
+
+    <div class="login-container">
+        <div class="header">
+            <div class="logo">
+                <div class="wineLogo">
+                    <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+                </div>
+                <span>VINO</span>
+            </div>
+            <h1>S'IDENTIFIER</h1>
+        </div>
+
+        <form method="post">
+            <input type="email" class="full-width" placeholder="E-mail*" required />
+            <input type="password" class="full-width" placeholder="Mot de passe*" required />
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="rememberMe" />
+                <label for="rememberMe">Rester connecté</label>
+            </div>
+
+            <button type="submit">Continuer</button>
+
+            <div class="footer-link">
+                <span>Première connexion ?</span>
+                <a href="register">Créer un compte</a>
+            </div>
+        </form>
+    </div>
+</div>

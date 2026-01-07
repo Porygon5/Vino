@@ -1,14 +1,22 @@
+/* Components/Layout/NavMenu.razor.css */
+
 .navbar-container {
     display: flex;
     align-items: center;
-    height: 3.5rem;
-    padding: 0 1rem;
+    justify-content: space-between;
+    height: 4rem;
+    padding: 0 2rem;
+    background-color: #222;
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.navbar-brand-section {
+/* --- SECTION GAUCHE --- */
+.navbar-left {
     display: flex;
     align-items: center;
-    margin-right: auto;
+    gap: 3rem;
 }
 
 .navbar-brand {
@@ -23,127 +31,148 @@
 }
 
 .wineLogo {
-    font-size: 250%;
+    font-size: 200%;
     color: #FFC107;
-}
-
-    .navbar-brand:hover {
-        color: #ffc107;
-    }
-
-.brand-icon {
-    font-size: 1.75rem;
-}
-
-.navbar-toggler {
-    appearance: none;
-    cursor: pointer;
-    width: 2.5rem;
-    height: 2.5rem;
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center;
-    background-size: 1.5rem;
-    display: none;
-}
-
-    .navbar-toggler:checked {
-        background-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .navbar-toggler:checked ~ .nav-menu {
-        display: flex;
-    }
-
-.nav-menu {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
 }
 
-.navbar-nav {
+/* Lien "Vins" */
+.nav-item-link {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+    .nav-item-link:hover {
+        color: #FFC107 !important;
+    }
+
+/* --- SECTION DROITE --- */
+.navbar-right-section {
     display: flex;
-    gap: 0.5rem;
-    flex-direction: row;
     align-items: center;
+    gap: 2rem;
 }
 
-.nav-item {
-    margin: 0;
-    padding: 0;
+/* Barre de recherche */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #e6e6e6;
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    width: 300px;
 }
 
-    .nav-item ::deep .nav-link {
-        color: #d7d7d7;
-        background: none;
+    .search-bar input {
         border: none;
-        border-radius: 4px;
-        padding: 0.5rem 1rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        white-space: nowrap;
-        text-decoration: none;
-        transition: all 0.3s ease;
+        background: transparent;
+        outline: none;
+        width: 100%;
+        color: #333;
+        font-size: 0.9rem;
     }
 
-        .nav-item ::deep .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: white;
+        .search-bar input::placeholder {
+            color: #666;
         }
 
-    .nav-item ::deep a.active {
-        background-color: rgba(255, 255, 255, 0.2);
-        color: #ffc107;
-        font-weight: 500;
-    }
-
-/* Responsive - Mobile */
-@media (max-width: 640px) {
-    .navbar-container {
-        flex-wrap: wrap;
-    }
-
-    .navbar-toggler {
-        display: block;
-        order: -1;
-    }
-
-    .nav-menu {
-        width: 100%;
-        display: none;
-        flex-direction: column;
-        gap: 0;
-        order: 3;
-    }
-
-    .navbar-nav {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .nav-item {
-        width: 100%;
-    }
-
-        .nav-item ::deep .nav-link {
-            padding: 0.75rem 1rem;
-            border-radius: 0;
-            width: 100%;
-        }
+/* Icônes de base */
+.action-icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
 }
 
-/* Desktop */
-@media (min-width: 641px) {
-    .navbar-container {
-        height: 3.5rem;
-    }
-
-    .nav-menu {
-        display: flex !important;
-    }
-
-    .navbar-toggler {
-        display: none;
-    }
+.icon-btn {
+    color: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s;
 }
+
+    .icon-btn:hover {
+        color: #FFC107 !important;
+        transform: scale(1.1);
+    }
+
+::deep .mud-icon-root {
+    font-size: 1.6rem;
+}
+
+/* --- MENUS DÉROULANTS (PROFIL & PANIER) --- */
+
+/* On cible les deux menus ici */
+.profile-menu, .cart-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Le contenu du menu */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #333;
+    min-width: 200px; /* Un peu moins large que 220px pour le panier */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    z-index: 1000;
+    padding: 5px 0;
+    overflow: visible;
+    margin-top: 10px;
+}
+
+/* Afficher le menu au survol (pour l'un OU l'autre) */
+.profile-menu:hover .dropdown-content,
+.cart-menu:hover .dropdown-content {
+    display: block;
+}
+
+/* Le Pont Invisible */
+.dropdown-content::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+}
+
+/* La petite flèche décorative */
+.dropdown-content::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: 15px; /* Aligné sous l'icône */
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 5px solid #333;
+}
+
+/* Liens dans les menus */
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    text-align: left;
+    transition: background-color 0.2s;
+    white-space: nowrap; /* Empêche le texte de se casser */
+}
+
+    .dropdown-content a:hover {
+        background-color: #444;
+        color: #FFC107;
+    }
