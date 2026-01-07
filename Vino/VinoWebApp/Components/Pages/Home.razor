@@ -1,7 +1,25 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Accueil - Vino</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="home-container">
+    <h2 class="section-title">NOUVEAUX VINS</h2>
 
-Welcome to your new app.
+    <div class="wine-grid">
+        @* Modification : On génère exactement 6 cartes (2 rangées de 3) *@
+        @for (int i = 0; i < 6; i++)
+        {
+            <div class="wine-card">
+                <div class="card-image-placeholder">
+                    <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
+                </div>
+
+                <div class="card-info">
+                    <div class="wine-label">Libellé</div>
+                    <div class="wine-maison">Maison</div>
+                    <div class="wine-price">Prix</div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

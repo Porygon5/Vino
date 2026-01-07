@@ -1,0 +1,94 @@
+﻿/* Components/Pages/Home.razor.css */
+
+.home-container {
+    padding: 2rem;
+    color: white;
+    background-color: #262626;
+    width: 100%;
+    flex: 1;
+    min-height: 100%;
+}
+
+/* TITRE */
+.section-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: #e0e0e0;
+    letter-spacing: 0.5px;
+}
+
+/* GRILLE (Modifiée pour 3 colonnes strictes) */
+.wine-grid {
+    display: grid;
+    /* Force 3 colonnes de largeur égale */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* CARTE INDIVIDUELLE */
+.wine-card {
+    background-color: #333333;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.2s, background-color 0.2s;
+    cursor: pointer;
+}
+
+    .wine-card:hover {
+        transform: translateY(-5px);
+        background-color: #3a3a3a;
+    }
+
+/* PLACEHOLDER IMAGE */
+.card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-color: transparent;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+::deep .placeholder-icon {
+    font-size: 4rem;
+    color: #eee;
+}
+
+/* TEXTES */
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wine-label {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+
+.wine-maison {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: bold;
+}
+
+.wine-price {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: bold;
+}
+
+/* Petit ajustement Responsive : passe en 1 colonne sur mobile */
+@media (max-width: 768px) {
+    .wine-grid {
+        grid-template-columns: 1fr;
+    }
+}
