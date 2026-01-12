@@ -1,8 +1,10 @@
 ﻿@page "/login"
 @rendermode InteractiveServer
 @using VinoWebApp.Services
+@using Microsoft.AspNetCore.Components.Authorization
 @inject AuthService AuthService
 @inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
 
 <title>Connexion - Vino</title>
 
@@ -69,6 +71,16 @@
     private bool RememberMe { get; set; }
     private string? ErrorMessage { get; set; }
     private bool IsLoading { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Rediriger si déjà connecté
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        if (authState.User.Identity?.IsAuthenticated ?? false)
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
 
     private async Task HandleLogin()
     {
