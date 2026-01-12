@@ -6,73 +6,74 @@
 
 <PageTitle>Mon Panier - Vino</PageTitle>
 
-<div class="cart-wrapper">
-    <h2 class="page-title">PANIER</h2>
+<AuthorizeView>
+    <Authorized>
+        <div class="cart-wrapper">
+            <h2 class="page-title">PANIER</h2>
 
-    <div class="cart-layout">
+            <div class="cart-layout">
 
-        <div class="cart-items-list">
-            @for (int i = 0; i < 4; i++)
-            {
-                <div class="cart-item-card">
-                    <div class="item-image-placeholder">
-                        <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
-                    </div>
+                <div class="cart-items-list">
+                    @for (int i = 0; i < 4; i++)
+                    {
+                        <div class="cart-item-card">
+                            <div class="item-image-placeholder">
+                                <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
+                            </div>
 
-                    <div class="item-details">
-                        <div class="item-label">Libellé</div>
-                        <div class="item-maison">Maison</div>
-                        <div class="item-qty-row">
-                            <span>Quantité : </span>
-                            <input type="number" value="2" class="qty-input-small" />
+                            <div class="item-details">
+                                <div class="item-label">Libellé</div>
+                                <div class="item-maison">Maison</div>
+                                <div class="item-qty-row">
+                                    <span>Quantité : </span>
+                                    <input type="number" value="2" class="qty-input-small" />
+                                </div>
+                            </div>
+
+                            <div class="item-actions">
+                                <div class="item-price">Prix : 300€</div>
+                                <button class="btn-delete">
+                                    <MudIcon Icon="@Icons.Material.Filled.DeleteOutline" />
+                                </button>
+                            </div>
                         </div>
+                    }
+                </div>
+
+                <div class="cart-summary-card">
+                    <div class="total-price">TOTAL : 1200€</div>
+
+                    <div class="shipping-form">
+                        <label>Adresse de livraison :</label>
+                        <input type="text" placeholder="Adresse*" required />
+
+                        <div class="form-row-half">
+                            <input type="text" placeholder="Code postal*" required />
+                            <input type="text" placeholder="Ville*" required />
+                        </div>
+
+                        <input type="text" placeholder="Téléphone*" required />
+
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="saveInfo" />
+                            <label for="saveInfo">Sauvegarder pour mes futures commandes</label>
+                        </div>
+
+                        <button class="btn-checkout">VALIDER LA COMMANDE</button>
                     </div>
-
-                    <div class="item-actions">
-                        <div class="item-price">Prix : 300€</div>
-                        <button class="btn-delete">
-                            <MudIcon Icon="@Icons.Material.Filled.DeleteOutline" />
-                        </button>
-                    </div>
-                </div>
-            }
-        </div>
-
-        <div class="cart-summary-card">
-            <div class="total-price">TOTAL : 1200€</div>
-
-            <div class="shipping-form">
-                <label>Adresse de livraison :</label>
-                <input type="text" placeholder="Adresse*" required />
-
-                <div class="form-row-half">
-                    <input type="text" placeholder="Code postal*" required />
-                    <input type="text" placeholder="Ville*" required />
                 </div>
 
-                <input type="text" placeholder="Téléphone*" required />
-
-                <div class="checkbox-container">
-                    <input type="checkbox" id="saveInfo" />
-                    <label for="saveInfo">Sauvegarder pour mes futures commandes</label>
-                </div>
-
-                <button class="btn-checkout">VALIDER LA COMMANDE</button>
             </div>
         </div>
-
-    </div>
-</div>
+    </Authorized>
+    <NotAuthorized>
+        <RedirectToLogin />
+    </NotAuthorized>
+</AuthorizeView>
 
 @code {
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
-
-        if (!user.Identity?.IsAuthenticated ?? true)
-        {
-            Navigation.NavigateTo("/login", forceLoad: true);
-        }
+       
     }
 }

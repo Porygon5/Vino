@@ -55,7 +55,7 @@ namespace VinoWebApp.Services
                 }
 
                 // 6. Enregistrer le token dans le AuthenticationStateProvider
-                _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token);
+                await _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token);
 
                 // 7. Retourner le succès
                 return new LoginResult
@@ -75,9 +75,9 @@ namespace VinoWebApp.Services
         }
 
         // Déconnecte l'utilisateur
-        public void Logout()
+        public async Task Logout()
         {
-            _authStateProvider.MarkUserAsLoggedOut();
+            await _authStateProvider.MarkUserAsLoggedOut();
         }
     }
 

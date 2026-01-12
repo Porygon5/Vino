@@ -7,67 +7,74 @@
 
 <PageTitle>Historique des commandes - Vino</PageTitle>
 
-<div class="orders-wrapper">
-    <h2 class="page-title">HISTORIQUE DES COMMANDES</h2>
+<AuthorizeView>
+    <Authorized>
+        <div class="orders-wrapper">
+            <h2 class="page-title">HISTORIQUE DES COMMANDES</h2>
 
-    <div class="orders-list">
-        @foreach (var order in myOrders)
-        {
-            @* On crée une variable locale pour éviter les bugs de boucle *@
-            var currentOrder = order;
-
-            <div class="order-card">
-                <div class="order-header" @onclick="() => ToggleOrder(currentOrder)">
-
-                    <div class="header-info-group">
-                        <span class="info-label">Commande effectuée le :</span>
-                        <span class="info-value">@currentOrder.Date</span>
-                    </div>
-
-                    <div class="header-info-group">
-                        <span class="info-label">Total :</span>
-                        <span class="info-value">@currentOrder.Total</span>
-                    </div>
-
-                    <div class="header-info-group">
-                        <span class="info-label">Référence :</span>
-                        <span class="info-value">@currentOrder.Reference</span>
-                    </div>
-
-                    <div class="expand-icon">
-                        <MudIcon Icon="@(currentOrder.IsExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" />
-                    </div>
-                </div>
-
-                @if (currentOrder.IsExpanded)
+            <div class="orders-list">
+                @foreach (var order in myOrders)
                 {
-                    <div class="order-body">
-                        @foreach (var item in currentOrder.Items)
+                    @* On crée une variable locale pour éviter les bugs de boucle *@
+                    var currentOrder = order;
+
+                    <div class="order-card">
+                        <div class="order-header" @onclick="() => ToggleOrder(currentOrder)">
+
+                            <div class="header-info-group">
+                                <span class="info-label">Commande effectuée le :</span>
+                                <span class="info-value">@currentOrder.Date</span>
+                            </div>
+
+                            <div class="header-info-group">
+                                <span class="info-label">Total :</span>
+                                <span class="info-value">@currentOrder.Total</span>
+                            </div>
+
+                            <div class="header-info-group">
+                                <span class="info-label">Référence :</span>
+                                <span class="info-value">@currentOrder.Reference</span>
+                            </div>
+
+                            <div class="expand-icon">
+                                <MudIcon Icon="@(currentOrder.IsExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" />
+                            </div>
+                        </div>
+
+                        @if (currentOrder.IsExpanded)
                         {
-                            <div class="order-item">
-                                <div class="item-image-placeholder">
-                                    <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
-                                </div>
+                            <div class="order-body">
+                                @foreach (var item in currentOrder.Items)
+                                {
+                                    <div class="order-item">
+                                        <div class="item-image-placeholder">
+                                            <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
+                                        </div>
 
-                                <div class="item-details">
-                                    <div class="item-label">@item.Label</div>
-                                    <div class="item-maison">@item.Maison</div>
+                                        <div class="item-details">
+                                            <div class="item-label">@item.Label</div>
+                                            <div class="item-maison">@item.Maison</div>
 
-                                    <div class="item-qty-badge">
-                                        <span>Quantité : </span>
-                                        <span class="qty-pill">@item.Quantity</span>
+                                            <div class="item-qty-badge">
+                                                <span>Quantité : </span>
+                                                <span class="qty-pill">@item.Quantity</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="item-price">Prix : @item.Price</div>
                                     </div>
-                                </div>
-
-                                <div class="item-price">Prix : @item.Price</div>
+                                }
                             </div>
                         }
                     </div>
                 }
             </div>
-        }
-    </div>
-</div>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <RedirectToLogin />
+    </NotAuthorized>
+</AuthorizeView>
 
 @code {
     class OrderItem
@@ -89,18 +96,8 @@
 
     List<Order> myOrders = new List<Order>();
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        // Vérifier l'authentification
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
-
-        if (!user.Identity?.IsAuthenticated ?? true)
-        {
-            Navigation.NavigateTo("/login", forceLoad: true);
-            return;
-        }
-
         // Charger les commandes
         var itemsList = new List<OrderItem> { new OrderItem(), new OrderItem() };
         myOrders.Add(new Order { IsExpanded = true, Items = itemsList });
