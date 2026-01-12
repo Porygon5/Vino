@@ -13,7 +13,7 @@ namespace VinoModel.Migrations
 {
     [DbContext(typeof(VinoContext))]
     [Migration("20251218134830_change bool name inventaire")]
-    partial class changeboolnameinventaire
+    partial class Changeboolnameinventaire
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

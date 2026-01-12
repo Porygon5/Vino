@@ -41,7 +41,7 @@ h1 {
     font-size: 16px;
     font-weight: normal;
     text-transform: uppercase;
-    letter-spacing: 1px;    
+    letter-spacing: 1px;
     color: #b0b0b0;
 }
 
@@ -63,9 +63,9 @@ input {
     transition: border-color 0.3s;
 }
 
-    input:focus {
-        border-color: #ffc107;
-    }
+input:focus {
+    border-color: #ffc107;
+}
 
 ::placeholder {
     color: #a0a0a0;
@@ -76,9 +76,9 @@ input {
     gap: 15px;
 }
 
-    .form-row input {
-        width: 100%;
-    }
+.form-row input {
+    width: 100%;
+}
 
 .zip-city input:first-child {
     flex: 0.4;
@@ -101,21 +101,21 @@ input {
     color: #ccc;
 }
 
-    .checkbox-container input {
-        margin-right: 10px;
-        width: auto;
-        cursor: pointer;
-    }
+.checkbox-container input {
+    margin-right: 10px;
+    width: auto;
+    cursor: pointer;
+}
 
-    .checkbox-container label {
-        cursor: pointer;
-        text-decoration: none;
-    }
+.checkbox-container label {
+    cursor: pointer;
+    text-decoration: none;
+}
 
-        .checkbox-container label:hover {
-            text-decoration: underline;
-            color: #ffc107;
-        }
+.checkbox-container label:hover {
+    text-decoration: underline;
+    color: #ffc107;
+}
 
 /* --- BOUTON --- */
 button {
@@ -133,7 +133,33 @@ button {
     transition: all 0.3s ease;
 }
 
-    button:hover {
-        background-color: #e0a800;
-        transform: translateY(-1px);
-    }
+button:hover {
+    background-color: #e0a800;
+    transform: translateY(-1px);
+}
+
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #f5c6cb;
+    font-size: 0.9rem;
+}
+
+.footer-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+}
+
+.footer-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.footer-link a:hover {
+    text-decoration: underline;
+}

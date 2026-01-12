@@ -79,6 +79,65 @@ namespace VinoWebApp.Services
         {
             await _authStateProvider.MarkUserAsLoggedOut();
         }
+
+        public async Task<LoginResult> RegisterAsync(
+            string nom,
+            string prenom,
+            string email,
+            string password,
+            string? adresse = null,
+            string? codePostal = null,
+            string? ville = null,
+            string? telephone = null)
+        {
+            try
+            {
+                var registerRequest = new RegisterRequestDto
+                {
+                    Nom = nom,
+                    Prenom = prenom,
+                    Email = email,
+                    MotDePasse = password,
+                    Adresse = adresse,
+                    CodePostal = codePostal,
+                    Ville = ville,
+                    Telephone = telephone
+                };
+
+                var apiUrl = _configuration["ApiSettings:BaseUrl"] ?? "https://localhost:56498";
+                var response = await _httpClient.PostAsJsonAsync($"{apiUrl}/api/Auth/register", registerRequest);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    return new LoginResult { Success = false, ErrorMessage = errorContent };
+                }
+
+                var loginResponse = await response.Content.ReadFromJsonAsync<LoginResponseDto>();
+
+                if (loginResponse == null || string.IsNullOrEmpty(loginResponse.Token))
+                {
+                    return new LoginResult { Success = false, ErrorMessage = "Erreur lors de la création du compte." };
+                }
+
+                // Connecter automatiquement l'utilisateur
+                await _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token);
+
+                return new LoginResult
+                {
+                    Success = true,
+                    User = loginResponse
+                };
+            }
+            catch (Exception ex)
+            {
+                return new LoginResult
+                {
+                    Success = false,
+                    ErrorMessage = $"Erreur : {ex.Message}"
+                };
+            }
+        }
     }
 
     // Résultat du login
