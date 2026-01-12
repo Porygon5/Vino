@@ -1,4 +1,7 @@
 ﻿@page "/orders"
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NavigationManager Navigation
 @* C'est cette ligne qui active les clics *@
 @rendermode InteractiveServer
 
@@ -86,10 +89,20 @@
 
     List<Order> myOrders = new List<Order>();
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
+        // Vérifier l'authentification
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        if (!user.Identity?.IsAuthenticated ?? true)
+        {
+            Navigation.NavigateTo("/login", forceLoad: true);
+            return;
+        }
+
+        // Charger les commandes
         var itemsList = new List<OrderItem> { new OrderItem(), new OrderItem() };
-        // Une ouverte, une fermée pour tester
         myOrders.Add(new Order { IsExpanded = true, Items = itemsList });
         myOrders.Add(new Order { IsExpanded = false, Items = itemsList });
     }

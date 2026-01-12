@@ -1,5 +1,7 @@
 using VinoWebApp.Components;
 using MudBlazor.Services;
+using VinoWebApp.Services;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace VinoWebApp
 {
@@ -14,6 +16,21 @@ namespace VinoWebApp
                 .AddInteractiveServerComponents();
 
             builder.Services.AddMudServices();
+
+            // 1. On active l'authentification Blazor.
+            builder.Services.AddAuthorizationCore();
+            builder.Services.AddCascadingAuthenticationState();
+
+            // 2. On enregistre le AuthenticationStateProvider personnalisé.
+            builder.Services.AddScoped<CustomAuthenticationStateProvider>();
+            builder.Services.AddScoped<AuthenticationStateProvider>(provider =>
+            provider.GetRequiredService<CustomAuthenticationStateProvider>());
+
+            // 3. On enregistre le HttpClient authentifié.
+            builder.Services.AddScoped<AuthService>();
+
+            // 4. On configure HttpClient pour les appels API.
+            builder.Services.AddScoped<HttpClient>();
 
             var app = builder.Build();
 

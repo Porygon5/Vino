@@ -8,7 +8,13 @@
 
   <ItemGroup>
     <PackageReference Include="Blazicons.MaterialDesignIcons" Version="2.2.26" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="8.0.22" />
     <PackageReference Include="MudBlazor" Version="8.15.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.15.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VinoTransverse\VinoTransverse.csproj" />
   </ItemGroup>
 
 </Project>
