@@ -1,7 +1,5 @@
 ﻿@page "/cart"
 @using Microsoft.AspNetCore.Components.Authorization
-@inject AuthenticationStateProvider AuthStateProvider
-@inject NavigationManager Navigation
 @rendermode InteractiveServer
 
 <PageTitle>Mon Panier - Vino</PageTitle>
@@ -70,10 +68,3 @@
         <RedirectToLogin />
     </NotAuthorized>
 </AuthorizeView>
-
-@code {
-    protected override void OnInitialized()
-    {
-       
-    }
-}
