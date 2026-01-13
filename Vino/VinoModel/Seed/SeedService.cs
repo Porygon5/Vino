@@ -87,6 +87,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 50,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/chateau_margaux_2015.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rouge").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Tariquet").Id
                     },
@@ -107,6 +108,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 30,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/chateau_haut_brion_2018.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rouge").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Tariquet").Id
                     },
@@ -127,6 +129,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 10,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/chateau_petrus_2017.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rouge").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Vignoble Fontant").Id
                     },
@@ -148,6 +151,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 40,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/chablis_grand_cru_2020.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Blanc").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Pelleheaut").Id
                     },
@@ -168,6 +172,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 25,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/meursault_charmes_2019.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Blanc").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Pelleheaut").Id
                     },
@@ -189,6 +194,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 60,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/rose_de_provence_2022.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rosé").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Joy").Id
                     },
@@ -209,6 +215,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 30,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/bandol_rose_2023.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Rosé").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Joy").Id
                     },
@@ -230,6 +237,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 15,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/champagne_dom_perignon_2015.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Effervescent").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Uby").Id
                     },
@@ -250,6 +258,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 12,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/champagne_krug_grande_cuvee_2018.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Effervescent").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Uby").Id
                     },
@@ -271,6 +280,7 @@ namespace VinoModel.Seed
                         QuantiteReservee = 0,
                         SeuilMinimum = 12,
                         ReaproAuto = true,
+                        ImageUrl = "/images/articles/chateau_d_yquem_2019.png",
                         FamilleArticleId = context.FamillesArticles.First(f => f.Libelle == "Doux").Id,
                         FournisseurId = context.Fournisseurs.First(f => f.Nom == "Domaine de Tariquet").Id
                     }
