@@ -1,7 +1,6 @@
 using VinoWebApp.Components;
 using VinoWebApp.Services;
 using MudBlazor.Services;
-using VinoWebApp.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 
 namespace VinoWebApp
@@ -17,6 +16,10 @@ namespace VinoWebApp
                 .AddInteractiveServerComponents();
 
             builder.Services.AddMudServices();
+
+            // Services d'authentification (ancien système - pour compatibilité)
+            builder.Services.AddSingleton<AuthenticationService>();
+            builder.Services.AddScoped<HttpClientService>();
 
             // 1. On active l'authentification Blazor.
             builder.Services.AddAuthorizationCore();
