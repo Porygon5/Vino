@@ -130,5 +130,33 @@ namespace VinoApi.Controllers
         {
             return _context.Articles.Any(e => e.Id == id);
         }
+
+        [HttpGet("search")]
+        [AllowAnonymous] // Permet la recherche sans authentification
+        public async Task<ActionResult<IEnumerable<ArticleSearchResultDto>>> SearchArticles([FromQuery] string query, [FromQuery] int limit = 5)
+        {
+            if (string.IsNullOrWhiteSpace(query) || query.Length < 3)
+                return BadRequest("Query must be at least 3 characters");
+
+            var articles = await _context.Articles
+                .Include(a => a.FamilleArticle)
+                .Where(a => EF.Functions.ILike(a.Libelle, $"%{query}%") || EF.Functions.ILike(a.Reference, $"%{query}%"))
+                .OrderByDescending(a => EF.Functions.ILike(a.Libelle, $"{query}%")) // Priorité aux résultats qui commencent par la requête
+                .ThenBy(a => a.Libelle)
+                .Take(limit)
+                .Select(a => new ArticleSearchResultDto
+                {
+                    Id = a.Id,
+                    Reference = a.Reference,
+                    Libelle = a.Libelle,
+                    PrixUnitaireClient = a.PrixUnitaireClient,
+                    QuantiteActuelle = a.QuantiteActuelle,
+                    FamilleLibelle = a.FamilleArticle!.Libelle,
+                    ImageUrl = a.ImageUrl
+                })
+                .ToListAsync();
+
+            return Ok(articles);
+        }
     }
 }

@@ -56,6 +56,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseStaticFiles(); // Pour servir les images
+
 app.UseAuthentication(); // Config middleware d'authentification
 
 app.UseAuthorization();

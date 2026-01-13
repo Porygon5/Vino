@@ -49,6 +49,9 @@ namespace VinoModel.Migrations
                     b.Property<int>("FournisseurId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("Libelle")
                         .IsRequired()
                         .HasColumnType("text");

@@ -59,26 +59,11 @@
 .search-bar {
     display: flex;
     align-items: center;
-    background-color: #e6e6e6;
-    border-radius: 20px;
-    padding: 0.4rem 1rem;
-    width: 300px;
+    width: 400px;
+    max-width: 400px;
 }
 
-    .search-bar input {
-        border: none;
-        background: transparent;
-        outline: none;
-        width: 100%;
-        color: #333;
-        font-size: 0.9rem;
-    }
-
-        .search-bar input::placeholder {
-            color: #666;
-        }
-
-/* Icônes (Panier / Profil) */
+/* Icï¿½nes (Panier / Profil) */
 .action-icons {
     display: flex;
     align-items: center;
@@ -103,7 +88,7 @@
     font-size: 1.6rem;
 }
 
-/* --- MENU DÉROULANT PROFIL (Uniquement Profil) --- */
+/* --- MENU Dï¿½ROULANT PROFIL (Uniquement Profil) --- */
 
 .profile-menu {
     position: relative;
@@ -113,7 +98,7 @@
     cursor: pointer;
 }
 
-/* Le contenu du menu (caché par défaut) */
+/* Le contenu du menu (cachï¿½ par dï¿½faut) */
 .dropdown-content {
     display: none;
     position: absolute;
@@ -134,7 +119,7 @@
     display: block;
 }
 
-/* Le Pont Invisible (Empêche la fermeture lors du déplacement de la souris) */
+/* Le Pont Invisible (Empï¿½che la fermeture lors du dï¿½placement de la souris) */
 .dropdown-content::after {
     content: "";
     position: absolute;
@@ -145,7 +130,7 @@
     background: transparent;
 }
 
-/* La petite flèche décorative */
+/* La petite flï¿½che dï¿½corative */
 .dropdown-content::before {
     content: "";
     position: absolute;
