@@ -26,16 +26,29 @@ namespace VinoApi.Controllers
 
         // GET: api/Articles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles([FromQuery] int? top = null)
+        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles([FromQuery] CriteresFiltreArticleDto filtres)
         {
             IQueryable<Article> query = _context.Articles
                 .Include(a => a.Fournisseur)
                 .Include(a => a.FamilleArticle);
 
-            if (top.HasValue && top.Value > 0)
-            {
-                query = query.Take(top.Value);
-            }
+            if (filtres.Maisons != null && filtres.Maisons.Any())
+                query = query.Where(a => filtres.Maisons.Contains(a.Maison));
+
+            if (filtres.Annees != null && filtres.Annees.Any())
+                query = query.Where(a => filtres.Annees.Contains(a.Annee.ToString()));
+
+            if (filtres.FournisseursIds != null && filtres.FournisseursIds.Any())
+                query = query.Where(a => filtres.FournisseursIds.Contains(a.FournisseurId));
+
+            if (filtres.PrixMin.HasValue)
+                query = query.Where(a => a.PrixUnitaireClient >= filtres.PrixMin.Value);
+
+            if (filtres.PrixMax.HasValue)
+                query = query.Where(a => a.PrixUnitaireClient <= filtres.PrixMax.Value);
+
+            if (filtres.Top.HasValue && filtres.Top.Value > 0)
+                query = query.Take(filtres.Top.Value);
 
             var articles = await query.ToListAsync();
             return Ok(articles.Select(a => a.ToDto()));
@@ -43,16 +56,48 @@ namespace VinoApi.Controllers
 
         // GET: api/Articles/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Article>> GetArticle(int id)
+        public async Task<ActionResult<ArticleDto>> GetArticle(int id)
         {
-            var article = await _context.Articles.FindAsync(id);
+            var article = await _context.Articles
+                .Include(a => a.Fournisseur)
+                .Include(a => a.FamilleArticle)
+                .FirstOrDefaultAsync(a => a.Id == id);
 
             if (article == null)
             {
                 return NotFound();
             }
 
-            return article;
+            return article.ToDto();
+        }
+
+        [HttpGet("filtres")]
+        public async Task<ActionResult<OptionsFiltreArticleDto>> GetFiltres()
+        {
+            var maisons = await _context.Articles
+                .Where(a => !string.IsNullOrEmpty(a.Maison))
+                .Select(a => a.Maison)
+                .Distinct()
+                .OrderBy(m => m)
+                .ToListAsync();
+
+            var annees = await _context.Articles
+                .Where(a => a.Annee > 0)
+                .Select(a => a.Annee.ToString())
+                .Distinct()
+                .OrderBy(a => a)
+                .ToListAsync();
+
+            var fournisseurs = await _context.Fournisseurs
+                .OrderBy(f => f.Nom)
+                .ToListAsync();
+
+            return new OptionsFiltreArticleDto
+            {
+                Maisons = maisons,
+                Annees = annees,
+                Fournisseurs = fournisseurs.Select(f => f.ToDto()).ToList()
+            };
         }
 
         // PUT: api/Articles/5

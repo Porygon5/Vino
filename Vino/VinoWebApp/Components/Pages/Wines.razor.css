@@ -3,7 +3,6 @@
 .wines-wrapper {
     background-color: #262626;
     color: white;
-    font-family: 'Arial', sans-serif;
     padding: 2rem 4rem;
     flex: 1;
     min-height: 100%;
@@ -76,6 +75,66 @@
     .checkbox-row label {
         cursor: pointer;
     }
+
+
+.apply-filters-btn {
+    margin-top: 20px;
+    background-color: #FFC107;
+    color: #262626;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .apply-filters-btn:hover {
+        background-color: #e0a800;
+    }
+
+.reset-filters-link {
+    background: none;
+    border: none;
+    color: #ccc;
+    text-decoration: underline;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+    .reset-filters-link:hover {
+        color: white;
+    }
+
+
+.price-range {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+    .input-group label {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+    }
+
+    .input-group input {
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
 
 /* --- CONTENU PRINCIPAL (DROITE) --- */
 .wines-content {
@@ -241,6 +300,7 @@
     color: #ccc;
     font-weight: bold;
 }
+
 
 /* --- RESPONSIVE --- */
 @media (max-width: 1024px) {

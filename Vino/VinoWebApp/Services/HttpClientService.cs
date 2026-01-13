@@ -19,6 +19,7 @@ public class HttpClientService
         _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
     }
 
+    #region Authentication
     public async Task<bool> Login(string username, string password)
     {
         try
@@ -66,14 +67,69 @@ public class HttpClientService
     }
 
     public bool IsAuthenticated => _authService.IsAuthenticated;
+    private void EnsureAuthorization()
+    {
+        if (!_authService.IsAuthenticated)
+        {
+            throw new UnauthorizedAccessException("Vous devez être connecté pour accéder à cette ressource.");
+        }
+    }
+    #endregion
 
-    public async Task<List<ArticleDto>> GetArticles(int? top = null)
+    #region Articles
+    public async Task<List<ArticleDto>> GetArticles(CriteresFiltreArticleDto criteres)
     {
         try
         {
-            string route = !top.HasValue && !(top > 0)
-                ? "api/articles"
-                : $"api/articles?top={top}";
+
+            var queryParams = new List<string>();
+
+            // Ajouter les maisons
+            if (criteres.Maisons != null && criteres.Maisons.Any())
+            {
+                foreach (var maison in criteres.Maisons)
+                {
+                    queryParams.Add($"Maisons={Uri.EscapeDataString(maison)}");
+                }
+            }
+
+            // Ajouter les années
+            if (criteres.Annees != null && criteres.Annees.Any())
+            {
+                foreach (var annee in criteres.Annees)
+                {
+                    queryParams.Add($"Annees={Uri.EscapeDataString(annee)}");
+                }
+            }
+
+            // Ajouter les fournisseurs
+            if (criteres.FournisseursIds != null && criteres.FournisseursIds.Any())
+            {
+                foreach (var id in criteres.FournisseursIds)
+                {
+                    queryParams.Add($"FournisseursIds={id}");
+                }
+            }
+
+            // Ajouter les prix
+            if (criteres.PrixMin.HasValue)
+            {
+                queryParams.Add($"PrixMin={criteres.PrixMin.Value}");
+            }
+
+            if (criteres.PrixMax.HasValue)
+            {
+                queryParams.Add($"PrixMax={criteres.PrixMax.Value}");
+            }
+
+            if (criteres.Top.HasValue)
+            {
+                queryParams.Add($"Top={criteres.Top.Value}");
+            }
+
+            // Construire l'URL
+            var queryString = queryParams.Any() ? "?" + string.Join("&", queryParams) : "";
+            var route = $"api/Articles{queryString}";
 
             var response = await _httpClient.GetAsync(route);
 
@@ -97,14 +153,66 @@ public class HttpClientService
             throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
         }
     }
-  
-    private void EnsureAuthorization()
+    
+    public async Task<ArticleDto> GetArticle(int id)
     {
-        if (!_authService.IsAuthenticated)
+        try
         {
-            throw new UnauthorizedAccessException("Vous devez être connecté pour accéder à cette ressource.");
+            string route = $"api/articles/{id}";
+
+            var response = await _httpClient.GetAsync(route);
+
+            if (response.IsSuccessStatusCode)
+            {
+                string resultat = await response.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<ArticleDto>(resultat)
+                    ?? throw new FormatException($"Erreur de désérialisation: {route}");
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
         }
     }
+
+    public async Task<OptionsFiltreArticleDto> GetFiltres()
+    {
+        try
+        {
+            string route = $"api/articles/filtres";
+
+            var response = await _httpClient.GetAsync(route);
+
+            if (response.IsSuccessStatusCode)
+            {
+                string resultat = await response.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<OptionsFiltreArticleDto>(resultat)
+                    ?? throw new FormatException($"Erreur de désérialisation: {route}");
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
+        }
+    }
+
+    #endregion
 }
 
 public class LoginResponse

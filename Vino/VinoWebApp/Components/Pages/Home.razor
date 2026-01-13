@@ -54,7 +54,11 @@
         {
             try
             {
-                articles = await HttpService.GetArticles(8);
+                var criteres = new CriteresFiltreArticleDto
+                {
+                    Top = 8
+			    };
+            articles = await HttpService.GetArticles(criteres);
             }
             catch (Exception ex)
             {
