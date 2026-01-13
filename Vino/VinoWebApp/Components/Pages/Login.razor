@@ -1,6 +1,12 @@
 ﻿@page "/login"
+@rendermode InteractiveServer
+@using VinoWebApp.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
 
-<PageTitle>Connexion - Vino</PageTitle>
+<title>Connexion - Vino</title>
 
 <div class="login-wrapper">
 
@@ -15,16 +21,41 @@
             <h1>S'IDENTIFIER</h1>
         </div>
 
-        <form method="post">
-            <input type="email" class="full-width" placeholder="E-mail*" required />
-            <input type="password" class="full-width" placeholder="Mot de passe*" required />
+        @if (!string.IsNullOrEmpty(ErrorMessage))
+        {
+            <div class="error-message">@ErrorMessage</div>
+        }
+
+        <form @onsubmit="HandleLogin" @onsubmit:preventDefault="true">
+            <input type="email" 
+                   class="full-width" 
+                   placeholder="E-mail*" 
+                   @bind="Email"
+                   disabled="@IsLoading"
+                   required />
+            
+            <input type="password" 
+                   class="full-width" 
+                   placeholder="Mot de passe*" 
+                   @bind="Password"
+                   disabled="@IsLoading"
+                   required />
 
             <div class="checkbox-container">
-                <input type="checkbox" id="rememberMe" />
+                <input type="checkbox" id="rememberMe" @bind="RememberMe" />
                 <label for="rememberMe">Rester connecté</label>
             </div>
 
-            <button type="submit">Continuer</button>
+            <button type="submit" disabled="@IsLoading">
+                @if (IsLoading)
+                {
+                    <span>Connexion en cours...</span>
+                }
+                else
+                {
+                    <span>Continuer</span>
+                }
+            </button>
 
             <div class="footer-link">
                 <span>Première connexion ?</span>
@@ -33,3 +64,50 @@
         </form>
     </div>
 </div>
+
+@code {
+    private string Email { get; set; } = string.Empty;
+    private string Password { get; set; } = string.Empty;
+    private bool RememberMe { get; set; }
+    private string? ErrorMessage { get; set; }
+    private bool IsLoading { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Rediriger si déjà connecté
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        if (authState.User.Identity?.IsAuthenticated ?? false)
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
+
+    private async Task HandleLogin()
+    {
+        ErrorMessage = null;
+        IsLoading = true;
+
+        try
+        {
+            var result = await AuthService.LoginAsync(Email, Password);
+
+            if (result.Success)
+            {
+                // Rediriger vers la page d'accueil
+                Navigation.NavigateTo("/", forceLoad: true);
+            }
+            else
+            {
+                ErrorMessage = result.ErrorMessage;
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erreur : {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}

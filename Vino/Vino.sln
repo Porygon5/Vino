@@ -12,6 +12,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoWpfApp", "VinoWpfApp\VinoWpfApp.csproj", "{0305BC51-BA2D-4D8C-BE0B-5FF2E495F934}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VinoWebApp", "VinoWebApp\VinoWebApp.csproj", "{DF545C7E-E453-407B-ADC9-0DF02C84D574}"
+	ProjectSection(ProjectDependencies) = postProject
+		{E7FAC401-687A-EC9A-2A81-488091F4C2A2} = {E7FAC401-687A-EC9A-2A81-488091F4C2A2}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

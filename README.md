@@ -68,7 +68,26 @@ Remplacer le port dans `VinoWpfApp/Services/HttpClientBase.cs`
   private const string baseAddress = "https://localhost:60675/api/";
 ```
 
-### 4. Lancer l'application
+### 4. Configurer l'URL de l'API pour l'application web
+
+Dans `VinoWebApp/Program.cs`, vérifier et ajuster l'URL de l'API selon le port de votre API :
+
+```csharp
+builder.Services.AddScoped(sp => new HttpClient
+{
+    BaseAddress = new Uri("https://localhost:56498/") // Remplacer par votre port
+});
+```
+
+Dans `VinoWebApp/Services/HttpClientService.cs`, vérifier également :
+
+```csharp
+private const string BaseAddress = "https://localhost:56498/";
+```
+
+**Note** : Le port doit correspondre à celui défini dans `VinoApi/Properties/launchSettings.json`.
+
+### 5. Lancer l'application
 
 **Via Visual Studio**
 

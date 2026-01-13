@@ -59,26 +59,11 @@
 .search-bar {
     display: flex;
     align-items: center;
-    background-color: #e6e6e6;
-    border-radius: 20px;
-    padding: 0.4rem 1rem;
-    width: 300px;
+    width: 400px;
+    max-width: 400px;
 }
 
-    .search-bar input {
-        border: none;
-        background: transparent;
-        outline: none;
-        width: 100%;
-        color: #333;
-        font-size: 0.9rem;
-    }
-
-        .search-bar input::placeholder {
-            color: #666;
-        }
-
-/* Icônes de base */
+/* Icï¿½nes (Panier / Profil) */
 .action-icons {
     display: flex;
     align-items: center;
@@ -103,10 +88,9 @@
     font-size: 1.6rem;
 }
 
-/* --- MENUS DÉROULANTS (PROFIL & PANIER) --- */
+/* --- MENU Dï¿½ROULANT PROFIL (Uniquement Profil) --- */
 
-/* On cible les deux menus ici */
-.profile-menu, .cart-menu {
+.profile-menu {
     position: relative;
     display: flex;
     align-items: center;
@@ -114,14 +98,14 @@
     cursor: pointer;
 }
 
-/* Le contenu du menu */
+/* Le contenu du menu (cachï¿½ par dï¿½faut) */
 .dropdown-content {
     display: none;
     position: absolute;
     top: 100%;
     right: 0;
     background-color: #333;
-    min-width: 200px; /* Un peu moins large que 220px pour le panier */
+    min-width: 200px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
     border-radius: 4px;
     z-index: 1000;
@@ -130,13 +114,12 @@
     margin-top: 10px;
 }
 
-/* Afficher le menu au survol (pour l'un OU l'autre) */
-.profile-menu:hover .dropdown-content,
-.cart-menu:hover .dropdown-content {
+/* Afficher le menu au survol */
+.profile-menu:hover .dropdown-content {
     display: block;
 }
 
-/* Le Pont Invisible */
+/* Le Pont Invisible (Empï¿½che la fermeture lors du dï¿½placement de la souris) */
 .dropdown-content::after {
     content: "";
     position: absolute;
@@ -147,12 +130,12 @@
     background: transparent;
 }
 
-/* La petite flèche décorative */
+/* La petite flï¿½che dï¿½corative */
 .dropdown-content::before {
     content: "";
     position: absolute;
     top: -5px;
-    right: 15px; /* Aligné sous l'icône */
+    right: 15px;
     width: 0;
     height: 0;
     border-left: 5px solid transparent;
@@ -160,7 +143,7 @@
     border-bottom: 5px solid #333;
 }
 
-/* Liens dans les menus */
+/* Liens du menu */
 .dropdown-content a {
     color: white;
     padding: 12px 16px;
@@ -169,7 +152,7 @@
     font-size: 0.9rem;
     text-align: left;
     transition: background-color 0.2s;
-    white-space: nowrap; /* Empêche le texte de se casser */
+    white-space: nowrap;
 }
 
     .dropdown-content a:hover {

@@ -1,6 +1,7 @@
 using VinoWebApp.Components;
 using VinoWebApp.Services;
 using MudBlazor.Services;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace VinoWebApp
 {
@@ -16,19 +17,27 @@ namespace VinoWebApp
 
             builder.Services.AddMudServices();
 
+            // Services d'authentification (ancien système - pour compatibilité)
             builder.Services.AddSingleton<AuthenticationService>();
+            builder.Services.AddScoped<HttpClientService>();
 
-            builder.Services.AddHttpClient<HttpClientService>()
-                .ConfigureHttpClient(client =>
-                {
-                    client.BaseAddress = new Uri("https://localhost:7147/");
-                    client.DefaultRequestHeaders.Add("Accept", "application/json");
-                })
-                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
-                {
-                    UseCookies = false,
-                    AllowAutoRedirect = true
-                });
+            // 1. On active l'authentification Blazor.
+            builder.Services.AddAuthorizationCore();
+            builder.Services.AddCascadingAuthenticationState();
+
+            // 2. On enregistre le AuthenticationStateProvider personnalisé.
+            builder.Services.AddScoped<CustomAuthenticationStateProvider>();
+            builder.Services.AddScoped<AuthenticationStateProvider>(provider =>
+            provider.GetRequiredService<CustomAuthenticationStateProvider>());
+
+            // 3. On enregistre le HttpClient authentifié.
+            builder.Services.AddScoped<AuthService>();
+
+            // 4. On configure HttpClient pour les appels API.
+            builder.Services.AddScoped(sp => new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:56498/") // URL de l'API
+            });
 
             var app = builder.Build();
 

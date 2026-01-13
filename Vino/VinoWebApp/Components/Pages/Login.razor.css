@@ -65,9 +65,9 @@ input {
     transition: border-color 0.3s;
 }
 
-    input:focus {
-        border-color: #ffc107;
-    }
+input:focus {
+    border-color: #ffc107;
+}
 
 ::placeholder {
     color: #a0a0a0;
@@ -86,21 +86,21 @@ input {
     color: #ccc;
 }
 
-    .checkbox-container input {
-        margin-right: 10px;
-        width: auto;
-        cursor: pointer;
-    }
+.checkbox-container input {
+    margin-right: 10px;
+    width: auto;
+    cursor: pointer;
+}
 
-    .checkbox-container label {
-        cursor: pointer;
-        text-decoration: none;
-    }
+.checkbox-container label {
+    cursor: pointer;
+    text-decoration: none;
+}
 
-        .checkbox-container label:hover {
-            text-decoration: underline;
-            color: #ffc107;
-        }
+.checkbox-container label:hover {
+    text-decoration: underline;
+    color: #ffc107;
+}
 
 /* --- BOUTON (Identique à Register) --- */
 button {
@@ -118,10 +118,10 @@ button {
     transition: all 0.3s ease;
 }
 
-    button:hover {
-        background-color: #e0a800;
-        transform: translateY(-1px);
-    }
+button:hover {
+    background-color: #e0a800;
+    transform: translateY(-1px);
+}
 
 /* --- LIEN PIED DE PAGE (Spécifique Login) --- */
 .footer-link {
@@ -131,13 +131,24 @@ button {
     color: #ccc;
 }
 
-    .footer-link a {
-        color: #ffffff;
-        text-decoration: underline;
-        font-weight: bold;
-        margin-left: 5px;
-    }
+.footer-link a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+    margin-left: 5px;
+}
 
-        .footer-link a:hover {
-            color: #ffc107;
-        }
+.footer-link a:hover {
+    color: #ffc107;
+}
+
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #f5c6cb;
+    font-size: 0.9rem;
+}

@@ -5,7 +5,7 @@
 namespace VinoModel.Migrations
 {
     /// <inheritdoc />
-    public partial class changeboolnameinventaire : Migration
+    public partial class Changeboolnameinventaire : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
