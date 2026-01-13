@@ -1,6 +1,7 @@
 ﻿@* Components/Layout/NavMenu.razor *@
 @rendermode InteractiveServer
 @using Microsoft.AspNetCore.Components.Authorization
+@using VinoWebApp.Components.Pages
 @using VinoWebApp.Services
 
 <div class="navbar-container">
@@ -21,8 +22,7 @@
     <div class="navbar-right-section">
 
         <div class="search-bar">
-            <MudIcon Icon="@Icons.Material.Filled.Search" Style="color: #555; font-size: 1.3rem; margin-right: 5px;" />
-            <input type="text" placeholder="Rechercher" />
+            <SearchBar />
         </div>
 
         <div class="action-icons">

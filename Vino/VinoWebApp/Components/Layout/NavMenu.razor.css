@@ -59,24 +59,9 @@
 .search-bar {
     display: flex;
     align-items: center;
-    background-color: #e6e6e6;
-    border-radius: 20px;
-    padding: 0.4rem 1rem;
-    width: 300px;
+    width: 400px;
+    max-width: 400px;
 }
-
-    .search-bar input {
-        border: none;
-        background: transparent;
-        outline: none;
-        width: 100%;
-        color: #333;
-        font-size: 0.9rem;
-    }
-
-        .search-bar input::placeholder {
-            color: #666;
-        }
 
 /* Ic�nes (Panier / Profil) */
 .action-icons {

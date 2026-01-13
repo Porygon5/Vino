@@ -30,7 +30,10 @@ namespace VinoWebApp
             builder.Services.AddScoped<AuthService>();
 
             // 4. On configure HttpClient pour les appels API.
-            builder.Services.AddScoped<HttpClient>();
+            builder.Services.AddScoped(sp => new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:56498/") // URL de l'API
+            });
 
             var app = builder.Build();
 

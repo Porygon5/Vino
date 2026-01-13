@@ -20,6 +20,7 @@ namespace VinoTransverse.Dto
         public int QuantiteReservee { get; set; }
         public int SeuilMinimum { get; set; }
         public bool ReaproAuto { get; set; }
+        public string? ImageUrl { get; set; }
 
         public FournisseurDto? Fournisseur { get; set; }
 
