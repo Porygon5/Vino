@@ -25,7 +25,10 @@
                         @foreach (var option in filtres.Maisons)
                         {
                             <div class="checkbox-row">
-                                <input type="checkbox" id="@option" />
+                                <input type="checkbox"
+                                       id="@option"
+                                       checked="@criteres.Maisons.Contains(option)"
+                                       @onchange="e => OnCheckboxChange(criteres.Maisons, option, e.Value!)" />
                                 <label for="@option">@option</label>
                             </div>
                         }
@@ -45,7 +48,10 @@
                         @foreach (var option in filtres.Annees)
                         {
                             <div class="checkbox-row">
-                                <input type="checkbox" id="@option"/>
+                                <input type="checkbox"
+                                       id="@option"
+                                       checked="@criteres.Annees.Contains(option)"
+                                       @onchange="e => OnCheckboxChange(criteres.Annees, option, e.Value!)" />
                                 <label for="@option">@option</label>
                             </div>
                         }
@@ -53,11 +59,6 @@
                 }
             </div>
 
-
-            @if (isFiltered)
-            {
-                <button class="reset-filters-link">Réinitialiser</button>
-            }
             <!-- DOMAINE -->
             <div class="filter-group">
                 <div class="filter-header" @onclick="() => domaineExpanded = !domaineExpanded">
@@ -70,7 +71,10 @@
                         @foreach (var option in filtres.Fournisseurs)
                         {
                             <div class="checkbox-row">
-                                <input type="checkbox" id="@option.Id"/>
+                                <input type="checkbox" 
+                                       id="@option.Id"
+                                       checked="@criteres.FournisseursIds.Contains(option.Id)"
+                                       @onchange="e => OnCheckboxChange(criteres.FournisseursIds, option.Id, e.Value!)" />
                                 <label for="@option.Id">@option.Nom</label>
                             </div>
                         }
@@ -99,7 +103,7 @@
                 }
             </div>
 
-            <button class="apply-filters-btn" @onclick="AppliquerFiltres"> 
+            <button class="apply-filters-btn" @onclick="ApplyFilters"> 
                 Appliquer les filtres
             </button>
 
@@ -199,7 +203,7 @@
         }
     }
 
-    async Task AppliquerFiltres()
+    async Task ApplyFilters()
     {
         isFiltered = true;
         try
@@ -213,6 +217,18 @@
         }
 	}
 
+    private void OnCheckboxChange<T>(List<T> list, T value, object checkedValue)
+{
+    bool isChecked = (bool)checkedValue;
+    if (isChecked)
+    {
+        if (!list.Contains(value)) list.Add(value);
+    }
+    else
+    {
+        list.Remove(value);
+    }
+}
     void SortWines(string sortType, string label)
     {
         isSortMenuOpen = false;
