@@ -15,5 +15,18 @@
         "Action": "Start"
       }
     ]
+  },
+  {
+    "Name": "api + web",
+    "Projects": [
+      {
+        "Path": "VinoApi\\VinoApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "VinoWebApp\\VinoWebApp.csproj",
+        "Action": "Start"
+      }
+    ]
   }
 ]

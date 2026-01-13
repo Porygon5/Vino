@@ -1,28 +1,71 @@
-﻿@page "/"
+﻿    @page "/"
+    @using VinoTransverse.Dto
+    @using VinoWebApp.Services
+    @inject HttpClientService HttpService
+    @inject NavigationManager Navigation
 
-<PageTitle>Accueil - Vino</PageTitle>
+    <PageTitle>Accueil - Vino</PageTitle>
 
-<div class="home-container">
-    <h2 class="section-title">NOUVEAUX VINS</h2>
+    <div class="home-container">
+        <h2 class="section-title">NOUVEAUX VINS</h2>
 
-    <div class="wine-grid">
-        @* On utilise un index commençant à 1 pour avoir des IDs cohérents (1 à 6) *@
-        @for (int i = 1; i <= 6; i++)
+        @if (!string.IsNullOrEmpty(errorMessage))
         {
-            @* AJOUT DU LIEN ICI *@
-            <a href="product/@i" class="wine-card-link">
-                <div class="wine-card">
-                    <div class="card-image-placeholder">
-                        <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
-                    </div>
+            <div class="error-message">@errorMessage</div>
+        }
 
-                    <div class="card-info">
-                        <div class="wine-label">Libellé @i</div>
-                        <div class="wine-maison">Maison</div>
-                        <div class="wine-price">150€</div>
-                    </div>
-                </div>
-            </a>
+        @if (articles == null)
+        {
+            <p>Chargement des vins...</p>
+        }
+        else if (articles.Count == 0)
+        {
+            <p>Aucun vin disponible.</p>
+        }
+        else
+        {
+            <div class="wine-grid">
+                @foreach (var article in articles)
+                {
+                    <a href="product/@article.Id" class="wine-card-link">
+                        <div class="wine-card">
+                            <div class="card-image-placeholder">
+                                @* <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" /> *@
+                                <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+                            </div>
+
+                            <div class="card-info">
+                                <div class="wine-label">@article.Libelle</div>
+                                <div class="wine-maison">@article.Maison</div>
+                                <div class="wine-price">@article.PrixUnitaireClient.ToString("F2")€</div>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
         }
     </div>
-</div>
+
+    @code {
+        private List<ArticleDto>? articles;
+        private string errorMessage = string.Empty;
+
+        protected override async Task OnInitializedAsync()
+        {
+            try
+            {
+                articles = await HttpService.GetArticles(8);
+            }
+            catch (Exception ex)
+            {
+                errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
+                articles = new List<ArticleDto>();
+            }
+        }
+
+        private void AjouterAuPanier(ArticleDto article)
+        {
+            // À implémenter : logique d'ajout au panier
+            Console.WriteLine($"Article {article.Libelle} ajouté au panier");
+        }
+    }

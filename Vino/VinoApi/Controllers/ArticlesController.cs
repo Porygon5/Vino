@@ -15,7 +15,6 @@ namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class ArticlesController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -27,13 +26,18 @@ namespace VinoApi.Controllers
 
         // GET: api/Articles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles()
+        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles([FromQuery] int? top = null)
         {
-            var articles =  await _context.Articles
+            IQueryable<Article> query = _context.Articles
                 .Include(a => a.Fournisseur)
-                .Include(a => a.FamilleArticle)
-                .ToListAsync();
+                .Include(a => a.FamilleArticle);
 
+            if (top.HasValue && top.Value > 0)
+            {
+                query = query.Take(top.Value);
+            }
+
+            var articles = await query.ToListAsync();
             return Ok(articles.Select(a => a.ToDto()));
         }
 
@@ -53,6 +57,7 @@ namespace VinoApi.Controllers
 
         // PUT: api/Articles/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutArticle(int id, ArticleDto article)
         {
@@ -92,6 +97,7 @@ namespace VinoApi.Controllers
 
         // POST: api/Articles
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<ArticleDto>> PostArticle(ArticleDto article)
         {
@@ -104,6 +110,7 @@ namespace VinoApi.Controllers
         }
 
         // DELETE: api/Articles/5
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteArticle(int id)
         {
