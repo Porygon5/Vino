@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.JSInterop;
+using VinoTransverse.Dto;
 
 namespace VinoWebApp.Services
 {
@@ -93,7 +94,47 @@ namespace VinoWebApp.Services
                 return null;
             }
         }
+        public int? GetUserIdFromToken(string token)
+        {
+            try
+            {
+                // Méthode 1 : Utiliser JwtSecurityTokenHandler (plus propre)
+                var handler = new JwtSecurityTokenHandler();
+                var jwtToken = handler.ReadJwtToken(token);
 
+                var userIdClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == "userId");
+                if (userIdClaim != null && int.TryParse(userIdClaim.Value, out int userId))
+                {
+                    return userId;
+                }
+
+                // Fallback : Méthode manuelle si la méthode 1 échoue
+                var parts = token.Split('.');
+                if (parts.Length != 3) return null;
+
+                var payload = parts[1];
+                // Ajouter le padding si nécessaire
+                var base64 = payload.Replace('-', '+').Replace('_', '/');
+                switch (base64.Length % 4)
+                {
+                    case 2: base64 += "=="; break;
+                    case 3: base64 += "="; break;
+                }
+
+                var json = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(base64));
+                var claims = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(json);
+
+                if (claims != null && claims.ContainsKey("userId"))
+                {
+                    return int.Parse(claims["userId"].ToString()!);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Erreur décodage token: {ex.Message}");
+            }
+            return null;
+        }
         private async Task SetTokenAsync(string token)
         {
             await _jsRuntime.InvokeVoidAsync("sessionStorage.setItem", TOKEN_KEY, token);
