@@ -10,16 +10,14 @@ namespace VinoWebApp.Services
     {
         private readonly HttpClient _httpClient;
         private readonly CustomAuthenticationStateProvider _authStateProvider;
-        private readonly IConfiguration _configuration;
 
         public AuthService(
             HttpClient httpClient,
-            CustomAuthenticationStateProvider authStateProvider,
-            IConfiguration configuration)
+            CustomAuthenticationStateProvider authStateProvider)
         {
             _httpClient = httpClient;
             _authStateProvider = authStateProvider;
-            _configuration = configuration;
+            // BaseAddress est déjà configurée dans Program.cs
         }
 
         // Connecte l'utilisateur avec email et mot de passe
@@ -34,11 +32,8 @@ namespace VinoWebApp.Services
                     MotDePasse = password
                 };
 
-                // 2. Récupérer l'URL de l'API depuis appsettings.json
-                var apiUrl = _configuration["ApiSettings:BaseUrl"] ?? "https://localhost:56498";
-
-                // 3. Appeler l'API
-                var response = await _httpClient.PostAsJsonAsync($"{apiUrl}/api/Auth/login", loginRequest);
+                // 2. Appeler l'API (BaseAddress est déjà configurée dans Program.cs)
+                var response = await _httpClient.PostAsJsonAsync("api/Auth/login", loginRequest);
 
                 // 4. Vérifier si la requête a réussi
                 if (!response.IsSuccessStatusCode)
@@ -104,8 +99,8 @@ namespace VinoWebApp.Services
                     Telephone = telephone
                 };
 
-                var apiUrl = _configuration["ApiSettings:BaseUrl"] ?? "https://localhost:56498";
-                var response = await _httpClient.PostAsJsonAsync($"{apiUrl}/api/Auth/register", registerRequest);
+                // BaseAddress est déjà configurée dans Program.cs
+                var response = await _httpClient.PostAsJsonAsync("api/Auth/register", registerRequest);
 
                 if (!response.IsSuccessStatusCode)
                 {

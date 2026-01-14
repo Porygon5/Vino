@@ -83,7 +83,7 @@ namespace VinoWebApp.Services
         }
 
         // Méthodes pour interagir avec sessionStorage
-        private async Task<string?> GetTokenAsync()
+        public async Task<string?> GetTokenAsync()
         {
             try
             {
@@ -124,9 +124,9 @@ namespace VinoWebApp.Services
                 var json = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(base64));
                 var claims = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(json);
 
-                if (claims != null && claims.ContainsKey("userId"))
+                if (claims != null && claims.ContainsKey("nameid"))
                 {
-                    return int.Parse(claims["userId"].ToString()!);
+                    return int.Parse(claims["nameid"].ToString()!);
                 }
             }
             catch (Exception ex)

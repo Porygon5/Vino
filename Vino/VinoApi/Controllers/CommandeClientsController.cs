@@ -34,6 +34,22 @@ namespace VinoApi.Controllers
             return Ok(commandes.Select(c => c.ToDto()));
         }
 
+        // GET: api/CommandeClients/utilisateur/5/historique
+        [HttpGet("utilisateur/{userId}/historique")]
+        public async Task<ActionResult<IEnumerable<CommandeClientDto>>> GetHistoriqueUtilisateur(int userId)
+        {
+            var commandes = await _context.CommandesClients
+                .Include(cc => cc.Client)
+                .Include(cc => cc.CommandesClients!)
+                    .ThenInclude(d => d.Article)
+                        .ThenInclude(a => a!.FamilleArticle)
+                .Where(cc => cc.ClientId == userId)
+                .OrderByDescending(cc => cc.Date)
+                .ToListAsync();
+
+            return Ok(commandes.Select(c => c.ToDto()));
+        }
+
         // GET: api/CommandeClients/5
         [HttpGet("{id}")]
         public async Task<ActionResult<CommandeClientDto>> GetCommandeClient(int id)

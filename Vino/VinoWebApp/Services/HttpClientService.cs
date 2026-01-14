@@ -8,12 +8,11 @@ namespace VinoWebApp.Services;
 public class HttpClientService
 {
     private readonly HttpClient _httpClient;
-    private const string BaseAddress = "https://localhost:53366/";
 
     public HttpClientService(HttpClient httpClient)
     {
         _httpClient = httpClient;
-        _httpClient.BaseAddress = new Uri(BaseAddress);
+        // BaseAddress est déjà configurée dans Program.cs
         _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
     }
 
