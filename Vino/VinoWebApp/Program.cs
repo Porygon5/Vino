@@ -18,7 +18,6 @@ namespace VinoWebApp
             builder.Services.AddMudServices();
 
             // Services d'authentification (ancien système - pour compatibilité)
-            builder.Services.AddSingleton<AuthenticationService>();
             builder.Services.AddScoped<HttpClientService>();
 
             // 1. On active l'authentification Blazor.
@@ -36,7 +35,7 @@ namespace VinoWebApp
             // 4. On configure HttpClient pour les appels API.
             builder.Services.AddScoped(sp => new HttpClient
             {
-                BaseAddress = new Uri("https://localhost:56498/") // URL de l'API
+                BaseAddress = new Uri("https://localhost:53366/") // URL de l'API
             });
 
             var app = builder.Build();

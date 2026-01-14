@@ -30,8 +30,7 @@
                     <a href="product/@article.Id" class="wine-card-link">
                         <div class="wine-card">
                             <div class="card-image-placeholder">
-                                @* <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" /> *@
-                                <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+                                <img src="@GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
                             </div>
 
                             <div class="card-info">
@@ -54,7 +53,11 @@
         {
             try
             {
-                articles = await HttpService.GetArticles(8);
+                var criteres = new CriteresFiltreArticleDto
+                {
+                    Top = 8
+			    };
+            articles = await HttpService.GetArticles(criteres);
             }
             catch (Exception ex)
             {
@@ -67,5 +70,21 @@
         {
             // À implémenter : logique d'ajout au panier
             Console.WriteLine($"Article {article.Libelle} ajouté au panier");
+        }
+
+        private string GetImageUrl(string? imageUrl)
+        {
+            if (string.IsNullOrEmpty(imageUrl))
+            {
+                return "/images/placeholder-wine.png";
+            }
+
+            // Si l'URL est relative, ajouter l'URL de base de l'API
+            if (imageUrl.StartsWith("/"))
+            {
+                return $"https://localhost:53366{imageUrl}";
+            }
+
+            return imageUrl;
         }
     }

@@ -1,47 +1,105 @@
 ﻿@page "/product/{Id:int}"
+@using VinoTransverse.Dto
+@using VinoWebApp.Services
+@inject HttpClientService HttpService
+@inject NavigationManager Navigation
+@inject CustomAuthenticationStateProvider AuthStateProvider
+
+
 
 <PageTitle>Détail du vin - Vino</PageTitle>
 
 <div class="detail-wrapper">
-    <div class="detail-header">
-        <h1 class="product-title">LIBELLE DU VIN</h1>
-    </div>
-
-    <div class="product-content">
-        <div class="image-section">
-            <div class="image-placeholder-large">
-                <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon-large" />
-            </div>
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="error-message">@errorMessage</div>
+    }
+    else if (article == null)
+    {
+        <div class="loading">Chargement...</div>
+    }
+    else
+    {
+        <div class="detail-header">
+            <h1 class="product-title">@article!.Libelle</h1>
         </div>
 
-        <div class="info-section">
 
-            <p class="description-text">
-                Lorem ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit amet <br><br>
-                em ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit ametLorem ipsum dolor sit amet
-            </p>
-
-            <div class="action-block">
-                <div class="price-display">Prix : 150€</div>
-
-                <input type="number" value="1" min="1" class="qty-input" placeholder="Quantité" />
-
-                <button class="btn-add-cart">Ajouter au panier</button>
+        <div class="product-content">
+            <div class="image-section">
+                <div class="image-placeholder-large">
+                    <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon-large" />
+                </div>
             </div>
 
-            <div class="specs-list">
-                <div class="spec-item"><span class="label">Année :</span> 2025</div>
-                <div class="spec-item"><span class="label">Famille :</span> Rouge</div>
-                <div class="spec-item"><span class="label">Maison :</span> Château Margaux</div>
-                <div class="spec-item"><span class="label">Volume :</span> 1,5L</div>
-                <div class="spec-item"><span class="label">Degré d'alcool :</span> 10%</div>
-            </div>
+            <div class="info-section">
 
+                <p class="description-text">
+                    @article!.Description
+                </p>
+
+                <div class="action-block">
+                    <div class="price-display">Prix : @article!.PrixUnitaireClient €</div>
+
+                    <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
+
+                    <button class="btn-add-cart">Ajouter au panier</button>
+                </div>
+
+                <div class="specs-list">
+                    <div class="spec-item"><span class="label">Année :</span> @article!.Annee</div>
+                    <div class="spec-item"><span class="label">Famille :</span> @article!.FamilleArticle!.Libelle</div>
+                    <div class="spec-item"><span class="label">Maison :</span> @article!.Maison</div>
+                    <div class="spec-item"><span class="label">Volume :</span> @article!.Volume</div>
+                    <div class="spec-item"><span class="label">Degré d'alcool :</span> @article!.DegreAlcool</div>
+                </div>
+
+            </div>
         </div>
-    </div>
+    }
 </div>
 
 @code {
     [Parameter]
     public int Id { get; set; }
+
+    private ArticleDto? article;
+	private int quantity = 1;
+    private string errorMessage = string.Empty;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            article = await HttpService.GetArticle(Id);
+        } 
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
+            article = new ArticleDto();
+        }
+    }
+
+    private async Task AjouterAuPanier()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+
+        var user = authState.User;
+
+        if (!user.Identity!.IsAuthenticated)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+		var claims = user.Claims.ToList();
+
+        var panierDetails = new PanierDetailDto
+        {
+            ArticleId = article!.Id,
+            Quantite = quantity,
+            // ClientId = claims.FirstOrDefault(c => c.Type == "sub")?.Value ?? string.Empty
+		};
+	}   
 }
