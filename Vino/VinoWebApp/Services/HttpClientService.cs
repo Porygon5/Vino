@@ -8,72 +8,17 @@ namespace VinoWebApp.Services;
 public class HttpClientService
 {
     private readonly HttpClient _httpClient;
-    private readonly AuthenticationService _authService;
     private const string BaseAddress = "https://localhost:53366/";
 
-    public HttpClientService(HttpClient httpClient, AuthenticationService authService)
+    public HttpClientService(HttpClient httpClient)
     {
         _httpClient = httpClient;
-        _authService = authService;
         _httpClient.BaseAddress = new Uri(BaseAddress);
         _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
     }
 
     #region Authentication
-    public async Task<bool> Login(string username, string password)
-    {
-        try
-        {
-            var json = JsonConvert.SerializeObject(new { email = username, password = password });
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-            
-            var response = await _httpClient.PostAsync("login", content);
 
-            if (response.IsSuccessStatusCode)
-            {
-                string resultat = await response.Content.ReadAsStringAsync();
-                
-                // Désérialiser la réponse pour obtenir le token
-                var loginResponse = JsonConvert.DeserializeObject<LoginResponse>(resultat);
-                
-                if (!string.IsNullOrEmpty(loginResponse?.AccessToken))
-                {
-                    // Stocker le token
-                    _authService.SetToken(loginResponse.AccessToken);
-                    
-                    // Ajouter le token aux en-têtes par défaut
-                    _httpClient.DefaultRequestHeaders.Authorization = _authService.GetAuthorizationHeader();
-                    
-                    return true;
-                }
-                
-                throw new Exception("Token non reçu du serveur");
-            }
-            else
-            {
-                throw new Exception($"Erreur de connexion: {response.ReasonPhrase}");
-            }
-        }
-        catch (Exception ex)
-        {
-            throw new Exception($"Erreur lors de la connexion: {ex.Message}", ex);
-        }
-    }
-
-    public void Logout()
-    {
-        _authService.ClearToken();
-        _httpClient.DefaultRequestHeaders.Authorization = null;
-    }
-
-    public bool IsAuthenticated => _authService.IsAuthenticated;
-    private void EnsureAuthorization()
-    {
-        if (!_authService.IsAuthenticated)
-        {
-            throw new UnauthorizedAccessException("Vous devez être connecté pour accéder à cette ressource.");
-        }
-    }
     #endregion
 
     #region Articles
@@ -213,13 +158,36 @@ public class HttpClientService
     }
 
     #endregion
-}
 
-public class LoginResponse
-{
-    [JsonProperty("accessToken")]
-    public string? AccessToken { get; set; }
+    #region Panier
 
-    [JsonProperty("refreshToken")]
-    public string? RefreshToken { get; set; }
+    public async Task AjouterArticlePanier(PanierDetailDto panierDetail)
+    {
+        try
+        {
+            string route = $"api/PanierDetails";
+
+            var jsonPayload = JsonConvert.SerializeObject(panierDetail);
+            var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+            var response = await _httpClient.PostAsync(route, content);
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors de l'ajout de l'article au panier: {ex.Message}", ex);
+        }
+    }
+
+    #endregion
 }

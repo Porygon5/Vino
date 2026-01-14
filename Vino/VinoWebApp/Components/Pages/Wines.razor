@@ -183,7 +183,6 @@
 
     private bool isSortMenuOpen = false;
 
-    private bool isFiltered = false;
     private bool maisonExpanded = false;
     private bool anneeExpanded = false;
     private bool domaineExpanded = false;
@@ -205,7 +204,6 @@
 
     async Task ApplyFilters()
     {
-        isFiltered = true;
         try
         {
 			articles = await HttpService.GetArticles(criteres);
@@ -250,9 +248,4 @@
     {
         isSortMenuOpen = !isSortMenuOpen;
     }
-
-    // private void AjouterAuPanier(ArticleDto article)
-    // {
-    //     Console.WriteLine($"Article {article.Libelle} ajouté au panier");
-    // }
 }

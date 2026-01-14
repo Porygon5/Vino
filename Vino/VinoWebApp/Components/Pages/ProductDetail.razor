@@ -3,6 +3,7 @@
 @using VinoWebApp.Services
 @inject HttpClientService HttpService
 @inject NavigationManager Navigation
+@inject CustomAuthenticationStateProvider AuthStateProvider
 
 
 
@@ -40,7 +41,7 @@
                 <div class="action-block">
                     <div class="price-display">Prix : @article!.PrixUnitaireClient €</div>
 
-                    <input type="number" value="1" min="1" class="qty-input" placeholder="Quantité" />
+                    <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
 
                     <button class="btn-add-cart">Ajouter au panier</button>
                 </div>
@@ -63,6 +64,7 @@
     public int Id { get; set; }
 
     private ArticleDto? article;
+	private int quantity = 1;
     private string errorMessage = string.Empty;
 
 
@@ -78,4 +80,26 @@
             article = new ArticleDto();
         }
     }
+
+    private async Task AjouterAuPanier()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+
+        var user = authState.User;
+
+        if (!user.Identity!.IsAuthenticated)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+		var claims = user.Claims.ToList();
+
+        var panierDetails = new PanierDetailDto
+        {
+            ArticleId = article!.Id,
+            Quantite = quantity,
+            // ClientId = claims.FirstOrDefault(c => c.Type == "sub")?.Value ?? string.Empty
+		};
+	}   
 }

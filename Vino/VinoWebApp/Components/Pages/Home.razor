@@ -31,8 +31,6 @@
                         <div class="wine-card">
                             <div class="card-image-placeholder">
                                 <img src="@GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
-                                @* <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" /> *@
-                                @* <Blazicon Svg="MdiIcon.GlassWine"></Blazicon> *@
                             </div>
 
                             <div class="card-info">
@@ -84,7 +82,7 @@
             // Si l'URL est relative, ajouter l'URL de base de l'API
             if (imageUrl.StartsWith("/"))
             {
-            return $"https://localhost:53366{imageUrl}";
+                return $"https://localhost:53366{imageUrl}";
             }
 
             return imageUrl;

@@ -18,7 +18,6 @@ namespace VinoWebApp
             builder.Services.AddMudServices();
 
             // Services d'authentification (ancien système - pour compatibilité)
-            builder.Services.AddSingleton<AuthenticationService>();
             builder.Services.AddScoped<HttpClientService>();
 
             // 1. On active l'authentification Blazor.
