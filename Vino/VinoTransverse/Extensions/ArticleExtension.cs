@@ -31,6 +31,7 @@ namespace VinoTransverse.Extensions
                 QuantiteReservee = a.QuantiteReservee,
                 SeuilMinimum = a.SeuilMinimum,
                 ReaproAuto = a.ReaproAuto,
+                ImageUrl = a.ImageUrl,
                 Fournisseur = a.Fournisseur?.ToDto(),
                 FamilleArticle = a.FamilleArticle?.ToDto()
             };
@@ -58,6 +59,7 @@ namespace VinoTransverse.Extensions
                 QuantiteReservee = a.QuantiteReservee,
                 SeuilMinimum = a.SeuilMinimum,
                 ReaproAuto = a.ReaproAuto,
+                ImageUrl = a.ImageUrl,
                 FournisseurId = a.Fournisseur != null ? a.Fournisseur.Id : 0,
                 FamilleArticleId = a.FamilleArticle != null ? a.FamilleArticle.Id : 0
             };
