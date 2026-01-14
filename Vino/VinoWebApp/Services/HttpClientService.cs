@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using NuGet.Common;
 using System.Net;
 using System.Text;
 using VinoTransverse.Dto;
@@ -8,11 +9,13 @@ namespace VinoWebApp.Services;
 public class HttpClientService
 {
     private readonly HttpClient _httpClient;
+    private CustomAuthenticationStateProvider _authStateProvider;
     private const string BaseAddress = "https://localhost:53366/";
 
-    public HttpClientService(HttpClient httpClient)
+    public HttpClientService(HttpClient httpClient, CustomAuthenticationStateProvider AuthStateProvider)
     {
         _httpClient = httpClient;
+        _authStateProvider = AuthStateProvider;
         _httpClient.BaseAddress = new Uri(BaseAddress);
         _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
     }
@@ -169,6 +172,17 @@ public class HttpClientService
 
             var jsonPayload = JsonConvert.SerializeObject(panierDetail);
             var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
             var response = await _httpClient.PostAsync(route, content);
             if (response.IsSuccessStatusCode)
             {

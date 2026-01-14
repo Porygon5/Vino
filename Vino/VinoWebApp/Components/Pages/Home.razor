@@ -1,90 +1,75 @@
-﻿    @page "/"
-    @using VinoTransverse.Dto
-    @using VinoWebApp.Services
-    @inject HttpClientService HttpService
-    @inject NavigationManager Navigation
+﻿@page "/"
+@using VinoTransverse.Dto
+@using VinoWebApp.Helpers
+@using VinoWebApp.Services
+@inject HttpClientService HttpService
+@inject NavigationManager Navigation
 
-    <PageTitle>Accueil - Vino</PageTitle>
+<PageTitle>Accueil - Vino</PageTitle>
 
-    <div class="home-container">
-        <h2 class="section-title">NOUVEAUX VINS</h2>
+<div class="home-container">
+    <h2 class="section-title">NOUVEAUX VINS</h2>
 
-        @if (!string.IsNullOrEmpty(errorMessage))
-        {
-            <div class="error-message">@errorMessage</div>
-        }
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="error-message">@errorMessage</div>
+    }
 
-        @if (articles == null)
-        {
-            <p>Chargement des vins...</p>
-        }
-        else if (articles.Count == 0)
-        {
-            <p>Aucun vin disponible.</p>
-        }
-        else
-        {
-            <div class="wine-grid">
-                @foreach (var article in articles)
-                {
-                    <a href="product/@article.Id" class="wine-card-link">
-                        <div class="wine-card">
-                            <div class="card-image-placeholder">
-                                <img src="@GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
-                            </div>
-
-                            <div class="card-info">
-                                <div class="wine-label">@article.Libelle</div>
-                                <div class="wine-maison">@article.Maison</div>
-                                <div class="wine-price">@article.PrixUnitaireClient.ToString("F2")€</div>
-                            </div>
+    @if (articles == null)
+    {
+        <p>Chargement des vins...</p>
+    }
+    else if (articles.Count == 0)
+    {
+        <p>Aucun vin disponible.</p>
+    }
+    else
+    {
+        <div class="wine-grid">
+            @foreach (var article in articles)
+            {
+                <a href="product/@article.Id" class="wine-card-link">
+                    <div class="wine-card">
+                        <div class="card-image-placeholder">
+                            <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
                         </div>
-                    </a>
-                }
-            </div>
-        }
-    </div>
 
-    @code {
-        private List<ArticleDto>? articles;
-        private string errorMessage = string.Empty;
+                        <div class="card-info">
+                            <div class="wine-label">@article.Libelle</div>
+                            <div class="wine-maison">@article.Maison</div>
+                            <div class="wine-price">@article.PrixUnitaireClient.ToString("F2")€</div>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</div>
 
-        protected override async Task OnInitializedAsync()
+@code {
+    private List<ArticleDto>? articles;
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
         {
-            try
+            var criteres = new CriteresFiltreArticleDto
             {
-                var criteres = new CriteresFiltreArticleDto
-                {
-                    Top = 8
-			    };
-            articles = await HttpService.GetArticles(criteres);
-            }
-            catch (Exception ex)
-            {
-                errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
-                articles = new List<ArticleDto>();
-            }
+                Top = 8
+			};
+        articles = await HttpService.GetArticles(criteres);
         }
-
-        private void AjouterAuPanier(ArticleDto article)
+        catch (Exception ex)
         {
-            // À implémenter : logique d'ajout au panier
-            Console.WriteLine($"Article {article.Libelle} ajouté au panier");
-        }
-
-        private string GetImageUrl(string? imageUrl)
-        {
-            if (string.IsNullOrEmpty(imageUrl))
-            {
-                return "/images/placeholder-wine.png";
-            }
-
-            // Si l'URL est relative, ajouter l'URL de base de l'API
-            if (imageUrl.StartsWith("/"))
-            {
-                return $"https://localhost:53366{imageUrl}";
-            }
-
-            return imageUrl;
+            errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
+            articles = new List<ArticleDto>();
         }
     }
+
+    private void AjouterAuPanier(ArticleDto article)
+    {
+        // À implémenter : logique d'ajout au panier
+        Console.WriteLine($"Article {article.Libelle} ajouté au panier");
+    }
+}

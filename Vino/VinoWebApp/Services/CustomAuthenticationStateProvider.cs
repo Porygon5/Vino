@@ -83,11 +83,11 @@ namespace VinoWebApp.Services
         }
 
         // Méthodes pour interagir avec sessionStorage
-        private async Task<string?> GetTokenAsync()
+        public async Task<string?> GetTokenAsync()
         {
             try
             {
-                return await _jsRuntime.InvokeAsync<string?>("sessionStorage.getItem", TOKEN_KEY);
+                return await _jsRuntime.InvokeAsync<string?>("localStorage.getItem", TOKEN_KEY);
             }
             catch
             {
@@ -102,7 +102,7 @@ namespace VinoWebApp.Services
                 var handler = new JwtSecurityTokenHandler();
                 var jwtToken = handler.ReadJwtToken(token);
 
-                var userIdClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == "userId");
+                var userIdClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == "nameid");
                 if (userIdClaim != null && int.TryParse(userIdClaim.Value, out int userId))
                 {
                     return userId;
@@ -124,9 +124,9 @@ namespace VinoWebApp.Services
                 var json = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(base64));
                 var claims = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(json);
 
-                if (claims != null && claims.ContainsKey("userId"))
+                if (claims != null && claims.ContainsKey("nameid"))
                 {
-                    return int.Parse(claims["userId"].ToString()!);
+                    return int.Parse(claims["nameid"].ToString()!);
                 }
             }
             catch (Exception ex)
@@ -137,12 +137,12 @@ namespace VinoWebApp.Services
         }
         private async Task SetTokenAsync(string token)
         {
-            await _jsRuntime.InvokeVoidAsync("sessionStorage.setItem", TOKEN_KEY, token);
+            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", TOKEN_KEY, token);
         }
 
         private async Task RemoveTokenAsync()
         {
-            await _jsRuntime.InvokeVoidAsync("sessionStorage.removeItem", TOKEN_KEY);
+            await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", TOKEN_KEY);
         }
     }
 }
