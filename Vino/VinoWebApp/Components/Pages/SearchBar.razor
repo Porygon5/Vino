@@ -1,4 +1,5 @@
 ﻿@using VinoTransverse.Dto
+@using VinoWebApp.Helpers
 @inject HttpClient Http
 @inject NavigationManager Navigation
 
@@ -24,7 +25,7 @@
             @foreach (var article in searchResults)
             {
                 <div class="search-result-item" @onclick="() => NavigateToArticle(article.Id)">
-                    <img src="@GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
+                    <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
                     <div class="result-info">
                         <div class="result-name">@article.Libelle</div>
                         <div class="result-details">
@@ -130,22 +131,6 @@
         searchQuery = string.Empty;
         searchResults.Clear();
         showResults = false;
-    }
-
-    private string GetImageUrl(string? imageUrl)
-    {
-        if (string.IsNullOrEmpty(imageUrl))
-        {
-            return "/images/placeholder-wine.png";
-        }
-        
-        // Si l'URL est relative, ajouter l'URL de base de l'API
-        if (imageUrl.StartsWith("/"))
-        {
-            return $"https://localhost:53366{imageUrl}";
-        }
-        
-        return imageUrl;
     }
 
     public void Dispose()

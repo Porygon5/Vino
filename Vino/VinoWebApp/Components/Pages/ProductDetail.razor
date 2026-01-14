@@ -1,4 +1,5 @@
 ﻿@page "/product/{Id:int}"
+@rendermode InteractiveServer
 @using VinoTransverse.Dto
 @using VinoWebApp.Services
 @inject HttpClientService HttpService
@@ -43,7 +44,7 @@
 
                     <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
 
-                    <button class="btn-add-cart">Ajouter au panier</button>
+                    <button class="btn-add-cart" @onclick="AjouterAuPanier">Ajouter au panier</button>
                 </div>
 
                 <div class="specs-list">
@@ -64,7 +65,7 @@
     public int Id { get; set; }
 
     private ArticleDto? article;
-	private int quantity = 1;
+    private int quantity = 1;
     private string errorMessage = string.Empty;
 
 
@@ -81,25 +82,32 @@
         }
     }
 
-    private async Task AjouterAuPanier()
+    async Task AjouterAuPanier()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        string? token = await AuthStateProvider.GetTokenAsync();
 
-        var user = authState.User;
-
-        if (!user.Identity!.IsAuthenticated)
+        if (string.IsNullOrEmpty(token))
         {
             Navigation.NavigateTo("/login");
             return;
         }
 
-		var claims = user.Claims.ToList();
-
+        int? userId = AuthStateProvider.GetUserIdFromToken(token);
         var panierDetails = new PanierDetailDto
         {
             ArticleId = article!.Id,
             Quantite = quantity,
-            // ClientId = claims.FirstOrDefault(c => c.Type == "sub")?.Value ?? string.Empty
+			ClientId = userId!.Value
 		};
+
+        try
+        {
+            await HttpService.AjouterArticlePanier(panierDetails);
+			Navigation.NavigateTo("/cart");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors de l'ajout au panier: {ex.Message}";
+		}
 	}   
 }
