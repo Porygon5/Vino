@@ -1,5 +1,6 @@
 ﻿@page "/wines"
 @using VinoTransverse.Dto
+@using VinoWebApp.Helpers
 @using VinoWebApp.Services
 @inject HttpClientService HttpService
 @inject NavigationManager Navigation
@@ -154,7 +155,7 @@
                         <a href="product/@article.Id" class="wine-card-link">
                             <div class="wine-card">
                                 <div class="card-image-placeholder">
-                                    <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+                                    <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
                                 </div>
 
                                 <div class="card-info">
