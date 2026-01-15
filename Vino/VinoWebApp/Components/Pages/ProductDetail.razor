@@ -1,6 +1,7 @@
 ﻿@page "/product/{Id:int}"
 @rendermode InteractiveServer
 @using VinoTransverse.Dto
+@using VinoWebApp.Helpers
 @using VinoWebApp.Services
 @inject HttpClientService HttpService
 @inject NavigationManager Navigation
@@ -29,7 +30,7 @@
         <div class="product-content">
             <div class="image-section">
                 <div class="image-placeholder-large">
-                    <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon-large" />
+                    <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
                 </div>
             </div>
 

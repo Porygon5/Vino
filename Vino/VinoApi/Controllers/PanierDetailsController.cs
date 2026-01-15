@@ -27,10 +27,11 @@ namespace VinoApi.Controllers
 
         // GET: api/PanierDetails
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<PanierDetailDto>>> GetPanierDetails()
+        public async Task<ActionResult<IEnumerable<PanierDetailDto>>> GetPanierDetails(int ClientId)
         {
             var panierDetails = await _context.PanierDetails
                 .Include(pd => pd.Article)
+                .Where(pd => pd.ClientId == ClientId)
                 .ToListAsync();
             return Ok(panierDetails.Select(pd => pd.ToDto()));
         }

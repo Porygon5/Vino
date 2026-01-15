@@ -1,7 +1,9 @@
-﻿using Newtonsoft.Json;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Newtonsoft.Json;
 using NuGet.Common;
 using System.Net;
 using System.Text;
+using VinoModel.Entities;
 using VinoTransverse.Dto;
 
 namespace VinoWebApp.Services;
@@ -203,5 +205,187 @@ public class HttpClientService
         }
     }
 
+    public async Task<List<PanierDetailDto>> GetPanierDetails()
+    {
+        try
+        {
+            string route = $"api/PanierDetails";
+            string? token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            int? clientId = _authStateProvider.GetUserIdFromToken(token);
+
+            if (clientId == null)
+            {
+                return new List<PanierDetailDto>();
+            }
+            else
+            {
+                route += $"?ClientId={clientId}";
+            }
+
+            var response = await _httpClient.GetAsync(route);
+
+            if (response.IsSuccessStatusCode)
+            {
+                string resultat = await response.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<List<PanierDetailDto>>(resultat)
+                    ?? throw new FormatException($"Erreur de désérialisation: {route}");
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors du chargement des détails du panier: {ex.Message}", ex);
+        }
+    }
+
     #endregion
+
+    #region Client
+
+    public async Task<ClientDto> GetClientConnecte()
+    {
+        try
+        {
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            var ClientId = _authStateProvider.GetUserIdFromToken(token);
+
+            if (!ClientId.HasValue)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            string route = $"api/clients/{ClientId}";
+
+            var response = await _httpClient.GetAsync(route);
+
+            if (response.IsSuccessStatusCode)
+            {
+                string resultat = await response.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<ClientDto>(resultat)
+                    ?? throw new FormatException($"Erreur de désérialisation: {route}");
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
+        }
+    }
+
+    public async Task ModifierClient(ClientDto client)
+    {
+        try
+        {
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            string route = $"api/clients/{client.Id}";
+
+            var json = JsonConvert.SerializeObject(client);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PutAsync(route, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
+        }
+    }
+
+    public async Task CreerCommande(CommandeClientDto commande)
+    {
+        try
+        {
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (string.IsNullOrEmpty(token))
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            string route = "api/CommandeClients";
+
+            var json = JsonConvert.SerializeObject(commande);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PostAsync(route, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+
+            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur lors de la création de la commande ({response.StatusCode}): {errorContent}");
+        }
+        catch (UnauthorizedAccessException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Échec de la validation de la commande : {ex.Message}", ex);
+        }
+    }
+    #endregion
+
 }

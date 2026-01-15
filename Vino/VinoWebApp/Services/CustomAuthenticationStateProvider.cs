@@ -87,7 +87,7 @@ namespace VinoWebApp.Services
         {
             try
             {
-                return await _jsRuntime.InvokeAsync<string?>("localStorage.getItem", TOKEN_KEY);
+                return await _jsRuntime.InvokeAsync<string?>("sessionStorage.getItem", TOKEN_KEY);
             }
             catch
             {
@@ -137,12 +137,12 @@ namespace VinoWebApp.Services
         }
         private async Task SetTokenAsync(string token)
         {
-            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", TOKEN_KEY, token);
+            await _jsRuntime.InvokeVoidAsync("sessionStorage.setItem", TOKEN_KEY, token);
         }
 
         private async Task RemoveTokenAsync()
         {
-            await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", TOKEN_KEY);
+            await _jsRuntime.InvokeVoidAsync("sessionStorage.removeItem", TOKEN_KEY);
         }
     }
 }
