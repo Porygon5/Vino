@@ -12,7 +12,7 @@ public class HttpClientService
 {
     private readonly HttpClient _httpClient;
     private CustomAuthenticationStateProvider _authStateProvider;
-    private const string BaseAddress = "https://localhost:53366/";
+    private const string BaseAddress = "https://localhost:56498/";
 
     public HttpClientService(HttpClient httpClient, CustomAuthenticationStateProvider AuthStateProvider)
     {

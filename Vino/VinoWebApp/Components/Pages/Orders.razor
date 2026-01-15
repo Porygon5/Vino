@@ -1,6 +1,10 @@
-﻿@page "/orders"
+@page "/orders"
 @using Microsoft.AspNetCore.Components.Authorization
-@* C'est cette ligne qui active les clics *@
+@using VinoWebApp.Services
+@using VinoTransverse.Dto
+@inject HttpClient Http
+@inject NavigationManager Navigation
+@inject CustomAuthenticationStateProvider AuthProvider
 @rendermode InteractiveServer
 
 <PageTitle>Historique des commandes - Vino</PageTitle>
@@ -10,63 +14,108 @@
         <div class="orders-wrapper">
             <h2 class="page-title">HISTORIQUE DES COMMANDES</h2>
 
-            <div class="orders-list">
-                @foreach (var order in myOrders)
-                {
-                    @* On crée une variable locale pour éviter les bugs de boucle *@
-                    var currentOrder = order;
+            @if (loading)
+            {
+                <div class="loading-container">
+                    <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+                    <p style="color: #ccc; margin-top: 1rem;">Chargement de vos commandes...</p>
+                </div>
+            }
+            else if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="error-message">
+                    <MudIcon Icon="@Icons.Material.Filled.Error" Style="color: #ff6b6b;" />
+                    <span>@errorMessage</span>
+                </div>
+            }
+            else if (myOrders == null || !myOrders.Any())
+            {
+                <div class="empty-state">
+                    <MudIcon Icon="@Icons.Material.Outlined.ShoppingCart" Style="font-size: 4rem; color: #666;" />
+                    <p style="color: #ccc; margin-top: 1rem;">Vous n'avez pas encore passé de commande</p>
+                    <MudButton Href="/wines" Variant="Variant.Filled" Style="margin-top: 1rem; background-color: #FFC107; color: black; font-weight: bold;">
+                        Découvrir nos produits
+                    </MudButton>
+                </div>
+            }
+            else
+            {
+                <div class="orders-summary">
+                    <span style="color: #ccc;">
+                        <strong>@myOrders.Count</strong> commande(s) -
+                        Total dépensé : <strong style="color: #4caf50;">@myOrders.Sum(o => o.MontantTotal).ToString("C")</strong>
+                    </span>
+                </div>
 
-                    <div class="order-card">
-                        <div class="order-header" @onclick="() => ToggleOrder(currentOrder)">
+                <div class="orders-list">
+                    @foreach (var order in myOrders)
+                    {
+                        var currentOrder = order;
 
-                            <div class="header-info-group">
-                                <span class="info-label">Commande effectuée le :</span>
-                                <span class="info-value">@currentOrder.Date</span>
+                        <div class="order-card">
+                            <div class="order-header" @onclick="() => ToggleOrder(currentOrder)">
+
+                                <div class="header-info-group">
+                                    <span class="info-label">Commande effectuée le :</span>
+                                    <span class="info-value">@currentOrder.DateFormatee</span>
+                                </div>
+
+                                <div class="header-info-group">
+                                    <span class="info-label">Total :</span>
+                                    <span class="info-value">@currentOrder.MontantTotal.ToString("C")</span>
+                                </div>
+
+                                <div class="header-info-group">
+                                    <span class="info-label">Référence :</span>
+                                    <span class="info-value">@currentOrder.Reference</span>
+                                </div>
+
+                                <div class="header-info-group">
+                                    <span class="info-label">Statut :</span>
+                                    <span class="status-badge @GetStatusClass(currentOrder.Statut)">
+                                        @currentOrder.Statut
+                                    </span>
+                                </div>
+
+                                <div class="expand-icon">
+                                    <MudIcon Icon="@(GetIsExpanded(currentOrder)? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" />
+                                </div>
                             </div>
 
-                            <div class="header-info-group">
-                                <span class="info-label">Total :</span>
-                                <span class="info-value">@currentOrder.Total</span>
-                            </div>
-
-                            <div class="header-info-group">
-                                <span class="info-label">Référence :</span>
-                                <span class="info-value">@currentOrder.Reference</span>
-                            </div>
-
-                            <div class="expand-icon">
-                                <MudIcon Icon="@(currentOrder.IsExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" />
-                            </div>
-                        </div>
-
-                        @if (currentOrder.IsExpanded)
-                        {
-                            <div class="order-body">
-                                @foreach (var item in currentOrder.Items)
-                                {
-                                    <div class="order-item">
-                                        <div class="item-image-placeholder">
-                                            <MudIcon Icon="@Icons.Material.Outlined.Image" Class="placeholder-icon" />
-                                        </div>
-
-                                        <div class="item-details">
-                                            <div class="item-label">@item.Label</div>
-                                            <div class="item-maison">@item.Maison</div>
-
-                                            <div class="item-qty-badge">
-                                                <span>Quantité : </span>
-                                                <span class="qty-pill">@item.Quantity</span>
+                            @if (GetIsExpanded(currentOrder))
+                            {
+                                <div class="order-body">
+                                    @foreach (var item in currentOrder.Details)
+                                    {
+                                        <div class="order-item">
+                                            <div class="item-image-placeholder">
+                                                <img src="@GetImageUrl(item.ArticleImageUrl)" alt="@item.ArticleLibelle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;" />
                                             </div>
-                                        </div>
 
-                                        <div class="item-price">Prix : @item.Price</div>
+                                            <div class="item-details">
+                                                <div class="item-label">@item.ArticleLibelle</div>
+                                                <div class="item-maison">Réf: @item.ArticleReference</div>
+
+                                                <div class="item-qty-badge">
+                                                    <span>Quantité : </span>
+                                                    <span class="qty-pill">@item.Quantite</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="item-price">@item.SousTotal.ToString("C")</div>
+                                        </div>
+                                    }
+
+                                    <div class="order-total">
+                                        <span class="total-label">Total de la commande :</span>
+                                        <span class="total-value">@currentOrder.MontantTotal.ToString("C")</span>
                                     </div>
-                                }
-                            </div>
-                        }
-                    </div>
-                }
-            </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
         </div>
     </Authorized>
     <NotAuthorized>
@@ -75,38 +124,115 @@
 </AuthorizeView>
 
 @code {
-    class OrderItem
+    List<CommandeClientDto> myOrders = new();
+    bool loading = true;
+    string? errorMessage = null;
+
+    // Dictionnaire pour stocker l'état d'expansion des commandes
+    Dictionary<int, bool> expandedOrders = new();
+
+    protected override async Task OnInitializedAsync()
     {
-        public string Label { get; set; } = "Libellé";
-        public string Maison { get; set; } = "Maison";
-        public int Quantity { get; set; } = 2;
-        public string Price { get; set; } = "300€";
+        await ChargerCommandes();
     }
 
-    class Order
+    private async Task ChargerCommandes()
     {
-        public string Date { get; set; } = "15/05/2025";
-        public string Total { get; set; } = "350€";
-        public string Reference { get; set; } = "REF-15052025XC";
-        public bool IsExpanded { get; set; } = false;
-        public List<OrderItem> Items { get; set; } = new();
+        try
+        {
+            loading = true;
+            errorMessage = null;
+
+            // Récupérer l'userId depuis le token
+            var token = await AuthProvider.GetTokenAsync();
+            if (string.IsNullOrEmpty(token))
+            {
+                errorMessage = "Session expirée, veuillez vous reconnecter";
+                return;
+            }
+
+            var userId = AuthProvider.GetUserIdFromToken(token);
+            if (userId == null)
+            {
+                errorMessage = "Utilisateur non authentifié";
+                return;
+            }
+
+            // Configurer le header Authorization
+            Http.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            var response = await Http.GetAsync($"api/CommandeClients/utilisateur/{userId}/historique");
+
+            if (response.IsSuccessStatusCode)
+            {
+                myOrders = await response.Content.ReadFromJsonAsync<List<CommandeClientDto>>() ?? new();
+                // Initialiser l'état d'expansion à false pour chaque commande
+                expandedOrders = myOrders.ToDictionary(o => o.Id, o => false);
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                // Session expirée : déconnecter et laisser AuthorizeView rediriger
+                await AuthProvider.MarkUserAsLoggedOut();
+                errorMessage = "Session expirée, veuillez vous reconnecter";
+            }
+            else
+            {
+                errorMessage = "Erreur lors du chargement de vos commandes";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur : {ex.Message}";
+            Console.WriteLine($"Erreur: {ex.Message}");
+        }
+        finally
+        {
+            loading = false;
+        }
     }
 
-    List<Order> myOrders = new List<Order>();
-
-    protected override void OnInitialized()
+    void ToggleOrder(CommandeClientDto order)
     {
-        // Charger les commandes
-        var itemsList = new List<OrderItem> { new OrderItem(), new OrderItem() };
-        myOrders.Add(new Order { IsExpanded = true, Items = itemsList });
-        myOrders.Add(new Order { IsExpanded = false, Items = itemsList });
+        if (order != null)
+        {
+            expandedOrders[order.Id] = !GetIsExpanded(order);
+            StateHasChanged();
+        }
     }
 
-    void ToggleOrder(Order order)
+    bool GetIsExpanded(CommandeClientDto order)
     {
-        // La logique est bien ici !
-        order.IsExpanded = !order.IsExpanded;
-        // On force Blazor à redessiner la page
-        StateHasChanged();
+        return order != null && expandedOrders.TryGetValue(order.Id, out var isExpanded) && isExpanded;
+    }
+
+    string GetStatusClass(string statut)
+    {
+        return statut?.ToLower() switch
+        {
+            "en attente" => "status-warning",
+            "validée" => "status-info",
+            "en préparation" => "status-primary",
+            "expédiée" => "status-success",
+            "livrée" => "status-success",
+            "annulée" => "status-danger",
+            _ => "status-secondary"
+        };
+    }
+
+    string GetImageUrl(string? imageUrl)
+    {
+        if (string.IsNullOrEmpty(imageUrl))
+        {
+            return "/images/placeholder-wine.png";
+        }
+
+        // Si l'URL est relative, ajouter l'URL de base de l'API
+        if (imageUrl.StartsWith("/"))
+        {
+            return $"https://localhost:56498{imageUrl}";
+        }
+
+        return imageUrl;
     }
 }
