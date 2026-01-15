@@ -1,5 +1,6 @@
 @page "/orders"
 @using Microsoft.AspNetCore.Components.Authorization
+@using VinoWebApp.Helpers
 @using VinoWebApp.Services
 @using VinoTransverse.Dto
 @inject HttpClient Http
@@ -89,7 +90,7 @@
                                     {
                                         <div class="order-item">
                                             <div class="item-image-placeholder">
-                                                <img src="@GetImageUrl(item.ArticleImageUrl)" alt="@item.ArticleLibelle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;" />
+                                                <img src="@ImageUrlHelper.GetImageUrl(item.ArticleImageUrl)" alt="@item.ArticleLibelle" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;" />
                                             </div>
 
                                             <div class="item-details">
@@ -218,21 +219,5 @@
             "annulée" => "status-danger",
             _ => "status-secondary"
         };
-    }
-
-    string GetImageUrl(string? imageUrl)
-    {
-        if (string.IsNullOrEmpty(imageUrl))
-        {
-            return "/images/placeholder-wine.png";
-        }
-
-        // Si l'URL est relative, ajouter l'URL de base de l'API
-        if (imageUrl.StartsWith("/"))
-        {
-            return $"https://localhost:56498{imageUrl}";
-        }
-
-        return imageUrl;
     }
 }

@@ -47,7 +47,7 @@
                                     <div class="item-image-placeholder">
                                         <img src="@ImageUrlHelper.GetImageUrl(detail.Article?.ImageUrl)"
                                              alt="@detail.Article?.Libelle"
-                                             class="result-image" />
+                                             class="result-image"/>
                                     </div>
 
                                     <div class="item-details">
@@ -216,6 +216,6 @@
         }
 
         cart.Clear();
-        Navigation.NavigateTo("/historique");
+        Navigation.NavigateTo("/orders");
     }
 }
