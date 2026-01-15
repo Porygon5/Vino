@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using NuGet.Common;
 using System.Net;
 using System.Text;
+using VinoModel.Entities;
 using VinoTransverse.Dto;
 
 namespace VinoWebApp.Services;
@@ -301,5 +302,90 @@ public class HttpClientService
             throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
         }
     }
+
+    public async Task ModifierClient(ClientDto client)
+    {
+        try
+        {
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            string route = $"api/clients/{client.Id}";
+
+            var json = JsonConvert.SerializeObject(client);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PutAsync(route, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors du chargement des articles: {ex.Message}", ex);
+        }
+    }
+
+    public async Task CreerCommande(CommandeClientDto commande)
+    {
+        try
+        {
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (string.IsNullOrEmpty(token))
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            string route = "api/CommandeClients";
+
+            var json = JsonConvert.SerializeObject(commande);
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PostAsync(route, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+
+            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Erreur lors de la création de la commande ({response.StatusCode}): {errorContent}");
+        }
+        catch (UnauthorizedAccessException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Échec de la validation de la commande : {ex.Message}", ex);
+        }
+    }
     #endregion
+
 }

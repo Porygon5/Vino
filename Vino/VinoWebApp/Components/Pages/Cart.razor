@@ -1,5 +1,6 @@
 ﻿@page "/cart"
 @using Microsoft.AspNetCore.Components.Authorization
+@using System.Collections.ObjectModel
 @using VinoTransverse.Dto
 @using VinoWebApp.Helpers
 @using VinoWebApp.Services
@@ -156,6 +157,8 @@
         catch (UnauthorizedAccessException ex)
         {
             // L'utilisateur n'est plus authentifié
+            Console.WriteLine($"Session expiré: {ex}");
+
             errorMessage = "Votre session a expiré.";
             await Task.Delay(2000);
             Navigation.NavigateTo("/login", forceLoad: true);
@@ -182,6 +185,37 @@
         if (client == null || !cart.Any())
             return;
 
-        // TODO: Implémenter la validation de commande
+        var commande = new CommandeClientDto
+        {
+            ClientId = client.Id,
+            Reference = $"CC-{DateTime.Now:yyyyMMddHHmmss}",
+            Date = DateTime.UtcNow,
+            Statut = "En attente",
+			AdresseLivraison = client.Adresse + " " + client.CodePostal + " " + client.Ville,
+            Details = new ObservableCollection<CommandeDetailDto>(
+                cart.Select(d => new CommandeDetailDto
+                {
+                    ArticleId = d.ArticleId,
+                    Quantite = d.Quantite
+                })
+            )
+        };
+
+        try
+        {
+            if (saveInfo)
+                await HttpService.ModifierClient(client);
+
+            await HttpService.CreerCommande(commande);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erreur lors de la validation de la commande: {ex}");
+            errorMessage = "Une erreur est survenue lors de la validation de la commande.";
+            return;
+        }
+
+        cart.Clear();
+        Navigation.NavigateTo("/historique");
     }
 }
