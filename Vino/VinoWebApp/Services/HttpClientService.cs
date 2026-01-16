@@ -255,6 +255,83 @@ public class HttpClientService
         }
     }
 
+    public async Task ModifierPanierDetail(PanierDetailDto panierDetail)
+    {
+        try
+        {
+            string route = $"api/PanierDetails/{panierDetail.ClientId}/{panierDetail.ArticleId}";
+
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            var jsonPayload = JsonConvert.SerializeObject(panierDetail);
+            var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PutAsync(route, content);
+            
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors de la modification du panier: {ex.Message}", ex);
+        }
+    }
+
+    public async Task SupprimerPanierDetail(int clientId, int articleId)
+    {
+        try
+        {
+            string route = $"api/PanierDetails/{clientId}/{articleId}";
+
+            var token = await _authStateProvider.GetTokenAsync();
+
+            if (token == null)
+            {
+                throw new UnauthorizedAccessException("Utilisateur non authentifié.");
+            }
+
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+            var response = await _httpClient.DeleteAsync(route);
+            
+            if (response.IsSuccessStatusCode)
+            {
+                return;
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                throw new UnauthorizedAccessException("Votre session a expiré. Veuillez vous reconnecter.");
+            }
+            else
+            {
+                throw new Exception($"Erreur HTTP {response.StatusCode}: {response.ReasonPhrase}");
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Erreur lors de la suppression du panier: {ex.Message}", ex);
+        }
+    }
+
     #endregion
 
     #region Client

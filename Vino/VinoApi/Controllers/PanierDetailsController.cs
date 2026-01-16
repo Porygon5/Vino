@@ -90,6 +90,40 @@ namespace VinoApi.Controllers
             return NoContent();
         }
 
+        // PUT: api/PanierDetails/{clientId}/{articleId}
+        [HttpPut("{clientId}/{articleId}")]
+        public async Task<IActionResult> PutPanierDetailByClientAndArticle(int clientId, int articleId, PanierDetailDto panierDetailDto)
+        {
+            var panierDetail = await _context.PanierDetails
+                .FirstOrDefaultAsync(pd => pd.ClientId == clientId && pd.ArticleId == articleId);
+            
+            if (panierDetail == null)
+            {
+                return NotFound();
+            }
+
+            panierDetail.UpdateFromDto(panierDetailDto);
+            _context.Entry(panierDetail).State = EntityState.Modified;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!PanierDetailExists(panierDetail.Id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return NoContent();
+        }
+
         // POST: api/PanierDetails
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
@@ -111,6 +145,24 @@ namespace VinoApi.Controllers
         public async Task<IActionResult> DeletePanierDetail(int id)
         {
             var panierDetail = await _context.PanierDetails.FindAsync(id);
+            if (panierDetail == null)
+            {
+                return NotFound();
+            }
+
+            _context.PanierDetails.Remove(panierDetail);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        // DELETE: api/PanierDetails/{clientId}/{articleId}
+        [HttpDelete("{clientId}/{articleId}")]
+        public async Task<IActionResult> DeletePanierDetailByClientAndArticle(int clientId, int articleId)
+        {
+            var panierDetail = await _context.PanierDetails
+                .FirstOrDefaultAsync(pd => pd.ClientId == clientId && pd.ArticleId == articleId);
+            
             if (panierDetail == null)
             {
                 return NotFound();

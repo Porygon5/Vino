@@ -14,9 +14,17 @@
 <div class="detail-wrapper">
     @if (!string.IsNullOrEmpty(errorMessage))
     {
-        <div class="error-message">@errorMessage</div>
+        <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-4">
+            @errorMessage
+        </MudAlert>
     }
-    else if (article == null)
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <MudAlert Severity="Severity.Success" Variant="Variant.Filled" Class="mb-4">
+            @successMessage
+        </MudAlert>
+    }
+    @if (article == null && string.IsNullOrEmpty(errorMessage))
     {
         <div class="loading">Chargement...</div>
     }
@@ -52,9 +60,25 @@
             <div class="action-block">
                 <div class="price-display">Prix : @article!.PrixUnitaireClient €</div>
 
-                <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
+                @if (article.QuantiteActuelle > 0)
+                {
+                    <input type="number" 
+                           @bind="quantity" 
+                           @bind:event="oninput"
+                           @onchange="ResetMessages"
+                           min="1" 
+                           max="@article.QuantiteActuelle"
+                           class="qty-input" 
+                           placeholder="Quantité" />
 
-                <button class="btn-add-cart" @onclick="AjouterAuPanier">Ajouter au panier</button>
+                    <button class="btn-add-cart" @onclick="AjouterAuPanier">Ajouter au panier</button>
+                }
+                else
+                {
+                    <MudAlert Severity="Severity.Warning" Variant="Variant.Filled" Class="mt-3">
+                        Rupture de stock
+                    </MudAlert>
+                }
             </div>
         </div>
     }
@@ -67,6 +91,7 @@
     private ArticleDto? article;
     private int quantity = 1;
     private string errorMessage = string.Empty;
+    private string successMessage = string.Empty;
 
 
     protected override async Task OnInitializedAsync()
@@ -82,8 +107,27 @@
         }
     }
 
+    private void ResetMessages()
+    {
+        errorMessage = string.Empty;
+        successMessage = string.Empty;
+    }
+
     async Task AjouterAuPanier()
     {
+        // Validation de la quantité
+        if (quantity < 1)
+        {
+            errorMessage = "La quantité doit être au minimum de 1";
+            return;
+        }
+
+        if (article?.QuantiteActuelle < quantity)
+        {
+            errorMessage = $"Stock insuffisant. Disponible : {article?.QuantiteActuelle ?? 0} unité(s)";
+            return;
+        }
+
         string? token = await AuthStateProvider.GetTokenAsync();
 
         if (string.IsNullOrEmpty(token))

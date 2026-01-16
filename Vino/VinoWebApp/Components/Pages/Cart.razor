@@ -57,6 +57,9 @@
                                             <span>Quantité : </span>
                                             <input type="number"
                                                    value="@detail.Quantite"
+                                                   min="1"
+                                                   max="@detail.Article?.QuantiteActuelle"
+                                                   @onchange="@(e => ModifierQuantite(detail, e))"
                                                    class="qty-input-small" />
                                         </div>
                                     </div>
@@ -65,7 +68,7 @@
                                         <div class="item-price">
                                             Prix : @((detail.Article?.PrixUnitaireClient ?? 0) * detail.Quantite) €
                                         </div>
-                                        <button class="btn-delete">
+                                        <button class="btn-delete" @onclick="@(() => SupprimerArticle(detail))">
                                             <MudIcon Icon="@Icons.Material.Filled.DeleteOutline" />
                                         </button>
                                     </div>
@@ -178,6 +181,57 @@
     {
         await ChargerDonnees();
         StateHasChanged();
+    }
+
+    private async Task ModifierQuantite(PanierDetailDto detail, ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int nouvelleQuantite))
+        {
+            // Validation
+            if (nouvelleQuantite < 1)
+            {
+                errorMessage = "La quantité doit être au minimum de 1";
+                await ChargerDonnees(); // Recharger pour annuler la modification
+                return;
+            }
+
+            if (detail.Article?.QuantiteActuelle < nouvelleQuantite)
+            {
+                errorMessage = $"Stock insuffisant pour {detail.Article?.Libelle}. Disponible : {detail.Article?.QuantiteActuelle ?? 0}";
+                await ChargerDonnees(); // Recharger pour annuler la modification
+                return;
+            }
+
+            try
+            {
+                detail.Quantite = nouvelleQuantite;
+                await HttpService.ModifierPanierDetail(detail);
+                
+                // Recalculer le total
+                total = cart.Sum(d => (d.Article?.PrixUnitaireClient ?? 0) * d.Quantite);
+                errorMessage = string.Empty;
+            }
+            catch (Exception ex)
+            {
+                errorMessage = $"Erreur lors de la modification : {ex.Message}";
+                await ChargerDonnees();
+            }
+        }
+    }
+
+    private async Task SupprimerArticle(PanierDetailDto detail)
+    {
+        try
+        {
+            await HttpService.SupprimerPanierDetail(detail.ClientId, detail.ArticleId);
+            cart.Remove(detail);
+            total = cart.Sum(d => (d.Article?.PrixUnitaireClient ?? 0) * d.Quantite);
+            errorMessage = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors de la suppression : {ex.Message}";
+        }
     }
 
     private async Task ValiderCommande()
