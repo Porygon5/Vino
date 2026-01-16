@@ -159,7 +159,7 @@ namespace VinoWebApp.Services
         private async Task RemoveTokenAsync()
         {
             await _jsRuntime.InvokeVoidAsync("sessionStorage.removeItem", TOKEN_KEY);
-            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", TOKEN_KEY);
+            await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", TOKEN_KEY);
         }
     }
 }
