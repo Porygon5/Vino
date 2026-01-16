@@ -34,19 +34,11 @@
                 </div>
             </div>
 
-            <div class="info-section">
-
+            <div class="info-section">"
                 <p class="description-text">
                     @article!.Description
                 </p>
 
-                <div class="action-block">
-                    <div class="price-display">Prix : @article!.PrixUnitaireClient €</div>
-
-                    <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
-
-                    <button class="btn-add-cart" @onclick="AjouterAuPanier">Ajouter au panier</button>
-                </div>
 
                 <div class="specs-list">
                     <div class="spec-item"><span class="label">Année :</span> @article!.Annee</div>
@@ -55,10 +47,15 @@
                     <div class="spec-item"><span class="label">Volume :</span> @article!.Volume</div>
                     <div class="spec-item"><span class="label">Degré d'alcool :</span> @article!.DegreAlcool</div>
                 </div>
-
-
             </div>
 
+            <div class="action-block">
+                <div class="price-display">Prix : @article!.PrixUnitaireClient €</div>
+
+                <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
+
+                <button class="btn-add-cart" @onclick="AjouterAuPanier">Ajouter au panier</button>
+            </div>
         </div>
     }
 </div>

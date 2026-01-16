@@ -21,7 +21,7 @@ namespace VinoWebApp.Services
         }
 
         // Connecte l'utilisateur avec email et mot de passe
-        public async Task<LoginResult> LoginAsync(string email, string password)
+        public async Task<LoginResult> LoginAsync(string email, string password, bool rememberMe)
         {
             try
             {
@@ -50,7 +50,7 @@ namespace VinoWebApp.Services
                 }
 
                 // 6. Enregistrer le token dans le AuthenticationStateProvider
-                await _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token);
+                await _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token, rememberMe);
 
                 // 7. Retourner le succès
                 return new LoginResult
@@ -116,7 +116,7 @@ namespace VinoWebApp.Services
                 }
 
                 // Connecter automatiquement l'utilisateur
-                await _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token);
+                await _authStateProvider.MarkUserAsAuthenticated(loginResponse.Token, false);
 
                 return new LoginResult
                 {

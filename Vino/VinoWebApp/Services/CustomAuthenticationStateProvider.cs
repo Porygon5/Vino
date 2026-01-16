@@ -1,7 +1,8 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.JSInterop;
+using NuGet.Common;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using VinoTransverse.Dto;
 
 namespace VinoWebApp.Services
@@ -60,10 +61,10 @@ namespace VinoWebApp.Services
         }
 
         // Après une connexion réussie
-        public async Task MarkUserAsAuthenticated(string token)
+        public async Task MarkUserAsAuthenticated(string token, bool rememberMe)
         {
             // Sauvegarder le token dans sessionStorage
-            await SetTokenAsync(token);
+            await SetTokenAsync(token, rememberMe);
 
             var claims = ParseClaimsFromJwt(token);
             var identity = new ClaimsIdentity(claims, "jwt");
@@ -87,7 +88,13 @@ namespace VinoWebApp.Services
         {
             try
             {
-                return await _jsRuntime.InvokeAsync<string?>("sessionStorage.getItem", TOKEN_KEY);
+                var token = await _jsRuntime.InvokeAsync<string?>("localStorage.getItem", TOKEN_KEY);
+
+                if (token != null)
+                    return token;
+
+                token = await _jsRuntime.InvokeAsync<string?>("sessionStorage.getItem", TOKEN_KEY);
+                return token;
             }
             catch
             {
@@ -135,14 +142,24 @@ namespace VinoWebApp.Services
             }
             return null;
         }
-        private async Task SetTokenAsync(string token)
+        private async Task SetTokenAsync(string token, bool rememberMe)
         {
-            await _jsRuntime.InvokeVoidAsync("sessionStorage.setItem", TOKEN_KEY, token);
+            if (rememberMe)
+            {
+                // Si "Remember Me" est coché, on utilise localStorage
+                await _jsRuntime.InvokeVoidAsync("localStorage.setItem", TOKEN_KEY, token);
+            }
+            else
+            {
+                // Sinon, on utilise sessionStorage
+                await _jsRuntime.InvokeVoidAsync("sessionStorage.setItem", TOKEN_KEY, token);
+            }
         }
 
         private async Task RemoveTokenAsync()
         {
             await _jsRuntime.InvokeVoidAsync("sessionStorage.removeItem", TOKEN_KEY);
+            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", TOKEN_KEY);
         }
     }
 }

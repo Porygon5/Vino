@@ -89,7 +89,7 @@
 
         try
         {
-            var result = await AuthService.LoginAsync(Email, Password);
+            var result = await AuthService.LoginAsync(Email, Password, RememberMe);
 
             if (result.Success)
             {
