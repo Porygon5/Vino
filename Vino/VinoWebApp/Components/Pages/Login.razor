@@ -23,7 +23,9 @@
 
         @if (!string.IsNullOrEmpty(ErrorMessage))
         {
-            <div class="error-message">@ErrorMessage</div>
+            <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-3">
+                @ErrorMessage
+            </MudAlert>
         }
 
         <form @onsubmit="HandleLogin" @onsubmit:preventDefault="true">

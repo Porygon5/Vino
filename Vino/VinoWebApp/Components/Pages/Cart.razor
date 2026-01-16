@@ -16,13 +16,22 @@
         <div class="cart-wrapper">
             <h2 class="page-title">PANIER</h2>
 
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-3">
+                    @errorMessage
+                </MudAlert>
+            }
+            @if (!string.IsNullOrEmpty(successMessage))
+            {
+                <MudAlert Severity="Severity.Success" Variant="Variant.Filled" Class="mb-3">
+                    @successMessage
+                </MudAlert>
+            }
+
             @if (isLoading)
             {
                 <div class="loading-message">Chargement...</div>
-            }
-            else if (!string.IsNullOrEmpty(errorMessage))
-            {
-                <div class="error-message">@errorMessage</div>
             }
             else if (client == null)
             {
@@ -132,6 +141,7 @@
     private bool isLoading = true;
     private bool saveInfo = false;
     private string errorMessage = string.Empty;
+    private string successMessage = string.Empty;
     private decimal total = 0;
 
     protected override async Task OnInitializedAsync()
@@ -185,6 +195,9 @@
 
     private async Task ModifierQuantite(PanierDetailDto detail, ChangeEventArgs e)
     {
+        errorMessage = string.Empty;
+        successMessage = string.Empty;
+
         if (int.TryParse(e.Value?.ToString(), out int nouvelleQuantite))
         {
             // Validation
@@ -209,7 +222,6 @@
                 
                 // Recalculer le total
                 total = cart.Sum(d => (d.Article?.PrixUnitaireClient ?? 0) * d.Quantite);
-                errorMessage = string.Empty;
             }
             catch (Exception ex)
             {
@@ -221,12 +233,15 @@
 
     private async Task SupprimerArticle(PanierDetailDto detail)
     {
+        errorMessage = string.Empty;
+        successMessage = string.Empty;
+
         try
         {
             await HttpService.SupprimerPanierDetail(detail.ClientId, detail.ArticleId);
             cart.Remove(detail);
             total = cart.Sum(d => (d.Article?.PrixUnitaireClient ?? 0) * d.Quantite);
-            errorMessage = string.Empty;
+            successMessage = "Article supprimé du panier";
         }
         catch (Exception ex)
         {
@@ -236,6 +251,9 @@
 
     private async Task ValiderCommande()
     {
+        errorMessage = string.Empty;
+        successMessage = string.Empty;
+
         if (client == null || !cart.Any())
             return;
 

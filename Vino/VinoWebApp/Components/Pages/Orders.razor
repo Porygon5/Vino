@@ -24,10 +24,12 @@
             }
             else if (!string.IsNullOrEmpty(errorMessage))
             {
-                <div class="error-message">
-                    <MudIcon Icon="@Icons.Material.Filled.Error" Style="color: #ff6b6b;" />
-                    <span>@errorMessage</span>
-                </div>
+                <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-3">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <MudIcon Icon="@Icons.Material.Filled.Error" />
+                        <span>@errorMessage</span>
+                    </div>
+                </MudAlert>
             }
             else if (myOrders == null || !myOrders.Any())
             {

@@ -10,6 +10,13 @@
 
 <div class="wines-wrapper">
 
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-3">
+            @errorMessage
+        </MudAlert>
+    }
+
     <div class="wines-layout">
 
         <aside class="filters-sidebar">
@@ -205,6 +212,8 @@
 
     async Task ApplyFilters()
     {
+        errorMessage = string.Empty;
+        
         try
         {
 			articles = await HttpService.GetArticles(criteres);

@@ -115,6 +115,9 @@
 
     async Task AjouterAuPanier()
     {
+        errorMessage = string.Empty;
+        successMessage = string.Empty;
+
         // Validation de la quantité
         if (quantity < 1)
         {
@@ -147,7 +150,7 @@
         try
         {
             await HttpService.AjouterArticlePanier(panierDetails);
-			Navigation.NavigateTo("/cart");
+            Navigation.NavigateTo("/cart");
         }
         catch (Exception ex)
         {
