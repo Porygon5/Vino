@@ -1,0 +1,282 @@
+/* Components/Pages/Orders.razor.css */
+
+.orders-wrapper {
+    background-color: #262626;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    padding: 2rem 4rem;
+    flex: 1;
+    min-height: 100%;
+}
+
+.page-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+/* États de chargement et erreur */
+.loading-container,
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.error-message {
+    background-color: rgba(255, 107, 107, 0.1);
+    border-left: 4px solid #ff6b6b;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    color: #ff6b6b;
+}
+
+/* Résumé des commandes */
+.orders-summary {
+    background-color: #333333;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+    .orders-summary strong {
+        color: white;
+    }
+
+/* Liste des commandes */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Carte de commande */
+.order-card {
+    background-color: #333333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* En-tête de la commande */
+.order-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+    .order-header:hover {
+        background-color: #3a3a3a;
+    }
+
+.header-info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.95rem;
+    min-width: 180px;
+}
+
+.info-label {
+    color: #ccc;
+}
+
+.info-value {
+    color: white;
+    font-weight: bold;
+}
+
+/* Badges de statut */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background-color: #FFC107;
+    color: black;
+    border: none;
+    min-width: 140px;
+    text-align: center;
+    display: inline-block;
+}
+
+.status-warning,
+.status-info,
+.status-primary,
+.status-success,
+.status-danger,
+.status-secondary {
+    /* Tous les statuts ont le même style jaune */
+    background-color: #FFC107;
+    color: black;
+    border: none;
+}
+
+/* Icône d'expansion */
+.expand-icon {
+    color: #ccc;
+    display: flex;
+    align-items: center;
+}
+
+/* Corps de la commande */
+.order-body {
+    background-color: #2a2a2a;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 1px solid #444;
+}
+
+/* Article de commande */
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+    .order-item:last-child {
+        border-bottom: none;
+    }
+
+/* Image placeholder */
+.item-image-placeholder {
+    width: 80px;
+    height: 60px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: #2a2a2a;
+}
+
+::deep .placeholder-icon {
+    font-size: 2rem;
+    color: #ccc;
+}
+
+/* Détails de l'article */
+.item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-label {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+
+.item-maison {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: bold;
+}
+
+.item-qty-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.qty-pill {
+    background-color: #FFC107;
+    color: #262626;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Prix de l'article */
+.item-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+}
+
+/* Total de la commande */
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-top: 10px;
+    background-color: #333333;
+    border-radius: 4px;
+}
+
+.total-label {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ccc;
+    text-transform: uppercase;
+}
+
+.total-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .orders-wrapper {
+        padding: 1rem;
+    }
+
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+    }
+
+    .expand-icon {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+    }
+
+    .order-item {
+        flex-wrap: wrap;
+    }
+
+    .item-price {
+        margin-left: auto;
+    }
+
+    .order-total {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

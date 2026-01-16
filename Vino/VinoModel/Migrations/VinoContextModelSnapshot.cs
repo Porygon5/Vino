@@ -49,6 +49,9 @@ namespace VinoModel.Migrations
                     b.Property<int>("FournisseurId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("Libelle")
                         .IsRequired()
                         .HasColumnType("text");
@@ -101,6 +104,10 @@ namespace VinoModel.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdresseLivraison")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("ClientId")
                         .HasColumnType("integer");

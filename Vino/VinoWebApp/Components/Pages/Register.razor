@@ -1,0 +1,195 @@
+﻿@page "/register"
+@rendermode InteractiveServer
+@using VinoWebApp.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Inscription - Vino</PageTitle>
+
+<div class="register-wrapper">
+
+    <div class="login-container">
+        <div class="header">
+            <div class="logo">
+                <div class="wineLogo">
+                    <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+                </div>
+                <span>VINO</span>
+            </div>
+            <h1>Créer un nouveau compte</h1>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ErrorMessage))
+        {
+            <div class="error-message">@ErrorMessage</div>
+        }
+
+        <form @onsubmit="HandleRegister" @onsubmit:preventDefault="true">
+
+            <div class="form-row">
+                <input type="text"
+                       placeholder="Prénom"
+                       @bind="Prenom"
+                       disabled="@IsLoading"
+                       required />
+                <input type="text"
+                       placeholder="Nom"
+                       @bind="Nom"
+                       disabled="@IsLoading"
+                       required />
+            </div>
+
+            <input type="email"
+                   class="full-width"
+                   placeholder="Adresse e-mail"
+                   @bind="Email"
+                   disabled="@IsLoading"
+                   required />
+
+            <input type="password"
+                   class="full-width"
+                   placeholder="Mot de passe"
+                   @bind="Password"
+                   disabled="@IsLoading"
+                   required />
+            <input type="password"
+                   class="full-width"
+                   placeholder="Confirmer le mot de passe"
+                   @bind="ConfirmPassword"
+                   disabled="@IsLoading"
+                   required />
+
+            <input type="text"
+                   class="full-width"
+                   placeholder="Adresse (optionnel)"
+                   @bind="Adresse"
+                   disabled="@IsLoading" />
+
+            <div class="form-row zip-city">
+                <input type="text"
+                       placeholder="CP"
+                       @bind="CodePostal"
+                       disabled="@IsLoading" />
+                <input type="text"
+                       placeholder="Ville"
+                       @bind="Ville"
+                       disabled="@IsLoading" />
+            </div>
+
+            <input type="tel"
+                   class="full-width"
+                   placeholder="Téléphone (optionnel)"
+                   @bind="Telephone"
+                   disabled="@IsLoading" />
+
+            <div class="checkbox-container">
+                <input type="checkbox"
+                       id="cgu"
+                       @bind="AcceptCGU"
+                       required />
+                <label for="cgu">J'accepte les conditions générales d'utilisation</label>
+            </div>
+
+            <button type="submit" disabled="@IsLoading">
+                @if (IsLoading)
+                {
+                    <span>Création du compte...</span>
+                }
+                else
+                {
+                    <span>S'INSCRIRE</span>
+                }
+            </button>
+
+            <div class="footer-link">
+                <span>Déjà un compte ?</span>
+                <a href="/login">Se connecter</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@code {
+    private string Nom { get; set; } = string.Empty;
+    private string Prenom { get; set; } = string.Empty;
+    private string Email { get; set; } = string.Empty;
+    private string Password { get; set; } = string.Empty;
+    private string ConfirmPassword { get; set; } = string.Empty;
+    private string? Adresse { get; set; }
+    private string? CodePostal { get; set; }
+    private string? Ville { get; set; }
+    private string? Telephone { get; set; }
+    private bool AcceptCGU { get; set; }
+    private string? ErrorMessage { get; set; }
+    private bool IsLoading { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Rediriger si déjà connecté
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        if (authState.User.Identity?.IsAuthenticated ?? false)
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
+
+    private async Task HandleRegister()
+    {
+        ErrorMessage = null;
+
+        // Validations
+        if (string.IsNullOrWhiteSpace(Nom) || string.IsNullOrWhiteSpace(Prenom) ||
+            string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
+        {
+            ErrorMessage = "Veuillez remplir tous les champs obligatoires.";
+            return;
+        }
+
+        if (Password != ConfirmPassword)
+        {
+            ErrorMessage = "Les mots de passe ne correspondent pas.";
+            return;
+        }
+
+        if (Password.Length < 6)
+        {
+            ErrorMessage = "Le mot de passe doit contenir au moins 6 caractères.";
+            return;
+        }
+
+        if (!AcceptCGU)
+        {
+            ErrorMessage = "Vous devez accepter les conditions générales d'utilisation.";
+            return;
+        }
+
+        IsLoading = true;
+
+        try
+        {
+            var result = await AuthService.RegisterAsync(
+                Nom, Prenom, Email, Password,
+                Adresse, CodePostal, Ville, Telephone);
+
+            if (result.Success)
+            {
+                // Rediriger vers la page d'accueil (l'utilisateur est automatiquement connecté)
+                Navigation.NavigateTo("/");
+            }
+            else
+            {
+                ErrorMessage = result.ErrorMessage;
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Erreur : {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}

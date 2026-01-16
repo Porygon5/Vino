@@ -13,7 +13,7 @@ namespace VinoModel.Migrations
 {
     [DbContext(typeof(VinoContext))]
     [Migration("20251218084231_ajout-groupe-carton")]
-    partial class ajoutgroupecarton
+    partial class Ajoutgroupecarton
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

@@ -24,7 +24,7 @@ namespace VinoWpfApp.Services
 
         public string Message
         {
-            get => _message;
+            get => _message ?? string.Empty;
             set { _message = value; OnPropertyChanged(); }
         }
 
@@ -56,7 +56,7 @@ namespace VinoWpfApp.Services
             _ => "#2196F3"
         };
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -66,7 +66,7 @@ namespace VinoWpfApp.Services
     /// Service singleton pour gérer les notifications de l'application
     public class NotificationService : INotifyPropertyChanged
     {
-        private static NotificationService _instance;
+        private static NotificationService? _instance;
         private static readonly object _lock = new object();
 
         /// Instance (singleton) du service
@@ -85,7 +85,7 @@ namespace VinoWpfApp.Services
             }
         }
 
-        private ObservableCollection<NotificationItem> _notifications;
+        private ObservableCollection<NotificationItem> _notifications = new ObservableCollection<NotificationItem>();
         
         /// Collection des notifications actives
         public ObservableCollection<NotificationItem> Notifications
@@ -96,7 +96,6 @@ namespace VinoWpfApp.Services
 
         private NotificationService()
         {
-            Notifications = new ObservableCollection<NotificationItem>();
         }
 
         /// Affiche une notification
@@ -160,7 +159,7 @@ namespace VinoWpfApp.Services
             Application.Current.Dispatcher.Invoke(() => Notifications.Clear());
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

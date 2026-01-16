@@ -1,0 +1,140 @@
+﻿@using VinoTransverse.Dto
+@using VinoWebApp.Helpers
+@inject HttpClient Http
+@inject NavigationManager Navigation
+
+<div class="search-container">
+    <div class="search-input-wrapper">
+        <input type="text"
+               class="search-input"
+               placeholder="Rechercher un article..."
+               value="@searchQuery"
+               @oninput="OnInputChanged"
+               @onfocus="OnInputFocus"
+               @onblur="OnInputBlur" />
+
+        @if (isLoading)
+        {
+            <span class="search-loading">⏳</span>
+        }
+    </div>
+
+    @if (showResults && searchResults.Any())
+    {
+        <div class="search-results-dropdown">
+            @foreach (var article in searchResults)
+            {
+                <div class="search-result-item" @onclick="() => NavigateToArticle(article.Id)">
+                    <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
+                    <div class="result-info">
+                        <div class="result-name">@article.Libelle</div>
+                        <div class="result-details">
+                            <span class="result-category">@article.FamilleLibelle</span>
+                            <span class="result-price">@article.PrixUnitaireClient.ToString("C")</span>
+                        </div>
+                        @if (article.QuantiteActuelle <= 0)
+                        {
+                            <span class="result-stock-badge out-of-stock">Rupture</span>
+                        }
+                        else if (article.QuantiteActuelle < 10)
+                        {
+                            <span class="result-stock-badge low-stock">Stock faible</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (showResults && searchQuery.Length >= 3 && !searchResults.Any() && !isLoading)
+    {
+        <div class="search-results-dropdown">
+            <div class="search-no-results">Aucun article trouvé</div>
+        </div>
+    }
+</div>
+
+@code {
+    private string searchQuery = string.Empty;
+    private List<ArticleSearchResultDto> searchResults = new();
+    private bool showResults = false;
+    private bool isLoading = false;
+    private System.Threading.Timer? debounceTimer;
+
+    private void OnInputChanged(ChangeEventArgs e)
+    {
+        searchQuery = e.Value?.ToString() ?? string.Empty;
+        OnSearchQueryChanged();
+    }
+
+    private void OnSearchQueryChanged()
+    {
+        debounceTimer?.Dispose();
+
+        if (searchQuery.Length < 3)
+        {
+            searchResults.Clear();
+            showResults = false;
+            StateHasChanged();
+            return;
+        }
+
+        isLoading = true;
+        StateHasChanged();
+
+        debounceTimer = new System.Threading.Timer(async _ =>
+        {
+            await PerformSearch();
+        }, null, 300, Timeout.Infinite); // 300ms de délai avant recherche
+    }
+
+    private async Task PerformSearch()
+    {
+        try
+        {
+            var response = await Http.GetFromJsonAsync<List<ArticleSearchResultDto>>(
+                $"api/articles/search?query={Uri.EscapeDataString(searchQuery)}&limit=5");
+
+            searchResults = response ?? new();
+            showResults = true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erreur lors de la recherche: {ex.Message}");
+            searchResults.Clear();
+        }
+        finally
+        {
+            isLoading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void OnInputFocus()
+    {
+        if (searchQuery.Length >= 3 && searchResults.Any())
+        {
+            showResults = true;
+        }
+    }
+
+    private async Task OnInputBlur()
+    {
+        // Délai pour permettre le clic sur un résultat
+        await Task.Delay(200);
+        showResults = false;
+        StateHasChanged();
+    }
+
+    private void NavigateToArticle(int articleId)
+    {
+        Navigation.NavigateTo($"/product/{articleId}");
+        searchQuery = string.Empty;
+        searchResults.Clear();
+        showResults = false;
+    }
+
+    public void Dispose()
+    {
+        debounceTimer?.Dispose();
+    }
+}

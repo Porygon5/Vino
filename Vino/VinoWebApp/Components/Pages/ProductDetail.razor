@@ -1,0 +1,113 @@
+﻿@page "/product/{Id:int}"
+@rendermode InteractiveServer
+@using VinoTransverse.Dto
+@using VinoWebApp.Helpers
+@using VinoWebApp.Services
+@inject HttpClientService HttpService
+@inject NavigationManager Navigation
+@inject CustomAuthenticationStateProvider AuthStateProvider
+
+
+
+<PageTitle>Détail du vin - Vino</PageTitle>
+
+<div class="detail-wrapper">
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="error-message">@errorMessage</div>
+    }
+    else if (article == null)
+    {
+        <div class="loading">Chargement...</div>
+    }
+    else
+    {
+        <div class="detail-header">
+            <h1 class="product-title">@article!.Libelle</h1>
+        </div>
+
+
+        <div class="product-content">
+            <div class="image-section">
+                <div class="image-placeholder-large">
+                    <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
+                </div>
+            </div>
+
+            <div class="info-section">"
+                <p class="description-text">
+                    @article!.Description
+                </p>
+
+
+                <div class="specs-list">
+                    <div class="spec-item"><span class="label">Année :</span> @article!.Annee</div>
+                    <div class="spec-item"><span class="label">Famille :</span> @article!.FamilleArticle!.Libelle</div>
+                    <div class="spec-item"><span class="label">Maison :</span> @article!.Maison</div>
+                    <div class="spec-item"><span class="label">Volume :</span> @article!.Volume</div>
+                    <div class="spec-item"><span class="label">Degré d'alcool :</span> @article!.DegreAlcool</div>
+                </div>
+            </div>
+
+            <div class="action-block">
+                <div class="price-display">Prix : @article!.PrixUnitaireClient €</div>
+
+                <input type="number" @bind="quantity" min="1" class="qty-input" placeholder="Quantité" />
+
+                <button class="btn-add-cart" @onclick="AjouterAuPanier">Ajouter au panier</button>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private ArticleDto? article;
+    private int quantity = 1;
+    private string errorMessage = string.Empty;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            article = await HttpService.GetArticle(Id);
+        } 
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
+            article = new ArticleDto();
+        }
+    }
+
+    async Task AjouterAuPanier()
+    {
+        string? token = await AuthStateProvider.GetTokenAsync();
+
+        if (string.IsNullOrEmpty(token))
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        int? userId = AuthStateProvider.GetUserIdFromToken(token);
+        var panierDetails = new PanierDetailDto
+        {
+            ArticleId = article!.Id,
+            Quantite = quantity,
+			ClientId = userId!.Value
+		};
+
+        try
+        {
+            await HttpService.AjouterArticlePanier(panierDetails);
+			Navigation.NavigateTo("/cart");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors de l'ajout au panier: {ex.Message}";
+		}
+	}   
+}

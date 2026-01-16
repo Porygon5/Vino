@@ -1,0 +1,252 @@
+﻿@page "/wines"
+@using VinoTransverse.Dto
+@using VinoWebApp.Helpers
+@using VinoWebApp.Services
+@inject HttpClientService HttpService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<PageTitle>Nos Vins - Vino</PageTitle>
+
+<div class="wines-wrapper">
+
+    <div class="wines-layout">
+
+        <aside class="filters-sidebar">
+
+            <!-- MAISON -->
+            <div class="filter-group">
+                <div class="filter-header" @onclick="() => maisonExpanded = !maisonExpanded">
+                    <span class="filter-title">MAISON</span>
+                    <MudIcon Icon="@(maisonExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" Class="filter-arrow" />
+                </div>
+                @if (maisonExpanded)
+                {
+                    <div class="filter-options">
+                        @foreach (var option in filtres.Maisons)
+                        {
+                            <div class="checkbox-row">
+                                <input type="checkbox"
+                                       id="@option"
+                                       checked="@criteres.Maisons.Contains(option)"
+                                       @onchange="e => OnCheckboxChange(criteres.Maisons, option, e.Value!)" />
+                                <label for="@option">@option</label>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- ANNÉE -->
+            <div class="filter-group">
+                <div class="filter-header" @onclick="() => anneeExpanded = !anneeExpanded">
+                    <span class="filter-title">ANNÉE</span>
+                    <MudIcon Icon="@(anneeExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" Class="filter-arrow" />
+                </div>
+                @if (anneeExpanded)
+                {
+                    <div class="filter-options">
+                        @foreach (var option in filtres.Annees)
+                        {
+                            <div class="checkbox-row">
+                                <input type="checkbox"
+                                       id="@option"
+                                       checked="@criteres.Annees.Contains(option)"
+                                       @onchange="e => OnCheckboxChange(criteres.Annees, option, e.Value!)" />
+                                <label for="@option">@option</label>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- DOMAINE -->
+            <div class="filter-group">
+                <div class="filter-header" @onclick="() => domaineExpanded = !domaineExpanded">
+                    <span class="filter-title">DOMAINE</span>
+                    <MudIcon Icon="@(domaineExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" Class="filter-arrow" />
+                </div>
+                @if (domaineExpanded)
+                {
+                    <div class="filter-options">
+                        @foreach (var option in filtres.Fournisseurs)
+                        {
+                            <div class="checkbox-row">
+                                <input type="checkbox" 
+                                       id="@option.Id"
+                                       checked="@criteres.FournisseursIds.Contains(option.Id)"
+                                       @onchange="e => OnCheckboxChange(criteres.FournisseursIds, option.Id, e.Value!)" />
+                                <label for="@option.Id">@option.Nom</label>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- PRIX -->
+            <div class="filter-group">
+                <div class="filter-header" @onclick="() => prixExpanded = !prixExpanded">
+                    <span class="filter-title">PRIX</span>
+                    <MudIcon Icon="@(prixExpanded? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)" Class="filter-arrow" />
+                </div>
+                @if (prixExpanded)
+                {
+                    <div class="price-range">
+                        <div class="input-group">
+                            <label for="prixMin">Prix min</label>
+                            <input type="number" id="prixMin" placeholder="0" min="0" step="0.01" @bind="criteres.PrixMin"/>
+                        </div>
+                        <div class="input-group">
+                            <label for="prixMax">Prix max</label>
+                            <input type="number" id="prixMax" placeholder="1000" min="0" step="0.01" @bind="criteres.PrixMax"/>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <button class="apply-filters-btn" @onclick="ApplyFilters"> 
+                Appliquer les filtres
+            </button>
+
+        </aside>
+
+        <main class="wines-content">
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger">@errorMessage</div>
+            }
+
+            @if (articles == null)
+            {
+                <p>Chargement des vins...</p>
+            }
+            else if (articles.Count == 0)
+            {
+                <p>Aucun vin disponible.</p>
+            }
+            else
+            {
+
+                <div class="content-header">
+                    <h2 class="category-title">VINS ROUGES (@articles.Count)</h2>
+
+                    <div class="sort-container">
+                        <div class="sort-trigger" @onclick="ToggleSortMenu">
+                            <span>Trier par : </span>
+                            <MudIcon Icon="@Icons.Material.Filled.KeyboardArrowDown" />
+                        </div>
+
+                        @if (isSortMenuOpen)
+                        {
+                            <div class="sort-menu-dropdown">
+                                <div class="sort-option" @onclick='() => SortWines("price_asc", "Prix croissant")'>Prix croissant</div>
+                                <div class="sort-option" @onclick='() => SortWines("price_desc", "Prix décroissant")'>Prix décroissant</div>
+                                <div class="sort-option" @onclick='() => SortWines("date_new", "Date (récent)")'>Date (plus récent)</div>
+                                <div class="sort-option" @onclick='() => SortWines("date_old", "Date (ancien)")'>Date (plus ancien)</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="wines-grid">
+                    @foreach (var article in articles)
+                    {
+                        <a href="product/@article.Id" class="wine-card-link">
+                            <div class="wine-card">
+                                <div class="card-image-placeholder">
+                                    <img src="@ImageUrlHelper.GetImageUrl(article.ImageUrl)" alt="@article.Libelle" class="result-image" />
+                                </div>
+
+                                <div class="card-info">
+                                    <div class="wine-label">@article.Libelle</div>
+                                    <div class="wine-maison">@article.Maison</div>
+                                    <div class="wine-price">@article.PrixUnitaireClient.ToString("F2")€</div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+        </main>
+    </div>
+</div>
+
+@code {
+
+    [Parameter]
+    public int FamilyId { get; set; }
+
+    private List<ArticleDto>? articles;
+    private OptionsFiltreArticleDto filtres = new OptionsFiltreArticleDto();
+    private CriteresFiltreArticleDto criteres = new CriteresFiltreArticleDto();
+    private string errorMessage = string.Empty;
+
+    private bool isSortMenuOpen = false;
+
+    private bool maisonExpanded = false;
+    private bool anneeExpanded = false;
+    private bool domaineExpanded = false;
+    private bool prixExpanded = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            articles = await HttpService.GetArticles(new CriteresFiltreArticleDto());
+            filtres = await HttpService.GetFiltres();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
+            articles = new List<ArticleDto>();
+        }
+    }
+
+    async Task ApplyFilters()
+    {
+        try
+        {
+			articles = await HttpService.GetArticles(criteres);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lors du chargement des vins: {ex.Message}";
+            articles = new List<ArticleDto>();
+        }
+	}
+
+    private void OnCheckboxChange<T>(List<T> list, T value, object checkedValue)
+{
+    bool isChecked = (bool)checkedValue;
+    if (isChecked)
+    {
+        if (!list.Contains(value)) list.Add(value);
+    }
+    else
+    {
+        list.Remove(value);
+    }
+}
+    void SortWines(string sortType, string label)
+    {
+        isSortMenuOpen = false;
+
+        if (articles == null) return;
+
+        switch (sortType)
+        {
+            case "price_asc":
+                articles = articles.OrderBy(a => a.PrixUnitaireClient).ToList();
+                break;
+            case "price_desc":
+                articles = articles.OrderByDescending(a => a.PrixUnitaireClient).ToList();
+                break;
+        }
+    }
+
+    void ToggleSortMenu()
+    {
+        isSortMenuOpen = !isSortMenuOpen;
+    }
+}

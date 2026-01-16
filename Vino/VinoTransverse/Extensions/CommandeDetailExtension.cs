@@ -15,6 +15,7 @@ namespace VinoTransverse.Extensions
                 ArticleId = detail.ArticleId,
                 ArticleReference = detail.Article?.Reference ?? string.Empty,
                 ArticleLibelle = detail.Article?.Libelle ?? string.Empty,
+                ArticleImageUrl = detail.Article?.ImageUrl,
                 Quantite = detail.Quantite,
                 PrixUnitaire = detail.Article?.PrixUnitaireClient ?? 0
             };
@@ -30,6 +31,7 @@ namespace VinoTransverse.Extensions
                 ArticleId = detail.ArticleId,
                 ArticleReference = detail.Article?.Reference ?? string.Empty,
                 ArticleLibelle = detail.Article?.Libelle ?? string.Empty,
+                ArticleImageUrl = detail.Article?.ImageUrl,
                 Quantite = detail.Quantite,
                 PrixUnitaire = detail.Article?.PrixUnitaireFournisseur ?? 0
             };

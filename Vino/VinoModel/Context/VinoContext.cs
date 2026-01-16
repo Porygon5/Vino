@@ -30,6 +30,7 @@ namespace VinoModel.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Utilisateur>()
+                .UseTptMappingStrategy()
                 .ToTable("utilisateurs");
             modelBuilder.Entity<Client>()
                 .ToTable("clients");

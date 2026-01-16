@@ -1,0 +1,221 @@
+﻿@page "/cart"
+@using Microsoft.AspNetCore.Components.Authorization
+@using System.Collections.ObjectModel
+@using VinoTransverse.Dto
+@using VinoWebApp.Helpers
+@using VinoWebApp.Services
+@inject HttpClientService HttpService
+@inject CustomAuthenticationStateProvider AuthStateProvider
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<PageTitle>Mon Panier - Vino</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        <div class="cart-wrapper">
+            <h2 class="page-title">PANIER</h2>
+
+            @if (isLoading)
+            {
+                <div class="loading-message">Chargement...</div>
+            }
+            else if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="error-message">@errorMessage</div>
+            }
+            else if (client == null)
+            {
+                <div class="error-message">
+                    Impossible de charger vos informations.
+                    <button @onclick="RechargerClient">Réessayer</button>
+                </div>
+            }
+            else
+            {
+                <div class="cart-layout">
+                    <div class="cart-items-list">
+                        @if (!cart.Any())
+                        {
+                            <div class="empty-cart">Votre panier est vide</div>
+                        }
+                        else
+                        {
+                            @foreach (var detail in cart)
+                            {
+                                <div class="cart-item-card">
+                                    <div class="item-image-placeholder">
+                                        <img src="@ImageUrlHelper.GetImageUrl(detail.Article?.ImageUrl)"
+                                             alt="@detail.Article?.Libelle"
+                                             class="result-image"/>
+                                    </div>
+
+                                    <div class="item-details">
+                                        <div class="item-label">@detail.Article?.Libelle</div>
+                                        <div class="item-maison">@detail.Article?.Maison</div>
+                                        <div class="item-qty-row">
+                                            <span>Quantité : </span>
+                                            <input type="number"
+                                                   value="@detail.Quantite"
+                                                   class="qty-input-small" />
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <div class="item-price">
+                                            Prix : @((detail.Article?.PrixUnitaireClient ?? 0) * detail.Quantite) €
+                                        </div>
+                                        <button class="btn-delete">
+                                            <MudIcon Icon="@Icons.Material.Filled.DeleteOutline" />
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <div class="cart-summary-card">
+                        <div class="total-price">TOTAL : @total €</div>
+
+                        <div class="shipping-form">
+                            <label>Adresse de livraison :</label>
+                            <input type="text"
+                                   placeholder="Adresse*"
+                                   @bind="client.Adresse"
+                                   required />
+
+                            <div class="form-row-half">
+                                <input type="text"
+                                       placeholder="Code postal*"
+                                       @bind="client.CodePostal"
+                                       required />
+                                <input type="text"
+                                       placeholder="Ville*"
+                                       @bind="client.Ville"
+                                       required />
+                            </div>
+
+                            <input type="text"
+                                   placeholder="Téléphone*"
+                                   @bind="client.Telephone"
+                                   required />
+
+                            <div class="checkbox-container">
+                                <input type="checkbox"
+                                       id="saveInfo"
+                                       @bind="saveInfo" />
+                                <label for="saveInfo">Sauvegarder pour mes futures commandes</label>
+                            </div>
+
+                            <button class="btn-checkout"
+                                    @onclick="ValiderCommande"
+                                    disabled="@(!cart.Any())">
+                                VALIDER LA COMMANDE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <RedirectToLogin />
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private List<PanierDetailDto> cart = new();
+    private ClientDto? client;
+    private bool isLoading = true;
+    private bool saveInfo = false;
+    private string errorMessage = string.Empty;
+    private decimal total = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ChargerDonnees();
+    }
+
+    private async Task ChargerDonnees()
+    {
+        isLoading = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            cart = await HttpService.GetPanierDetails();
+
+            total = cart.Sum(d => (d.Article?.PrixUnitaireClient ?? 0) * d.Quantite);
+
+            client = await HttpService.GetClientConnecte();
+
+            if (client == null)
+            {
+                errorMessage = "Impossible de charger vos informations client.";
+            }
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            // L'utilisateur n'est plus authentifié
+            Console.WriteLine($"Session expiré: {ex}");
+
+            errorMessage = "Votre session a expiré.";
+            await Task.Delay(2000);
+            Navigation.NavigateTo("/login", forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur : {ex.Message}";
+            Console.WriteLine($"❌ Erreur dans ChargerDonnees: {ex}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task RechargerClient()
+    {
+        await ChargerDonnees();
+        StateHasChanged();
+    }
+
+    private async Task ValiderCommande()
+    {
+        if (client == null || !cart.Any())
+            return;
+
+        var commande = new CommandeClientDto
+        {
+            ClientId = client.Id,
+            Reference = $"CC-{DateTime.Now:yyyyMMddHHmmss}",
+            Date = DateTime.UtcNow,
+            Statut = "En attente",
+			AdresseLivraison = client.Adresse + " " + client.CodePostal + " " + client.Ville,
+            Details = new ObservableCollection<CommandeDetailDto>(
+                cart.Select(d => new CommandeDetailDto
+                {
+                    ArticleId = d.ArticleId,
+                    Quantite = d.Quantite
+                })
+            )
+        };
+
+        try
+        {
+            if (saveInfo)
+                await HttpService.ModifierClient(client);
+
+            await HttpService.CreerCommande(commande);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erreur lors de la validation de la commande: {ex}");
+            errorMessage = "Une erreur est survenue lors de la validation de la commande.";
+            return;
+        }
+
+        cart.Clear();
+        Navigation.NavigateTo("/orders");
+    }
+}

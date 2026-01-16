@@ -1,0 +1,161 @@
+/* Components/Layout/NavMenu.razor.css */
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    padding: 0 2rem;
+    background-color: #222;
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- SECTION GAUCHE --- */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wineLogo {
+    font-size: 200%;
+    color: #FFC107;
+    display: flex;
+    align-items: center;
+}
+
+/* Lien "Vins" */
+.nav-item-link {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+    .nav-item-link:hover {
+        color: #FFC107 !important;
+    }
+
+/* --- SECTION DROITE --- */
+.navbar-right-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Barre de recherche */
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 400px;
+    max-width: 400px;
+}
+
+/* Ic�nes (Panier / Profil) */
+.action-icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.icon-btn {
+    color: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+    .icon-btn:hover {
+        color: #FFC107 !important;
+        transform: scale(1.1);
+    }
+
+::deep .mud-icon-root {
+    font-size: 1.6rem;
+}
+
+/* --- MENU D�ROULANT PROFIL (Uniquement Profil) --- */
+
+.profile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Le contenu du menu (cach� par d�faut) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #333;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    z-index: 1000;
+    padding: 5px 0;
+    overflow: visible;
+    margin-top: 10px;
+}
+
+/* Afficher le menu au survol */
+.profile-menu:hover .dropdown-content {
+    display: block;
+}
+
+/* Le Pont Invisible (Emp�che la fermeture lors du d�placement de la souris) */
+.dropdown-content::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+}
+
+/* La petite fl�che d�corative */
+.dropdown-content::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: 15px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 5px solid #333;
+}
+
+/* Liens du menu */
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    text-align: left;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+    .dropdown-content a:hover {
+        background-color: #444;
+        color: #FFC107;
+    }

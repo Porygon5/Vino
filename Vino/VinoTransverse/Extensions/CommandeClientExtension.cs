@@ -19,6 +19,7 @@ namespace VinoTransverse.Extensions
                 ClientId = commande.ClientId,
                 ClientNom = commande.Client?.Nom ?? string.Empty,
                 ClientPrenom = commande.Client?.Prenom ?? string.Empty,
+                AdresseLivraison = commande.AdresseLivraison,
                 Details = new ObservableCollection<CommandeDetailDto>(
                     commande.CommandesClients?.Select(d => d.ToDto()).ToList() ?? new List<CommandeDetailDto>()
                 )
@@ -35,6 +36,7 @@ namespace VinoTransverse.Extensions
                 Reference = dto.Reference,
                 Date = dto.Date,
                 Statut = dto.Statut,
+                AdresseLivraison= dto.AdresseLivraison,
                 ClientId = dto.ClientId,
                 CommandesClients = dto.Details.Select(d => d.FromDtoToCommandeClient()).ToList()
             };
@@ -48,6 +50,7 @@ namespace VinoTransverse.Extensions
             entity.Date = dto.Date;
             entity.Statut = dto.Statut;
             entity.ClientId = dto.ClientId;
+            entity.AdresseLivraison = dto.AdresseLivraison;
         }
     }
 }

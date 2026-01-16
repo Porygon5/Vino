@@ -1,0 +1,81 @@
+﻿@* Components/Layout/NavMenu.razor *@
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Authorization
+@using VinoWebApp.Components.Pages
+@using VinoWebApp.Services
+
+<div class="navbar-container">
+
+    <div class="navbar-left">
+        <a class="navbar-brand" href="">
+            <div class="wineLogo">
+                <Blazicon Svg="MdiIcon.GlassWine"></Blazicon>
+            </div>
+            <span>VINO</span>
+        </a>
+
+        <a href="wines" class="nav-item-link" style="color: white; text-decoration: none;">
+            Vins
+        </a>
+    </div>
+
+    <div class="navbar-right-section">
+
+        <div class="search-bar">
+            <SearchBar />
+        </div>
+
+        <div class="action-icons">
+
+            <a href="cart" class="icon-btn">
+                <MudIcon Icon="@Icons.Material.Outlined.ShoppingBasket" />
+            </a>
+
+            <AuthorizeView>
+                <Authorized>
+                    <div class="profile-menu">
+                        <span class="icon-btn" style="cursor: pointer;">
+                            <MudIcon Icon="@Icons.Material.Filled.AccountCircle" />
+                        </span>
+
+                        <div class="dropdown-content">
+                            <a href="orders">Historique des commandes</a>
+                            <a href="#" @onclick="HandleLogout" @onclick:preventDefault="true">Se déconnecter</a>
+                        </div>
+                    </div>
+                </Authorized>
+                <NotAuthorized>
+                    <div class="profile-menu">
+                        <a href="login" class="icon-btn">
+                            <MudIcon Icon="@Icons.Material.Filled.AccountCircle" />
+                        </a>
+
+                        <div class="dropdown-content">
+                            <a href="login">Se connecter</a>
+                            <a href="register">Créer un compte</a>
+                        </div>
+                    </div>
+                </NotAuthorized>
+            </AuthorizeView>
+
+        </div>
+    </div>
+
+</div>
+
+@code {
+    [Inject]
+    private IJSRuntime JSRuntime { get; set; } = null!;
+
+    [Inject]
+    private AuthService AuthService { get; set; } = null!;
+
+    [Inject]
+    private NavigationManager Navigation { get; set; } = null!;
+
+    private async Task HandleLogout()
+    {
+        await AuthService.Logout();
+        Navigation.NavigateTo("/", forceLoad: true);
+    }
+}

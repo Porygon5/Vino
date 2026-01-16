@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VinoModel.Entities
 {
-    [Table("Clients")]
     public class Client : Utilisateur
     {
         public string Telephone { get; set; } = string.Empty;

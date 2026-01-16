@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using VinoModel.Context;
 using VinoModel.Entities;
@@ -33,6 +29,22 @@ namespace VinoApi.Controllers
                 .Include(cc => cc.Client)
                 .Include(cc => cc.CommandesClients!)
                     .ThenInclude(d => d.Article)
+                .ToListAsync();
+
+            return Ok(commandes.Select(c => c.ToDto()));
+        }
+
+        // GET: api/CommandeClients/utilisateur/5/historique
+        [HttpGet("utilisateur/{userId}/historique")]
+        public async Task<ActionResult<IEnumerable<CommandeClientDto>>> GetHistoriqueUtilisateur(int userId)
+        {
+            var commandes = await _context.CommandesClients
+                .Include(cc => cc.Client)
+                .Include(cc => cc.CommandesClients!)
+                    .ThenInclude(d => d.Article)
+                        .ThenInclude(a => a!.FamilleArticle)
+                .Where(cc => cc.ClientId == userId)
+                .OrderByDescending(cc => cc.Date)
                 .ToListAsync();
 
             return Ok(commandes.Select(c => c.ToDto()));
@@ -119,23 +131,32 @@ namespace VinoApi.Controllers
                     .Include(a => a.Fournisseur)
                     .FirstOrDefaultAsync(a => a.Id == detail.ArticleId);
 
-                if (article != null && article.ReaproAuto)
+
+                if (article != null)
                 {
                     var stockDisponibleApresCommande = article.QuantiteActuelle - article.QuantiteReservee - detail.Quantite;
 
-                    System.Diagnostics.Debug.WriteLine($"Article {article.Id}: Stock={article.QuantiteActuelle}, Reservé={article.QuantiteReservee}, Commande={detail.Quantite}, Dispo={stockDisponibleApresCommande}, Seuil={article.SeuilMinimum}");
-
-                    if (stockDisponibleApresCommande < article.SeuilMinimum)
+                    if (stockDisponibleApresCommande > article.SeuilMinimum)
                     {
-                        var quantiteACommander = (article.SeuilMinimum * 2) - stockDisponibleApresCommande;
+                        article.QuantiteActuelle -= detail.Quantite;
+                        commandeClient.Statut = "En préparation";
+                    }
+                    else
+                    {
+                        article.QuantiteReservee += detail.Quantite;
 
-                        var commandeAuto = new CommandeFournisseur
+                        if (article.ReaproAuto)
                         {
-                            Reference = $"AUTO-{DateTime.UtcNow:yyyyMMddHHmmss}",
-                            DateCommande = DateTime.UtcNow,
-                            Statut = "En attente",
-                            FournisseurId = article.FournisseurId,
-                            CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
+
+                            var quantiteACommander = (article.SeuilMinimum * 2) - stockDisponibleApresCommande;
+
+                            var commandeAuto = new CommandeFournisseur
+                            {
+                                Reference = $"AUTO-{DateTime.UtcNow:yyyyMMddHHmmss}",
+                                DateCommande = DateTime.UtcNow,
+                                Statut = "En attente",
+                                FournisseurId = article.FournisseurId,
+                                CommandeFournisseurDetails = new List<CommandeFournisseurDetail>
                             {
                                 new CommandeFournisseurDetail
                                 {
@@ -143,12 +164,16 @@ namespace VinoApi.Controllers
                                     Quantite = quantiteACommander
                                 }
                             }
-                        };
+                            };
 
-                        _context.CommandesFournisseurs.Add(commandeAuto);
+                            _context.CommandesFournisseurs.Add(commandeAuto);
+                        }
                     }
                 }
             }
+
+            var panierArticles = _context.PanierDetails.Where(p => p.ClientId == commandeClient.ClientId);
+            _context.PanierDetails.RemoveRange(panierArticles);
 
             await _context.SaveChangesAsync();
 

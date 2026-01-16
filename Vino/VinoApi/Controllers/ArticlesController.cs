@@ -15,7 +15,6 @@ namespace VinoApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class ArticlesController : ControllerBase
     {
         private readonly VinoContext _context;
@@ -27,32 +26,83 @@ namespace VinoApi.Controllers
 
         // GET: api/Articles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles()
+        public async Task<ActionResult<IEnumerable<ArticleDto>>> GetArticles([FromQuery] CriteresFiltreArticleDto filtres)
         {
-            var articles =  await _context.Articles
+            IQueryable<Article> query = _context.Articles
                 .Include(a => a.Fournisseur)
-                .Include(a => a.FamilleArticle)
-                .ToListAsync();
+                .Include(a => a.FamilleArticle);
 
+            if (filtres.Maisons != null && filtres.Maisons.Any())
+                query = query.Where(a => filtres.Maisons.Contains(a.Maison));
+
+            if (filtres.Annees != null && filtres.Annees.Any())
+                query = query.Where(a => filtres.Annees.Contains(a.Annee.ToString()));
+
+            if (filtres.FournisseursIds != null && filtres.FournisseursIds.Any())
+                query = query.Where(a => filtres.FournisseursIds.Contains(a.FournisseurId));
+
+            if (filtres.PrixMin.HasValue)
+                query = query.Where(a => a.PrixUnitaireClient >= filtres.PrixMin.Value);
+
+            if (filtres.PrixMax.HasValue)
+                query = query.Where(a => a.PrixUnitaireClient <= filtres.PrixMax.Value);
+
+            if (filtres.Top.HasValue && filtres.Top.Value > 0)
+                query = query.Take(filtres.Top.Value);
+
+            var articles = await query.ToListAsync();
             return Ok(articles.Select(a => a.ToDto()));
         }
 
         // GET: api/Articles/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Article>> GetArticle(int id)
+        public async Task<ActionResult<ArticleDto>> GetArticle(int id)
         {
-            var article = await _context.Articles.FindAsync(id);
+            var article = await _context.Articles
+                .Include(a => a.Fournisseur)
+                .Include(a => a.FamilleArticle)
+                .FirstOrDefaultAsync(a => a.Id == id);
 
             if (article == null)
             {
                 return NotFound();
             }
 
-            return article;
+            return article.ToDto();
+        }
+
+        [HttpGet("filtres")]
+        public async Task<ActionResult<OptionsFiltreArticleDto>> GetFiltres()
+        {
+            var maisons = await _context.Articles
+                .Where(a => !string.IsNullOrEmpty(a.Maison))
+                .Select(a => a.Maison)
+                .Distinct()
+                .OrderBy(m => m)
+                .ToListAsync();
+
+            var annees = await _context.Articles
+                .Where(a => a.Annee > 0)
+                .Select(a => a.Annee.ToString())
+                .Distinct()
+                .OrderBy(a => a)
+                .ToListAsync();
+
+            var fournisseurs = await _context.Fournisseurs
+                .OrderBy(f => f.Nom)
+                .ToListAsync();
+
+            return new OptionsFiltreArticleDto
+            {
+                Maisons = maisons,
+                Annees = annees,
+                Fournisseurs = fournisseurs.Select(f => f.ToDto()).ToList()
+            };
         }
 
         // PUT: api/Articles/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutArticle(int id, ArticleDto article)
         {
@@ -92,6 +142,7 @@ namespace VinoApi.Controllers
 
         // POST: api/Articles
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<ArticleDto>> PostArticle(ArticleDto article)
         {
@@ -104,6 +155,7 @@ namespace VinoApi.Controllers
         }
 
         // DELETE: api/Articles/5
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteArticle(int id)
         {
@@ -122,6 +174,34 @@ namespace VinoApi.Controllers
         private bool ArticleExists(int id)
         {
             return _context.Articles.Any(e => e.Id == id);
+        }
+
+        [HttpGet("search")]
+        [AllowAnonymous] // Permet la recherche sans authentification
+        public async Task<ActionResult<IEnumerable<ArticleSearchResultDto>>> SearchArticles([FromQuery] string query, [FromQuery] int limit = 5)
+        {
+            if (string.IsNullOrWhiteSpace(query) || query.Length < 3)
+                return BadRequest("Query must be at least 3 characters");
+
+            var articles = await _context.Articles
+                .Include(a => a.FamilleArticle)
+                .Where(a => EF.Functions.ILike(a.Libelle, $"%{query}%") || EF.Functions.ILike(a.Reference, $"%{query}%"))
+                .OrderByDescending(a => EF.Functions.ILike(a.Libelle, $"{query}%")) // Priorité aux résultats qui commencent par la requête
+                .ThenBy(a => a.Libelle)
+                .Take(limit)
+                .Select(a => new ArticleSearchResultDto
+                {
+                    Id = a.Id,
+                    Reference = a.Reference,
+                    Libelle = a.Libelle,
+                    PrixUnitaireClient = a.PrixUnitaireClient,
+                    QuantiteActuelle = a.QuantiteActuelle,
+                    FamilleLibelle = a.FamilleArticle!.Libelle,
+                    ImageUrl = a.ImageUrl
+                })
+                .ToListAsync();
+
+            return Ok(articles);
         }
     }
 }

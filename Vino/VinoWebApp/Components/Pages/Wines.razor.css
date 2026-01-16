@@ -1,0 +1,337 @@
+﻿/* Components/Pages/Wines.razor.css */
+
+.wines-wrapper {
+    background-color: #262626;
+    color: white;
+    padding: 2rem 4rem;
+    flex: 1;
+    min-height: 100%;
+}
+
+.wines-layout {
+    display: flex;
+    gap: 60px; /* Espace entre la sidebar et la grille */
+    align-items: flex-start;
+}
+
+/* --- SIDEBAR FILTRES (GAUCHE) --- */
+.filters-sidebar {
+    width: 250px;
+    flex-shrink: 0; /* Empêche la sidebar de rétrécir */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.filter-group {
+    border-bottom: 1px solid #444; /* Ligne de séparation */
+    padding-bottom: 10px;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+.filter-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #e0e0e0;
+}
+
+.filter-arrow {
+    color: #ccc;
+    font-size: 1.2rem;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Checkboxes personnalisées */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+    .checkbox-row input[type="checkbox"] {
+        accent-color: #FFC107; /* Couleur dorée pour la coche */
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
+
+    .checkbox-row label {
+        cursor: pointer;
+    }
+
+
+.apply-filters-btn {
+    margin-top: 20px;
+    background-color: #FFC107;
+    color: #262626;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .apply-filters-btn:hover {
+        background-color: #e0a800;
+    }
+
+.reset-filters-link {
+    background: none;
+    border: none;
+    color: #ccc;
+    text-decoration: underline;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+    .reset-filters-link:hover {
+        color: white;
+    }
+
+
+.price-range {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+    .input-group label {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+    }
+
+    .input-group input {
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+
+/* --- CONTENU PRINCIPAL (DROITE) --- */
+.wines-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête (Titre + Menu Trier par) */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.category-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+/* --- MENU DE TRI (Style "Carré Navbar") --- */
+.sort-container {
+    position: relative;
+    /* Permet au menu de se positionner par rapport à ce bloc */
+}
+
+.sort-trigger {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ccc;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .sort-trigger:hover {
+        background-color: #333;
+        color: #FFC107;
+    }
+
+/* Le "Carré" (Menu déroulant) */
+.sort-menu-dropdown {
+    position: absolute;
+    top: 100%; /* Juste en dessous du texte "Trier par" */
+    right: 0; /* Aligné à droite */
+    /* STYLE COPIÉ DE LA NAVBAR */
+    background-color: #333;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+    border-radius: 4px;
+    z-index: 1000;
+    padding: 5px 0;
+    /* Espace pour afficher la flèche au-dessus */
+    margin-top: 10px;
+    overflow: visible;
+}
+
+    /* La petite flèche (Triangle) */
+    .sort-menu-dropdown::before {
+        content: "";
+        position: absolute;
+        top: -5px; /* Remonte de 5px pour dépasser du carré */
+        right: 10px; /* S'aligne sous la petite flèche de l'icône */
+        width: 0;
+        height: 0;
+        /* Dessin du triangle en CSS */
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-bottom: 5px solid #333; /* Couleur identique au fond du menu */
+    }
+
+/* Les options à l'intérieur */
+.sort-option {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .sort-option:hover {
+        background-color: #444;
+        color: #FFC107;
+    }
+
+
+/* --- GRILLE DE PRODUITS --- */
+.wines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARTE INDIVIDUELLE (Style repris pour cohérence) */
+.wine-card {
+    background-color: #333333;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.2s, background-color 0.2s;
+    cursor: pointer;
+    height: 100%; /* Important pour que les cartes aient la même hauteur */
+}
+
+    .wine-card:hover {
+        transform: translateY(-5px);
+        background-color: #3a3a3a;
+    }
+
+.wine-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Image */
+.card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-color: transparent;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.result-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0px;
+    border-radius: 4px;
+}
+
+::deep .placeholder-icon {
+    font-size: 4rem;
+    color: #eee;
+}
+
+/* Textes Carte */
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wine-label {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+
+.wine-maison {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: bold;
+}
+
+.wine-price {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: bold;
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .wines-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .filters-sidebar {
+        width: 100%; /* La sidebar prend toute la largeur sur mobile */
+    }
+
+    .wines-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur tablette */
+    }
+}
+
+@media (max-width: 600px) {
+    .wines-wrapper {
+        padding: 1rem;
+    }
+
+    .wines-grid {
+        grid-template-columns: 1fr; /* 1 colonne sur mobile */
+    }
+}
