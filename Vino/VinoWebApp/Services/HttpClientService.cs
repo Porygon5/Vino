@@ -12,14 +12,16 @@ public class HttpClientService
 {
     private readonly HttpClient _httpClient;
     private CustomAuthenticationStateProvider _authStateProvider;
-    private const string BaseAddress = "https://localhost:56498/";
 
     public HttpClientService(HttpClient httpClient, CustomAuthenticationStateProvider AuthStateProvider)
     {
         _httpClient = httpClient;
         _authStateProvider = AuthStateProvider;
-        _httpClient.BaseAddress = new Uri(BaseAddress);
-        _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
+        // BaseAddress est déjà configuré dans Program.cs
+        if (!_httpClient.DefaultRequestHeaders.Contains("Accept"))
+        {
+            _httpClient.DefaultRequestHeaders.Add("Accept", "application/json");
+        }
     }
 
     #region Authentication
