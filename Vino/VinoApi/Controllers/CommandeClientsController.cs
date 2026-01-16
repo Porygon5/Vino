@@ -172,6 +172,9 @@ namespace VinoApi.Controllers
                 }
             }
 
+            var panierArticles = _context.PanierDetails.Where(p => p.ClientId == commandeClient.ClientId);
+            _context.PanierDetails.RemoveRange(panierArticles);
+
             await _context.SaveChangesAsync();
 
             var savedCommande = await _context.CommandesClients
