@@ -31,7 +31,12 @@ namespace VinoWpfApp.Services
         public NotificationType Type
         {
             get => _type;
-            set { _type = value; OnPropertyChanged(); OnPropertyChanged(nameof(BackgroundColor)); OnPropertyChanged(nameof(Icon)); }
+            set { 
+                _type = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(BackgroundColor));
+                OnPropertyChanged(nameof(Icon));
+            }
         }
 
         public bool IsClosing
